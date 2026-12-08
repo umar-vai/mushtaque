@@ -62,6 +62,16 @@ content.get('/duas', async c => {
   return c.json({ items: await db.select().from(s.duas).orderBy(asc(s.duas.sortOrder)) });
 });
 
+/** Notices from the last 30 days, newest first (home banner). */
+content.get('/notices', async c => {
+  const db = drizzle(c.env.DB);
+  const from = new Date(Date.now() - 30 * 86400_000).toISOString();
+  const rows = await db.select({ id: s.notices.id, title: s.notices.title, body: s.notices.body, createdAt: s.notices.createdAt })
+    .from(s.notices).where(gte(s.notices.createdAt, from)).orderBy(desc(s.notices.createdAt)).limit(5);
+  c.header('cache-control', cache(60));
+  return c.json({ items: rows });
+});
+
 content.get('/schedule', async c => {
   const db = drizzle(c.env.DB);
   const from = new Date(Date.now() - 6 * 3600_000).toISOString();

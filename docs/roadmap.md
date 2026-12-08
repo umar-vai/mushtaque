@@ -41,16 +41,21 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
 - [ ] Sign-in tested on a real Android build (needs EAS build; Expo Go can't use the custom scheme)
 - [ ] Reading position + bookmarks sync; admin-managed zikr list (zikr_definitions)
-- [ ] Notices shown in the app (home banner) + push on publish (Phase 4)
+- [x] Notices shown in the app: home banner (last 30 days, dismissible per device), `GET /api/notices`
+- [ ] Push on notice publish (Phase 4)
 
 ## Phase 4 — Integrations
 - [~] YouTube RSS cron → bayans: channel `UCcJCKagn8EDWru7lk19H_Vg` (youtube.com/@DrMushtaque) set in wrangler,
       runs every 15 min, trailing channel name stripped from titles, Shorts skipped (bayans = full talks).
       RSS only lists the newest 15 videos →
+      [x] Admin: paste a YouTube link → YouTube title + thumbnail filled in (oEmbed, no key), plays in our player
       [ ] one-off backfill of older videos: `tools/migrate/backfill-youtube.mjs` (YouTube Data API v3) — needs a
       YouTube API key from the owner; skips Shorts/clips ≤ 3 min
 - [ ] Push: Expo push (app) + Web Push (browser) for new video / notices
-- [ ] Prayer times (adhan, Hanafi, Dhaka default) + reminders
+- [x] Prayer times (adhan, Hanafi, Dhaka) on home with progress thread
+- [x] Prayer reminders on phones: Settings → off / at time / 10 min before; local notifications (expo-notifications),
+      3 days scheduled and rolled forward on every launch, no server; web hides the option
+- [ ] Reminder location other than Dhaka (city picker)
 - [ ] Offline books and duas on mobile
 
 ## Phase 5 — Cutover

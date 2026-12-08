@@ -23,3 +23,20 @@ export function prayerDay(date = new Date(), loc = DHAKA) {
   const progress = span > 0 ? Math.min(1, Math.max(0, (now - prevTime.getTime()) / span)) : 0;
   return { list, next, progress, minutesLeft: Math.max(0, Math.round((next.time.getTime() - now) / 60000)) };
 }
+
+export type ReminderMode = 'off' | 'atTime' | 'before10';
+
+/** Reminder times for the next `days` days (only future ones). Pure, so it is easy to reason about. */
+export function planPrayerReminders(now: Date, mode: ReminderMode, days = 3, loc = DHAKA) {
+  if (mode === 'off') return [];
+  const lead = mode === 'before10' ? 10 * 60_000 : 0;
+  const out: { key: PrayerKey; name: string; prayerAt: Date; at: Date }[] = [];
+  for (let d = 0; d < days; d++) {
+    const day = new Date(now.getTime() + d * 86400000);
+    for (const p of prayerDay(day, loc).list) {
+      const at = new Date(p.time.getTime() - lead);
+      if (at.getTime() > now.getTime() + 30_000) out.push({ key: p.key, name: p.name, prayerAt: p.time, at });
+    }
+  }
+  return out;
+}

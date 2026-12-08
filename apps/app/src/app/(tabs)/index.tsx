@@ -17,6 +17,7 @@ import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
 import { Enter } from '@/components/Motion';
+import { NoticeBanner } from '@/components/NoticeBanner';
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   const { c, fs } = useTheme();
@@ -89,7 +90,7 @@ export default function Home() {
     return (
       <Screen maxWidth={1180} contentStyle={{ paddingHorizontal: 48, paddingTop: 32 }}>
         <View style={{ flexDirection: 'row', gap: 40 }}>
-          <View style={{ flex: 1.7 }}><Enter>{prayer}</Enter><View style={{ height: 8 }} /><Enter index={2}>{bayanBlock}</Enter></View>
+          <View style={{ flex: 1.7 }}><NoticeBanner /><Enter>{prayer}</Enter><View style={{ height: 8 }} /><Enter index={2}>{bayanBlock}</Enter></View>
           <View style={{ flex: 1 }}><Enter index={1}>{scheduleBlock}</Enter><Enter index={3}>{amalBlock}</Enter></View>
         </View>
         <Enter index={4}>{shelfBlock}</Enter>
@@ -107,6 +108,7 @@ export default function Home() {
       }
     >
       <Enter variant="fade"><T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T></Enter>
+      <NoticeBanner />
       <Enter index={1}>{prayer}</Enter>
       <Enter index={2}>{scheduleBlock}</Enter>
       <Enter index={3}>{bayanBlock}</Enter>
