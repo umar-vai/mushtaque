@@ -1,6 +1,7 @@
 /**
- * Polls the channel's public YouTube RSS feed (no API key, no quota) and stores new videos
- * as bayans. Push notifications for new rows are wired in Phase 4.
+ * Polls the channel's public YouTube RSS feed (no API key, no quota). The bayan section is hand-picked
+ * by the office, so new channel videos are stored as hidden DRAFTS: an editor publishes the ones they
+ * want in Admin → বয়ান (or pastes any older video's link there). Nothing appears in the app on its own.
  */
 export async function pollYouTube(env: Env): Promise<{ added: number }> {
   if (!env.YOUTUBE_CHANNEL_ID) return { added: 0 };
@@ -10,7 +11,7 @@ export async function pollYouTube(env: Env): Promise<{ added: number }> {
   let added = 0;
   for (const e of entries.filter(e => !e.short)) {
     const r = await env.DB.prepare(
-      `INSERT INTO bayans (kind, title, youtube_id, published_at) VALUES ('video', ?, ?, ?) ON CONFLICT(youtube_id) DO NOTHING`,
+      `INSERT INTO bayans (kind, title, youtube_id, published_at, status) VALUES ('video', ?, ?, ?, 'draft') ON CONFLICT(youtube_id) DO NOTHING`,
     ).bind(e.title, e.id, e.published ?? new Date().toISOString()).run();
     added += r.meta.changes ?? 0;
   }

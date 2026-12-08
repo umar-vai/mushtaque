@@ -45,13 +45,12 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Push on notice publish (Phase 4)
 
 ## Phase 4 — Integrations
-- [~] YouTube RSS cron → bayans: channel `UCcJCKagn8EDWru7lk19H_Vg` (youtube.com/@DrMushtaque) set in wrangler,
-      runs every 15 min, trailing channel name stripped from titles, Shorts skipped (bayans = full talks).
-      RSS only lists the newest 15 videos →
-      [x] Admin: paste a YouTube link → YouTube title + thumbnail filled in (oEmbed, no key), plays in our player
-      [ ] one-off backfill of older videos: `tools/migrate/backfill-youtube.mjs` (YouTube Data API v3) — needs a
-      YouTube API key from the owner; skips Shorts/clips ≤ 3 min
-- [ ] Push: Expo push (app) + Web Push (browser) for new video / notices
+- [x] Bayan videos are **hand-picked** (decided 2026-12-09; the channel has ~2,500 videos, no bulk import):
+      Admin → বয়ান: paste a YouTube link → YouTube title + thumbnail filled in (oEmbed, no key), plays in our player
+- [x] YouTube RSS cron (channel `UCcJCKagn8EDWru7lk19H_Vg`, every 15 min): new channel videos arrive as hidden
+      **drafts** for the office to publish; Shorts skipped; channel name stripped from titles
+- [ ] Optional, later: a "most viewed" shelf (would need a YouTube Data API key)
+- [ ] Push: Expo push (app) + Web Push (browser) for new video / notices — later, owner provides Expo + Play accounts
 - [x] Prayer times (adhan, Hanafi, Dhaka) on home with progress thread
 - [x] Prayer reminders on phones: Settings → off / at time / 10 min before; local notifications (expo-notifications),
       3 days scheduled and rolled forward on every launch, no server; web hides the option
@@ -70,4 +69,4 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] OTA channels `preview` / `production`
 
 ## Needed from the owner
-- ~~YouTube channel URL~~ (done: @DrMushtaque) · YouTube Data API key (one-off backfill) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
+- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account

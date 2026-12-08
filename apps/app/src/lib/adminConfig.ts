@@ -30,7 +30,7 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
     title: 'বয়ান', singular: 'বয়ান', listTitle: r => r.title, listMeta: r => [r.kind === 'video' ? 'ভিডিও' : 'অডিও', r.place, r.status === 'draft' ? 'খসড়া' : ''].filter(Boolean).join(' · '),
     fields: [
       { name: 'kind', label: 'ধরন', type: 'select', required: true, options: [{ value: 'video', label: 'ভিডিও (YouTube)' }, { value: 'audio', label: 'অডিও ফাইল' }] },
-      { name: 'youtubeId', label: 'YouTube ভিডিওর লিংক', type: 'youtube', required: true, when: { field: 'kind', is: 'video' }, hint: 'শুধু লিংকটি দিন: শিরোনাম ও ছবি YouTube থেকে নিজে থেকেই আসবে, ভিডিও চলবে আমাদের প্লেয়ারে। চ্যানেলের নতুন ভিডিও এমনিতেই চলে আসে।' },
+      { name: 'youtubeId', label: 'YouTube ভিডিওর লিংক', type: 'youtube', required: true, when: { field: 'kind', is: 'video' }, hint: 'শুধু লিংকটি দিন: শিরোনাম ও ছবি YouTube থেকে নিজে থেকেই আসবে, ভিডিও চলবে আমাদের প্লেয়ারে। চ্যানেলের নতুন ভিডিও এখানে "খসড়া" হয়ে জমা থাকে; যেগুলো চান সেগুলো খুলে "প্রকাশিত" করুন।' },
       { name: 'title', label: 'শিরোনাম', type: 'text', required: true, hint: 'লিংক দিলে YouTube-এর শিরোনাম বসে যায়; চাইলে বদলে নিন।' },
       { name: 'audioKey', label: 'অডিও ফাইল', type: 'file', folder: 'audio', accept: '.mp3,.m4a,.opus', when: { field: 'kind', is: 'audio' } },
       { name: 'place', label: 'স্থান', type: 'text' },
