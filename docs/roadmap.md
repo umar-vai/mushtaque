@@ -31,10 +31,15 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Bayan audio player (expo-audio, background playback) once audio files exist in R2
 - [ ] Accessibility + design critique pass on every screen
 
-## Phase 3 — Auth & admin
-- [ ] Better Auth (Google) on Workers + D1, roles user/editor/admin
-- [ ] Progress sync (zikr, amal, reading position, bookmarks)
-- [ ] Admin: CRUD for pages, articles, books (R2 upload), bayans, duas, schedule, notices, users; audit log
+## Phase 3 — Auth & admin (see docs/auth-and-admin.md)
+- [x] Better Auth (Google) on Workers + D1, roles user/editor/admin, ADMIN_EMAILS bootstrap
+- [x] Progress sync for zikr counts (merge by max across devices)
+- [x] Admin panel `/admin`: pages, articles, categories, books (PDF upload to R2), bayans, duas, schedule, notices;
+      users & roles; audit log. Server-side role checks, CSRF origin check, HTML sanitized on write
+- [ ] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
+- [ ] Sign-in tested on a real Android build (needs EAS build; Expo Go can't use the custom scheme)
+- [ ] Reading position + bookmarks sync; admin-managed zikr list (zikr_definitions)
+- [ ] Notices shown in the app (home banner) + push on publish (Phase 4)
 
 ## Phase 4 — Integrations
 - [ ] YouTube RSS cron → bayans (code exists: `apps/api/src/youtube.ts`; needs channel id)

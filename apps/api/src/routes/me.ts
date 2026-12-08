@@ -1,0 +1,41 @@
+import { Hono } from 'hono';
+import { drizzle } from 'drizzle-orm/d1';
+import { and, eq, gte, sql } from 'drizzle-orm';
+import { z } from 'zod';
+import { ProgressItem } from '@drmushtaque/shared';
+import * as s from '../db/schema';
+import { requireRole, type AuthedEnv } from '../session';
+
+/** Signed-in user's own data: profile + progress sync (zikr counts, amal checklist, reading position). */
+export const me = new Hono<AuthedEnv>();
+me.use('*', requireRole('user'));
+
+me.get('/', c => c.json(c.get('user')));
+
+me.get('/progress', async c => {
+  const since = c.req.query('since') ?? new Date(Date.now() - 60 * 86400_000).toISOString().slice(0, 10);
+  const rows = await drizzle(c.env.DB).select({ day: s.userProgress.day, kind: s.userProgress.kind, refId: s.userProgress.refId, value: s.userProgress.value, meta: s.userProgress.meta })
+    .from(s.userProgress).where(and(eq(s.userProgress.userId, c.get('user').id), gte(s.userProgress.day, since)));
+  return c.json({ items: rows });
+});
+
+/**
+ * Upsert a batch. Counters merge by max so two devices never lose taps; an explicit undo/reset sends
+ * meta "set" and overwrites. Reading position is last-write-wins.
+ */
+me.put('/progress', async c => {
+  const parsed = z.object({ items: z.array(ProgressItem).max(500) }).safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ error: 'invalid', issues: parsed.error.issues }, 400);
+  const userId = c.get('user').id;
+  const db = drizzle(c.env.DB);
+  const stmts = parsed.data.items.map(i => db.insert(s.userProgress)
+    .values({ userId, day: i.day, kind: i.kind, refId: i.refId, value: i.value, meta: i.meta ?? null })
+    .onConflictDoUpdate({
+      target: [s.userProgress.userId, s.userProgress.day, s.userProgress.kind, s.userProgress.refId],
+      set: i.kind === 'reading' || i.meta === 'set'
+        ? { value: i.value, meta: i.meta ?? null, updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))` }
+        : { value: sql`max(${s.userProgress.value}, ${i.value})`, updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))` },
+    }));
+  if (stmts.length) await db.batch(stmts as [typeof stmts[0], ...typeof stmts]);
+  return c.json({ ok: true, saved: stmts.length });
+});

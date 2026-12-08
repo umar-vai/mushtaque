@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { BookOpen, Search } from 'lucide-react-native';
 import { desktopBreakpoint, fonts, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -14,6 +14,7 @@ import { Button, Chip } from '@/components/Button';
 import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
+import { PressLink } from '@/components/PressLink';
 
 const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ? 0 : 1))} এমবি` : '');
 
@@ -65,11 +66,9 @@ export default function Library() {
         <View key={r}>
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
             {row.map(b => (
-              <Link key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} asChild>
-                <Pressable accessibilityRole="link" accessibilityLabel={`${b.title}, পড়ুন`} style={{ flex: 1, alignItems: 'center' }}>
+              <PressLink key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} accessibilityLabel={`${b.title}, পড়ুন`} style={{ flex: 1, alignItems: 'center' }}>
                   <BookCover title={b.title} width={Math.min(150, (Math.min(width, 1100) - 40 - 14 * (cols - 1)) / cols)} />
-                </Pressable>
-              </Link>
+                </PressLink>
             ))}
             {Array.from({ length: cols - row.length }, (_, i) => <View key={'x' + i} style={{ flex: 1 }} />)}
           </View>

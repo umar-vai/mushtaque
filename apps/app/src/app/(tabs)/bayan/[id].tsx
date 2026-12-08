@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, Share, View, type LayoutChangeEvent, type GestureResponderEvent } from 'react-native';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { Pause, Play, RotateCcw, RotateCw, Share2 } from 'lucide-react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BayansResponse } from '@/lib/api';
@@ -15,6 +15,7 @@ import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { YouTubePlayer } from '@/components/YouTubePlayer';
 import type { YTHandle } from '@/components/YouTubePlayer.types';
+import { PressLink } from '@/components/PressLink';
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
@@ -103,16 +104,14 @@ export default function BayanPlayer() {
           {list.slice(0, 12).map((x, i) => {
             const on = x.id === b.id;
             return (
-              <Link key={x.id} href={{ pathname: '/bayan/[id]', params: { id: String(x.id) } }} asChild>
-                <Pressable accessibilityRole="link" style={{ flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.line, minHeight: 56 }}>
+              <PressLink key={x.id} href={{ pathname: '/bayan/[id]', params: { id: String(x.id) } }} style={{ flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.line, minHeight: 56 }}>
                   <T tone={on ? 'primary' : 'muted'} style={{ width: 28 }}>{bn(i + 1)}</T>
                   <View style={{ flex: 1 }}>
                     <T v="bodyMedium" tone={on ? 'primary' : 'ink'}>{x.title}</T>
                     {x.place ? <T v="meta" tone="muted">{x.place}</T> : null}
                   </View>
                   <T v="meta" tone="ink2">{durationBn(x.durationSec)}</T>
-                </Pressable>
-              </Link>
+                </PressLink>
             );
           })}
         </>

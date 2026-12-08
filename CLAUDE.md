@@ -8,6 +8,7 @@ Audience includes elderly, non-technical people: clarity and large readable Bang
 - `docs/roadmap.md` — phases, what is done, what is next (keep it updated when you finish work)
 - `docs/architecture.md` — stack, data model, request flow, costs
 - `docs/design-system.md` — tokens and UI rules (anti "AI slop" rules are mandatory)
+- `docs/auth-and-admin.md` — sign-in, roles, admin API, uploads, audit log, secrets
 - `apps/app/AGENTS.md` — Expo SDK rules (Expo changes every SDK: check versioned docs, never trust memory)
 
 ## Layout

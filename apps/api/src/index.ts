@@ -4,16 +4,26 @@ import { cors } from 'hono/cors';
 import { content } from './routes/content';
 import { files } from './routes/files';
 import { pollYouTube } from './youtube';
+import { createAuth } from './auth';
+import { me } from './routes/me';
+import { admin } from './routes/admin';
 
 export type AppEnv = { Bindings: Env };
 
 const app = new Hono<AppEnv>();
 app.use('*', secureHeaders({ crossOriginResourcePolicy: 'cross-origin' }));
 // Public read-only content may be fetched cross-origin (local dev, native WebViews). Admin routes get their own policy.
-app.use('/api/*', cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'] }));
+const PRIVATE = /^\/api\/(auth|me|admin)(\/|$)/;
+const publicCors = cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'] });
+// Signed-in routes: same origin in production; localhost only for the Expo web dev server.
+const privateCors = cors({ origin: o => (/^http:\/\/localhost:\d+$/.test(o) ? o : null), credentials: true, allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], allowHeaders: ['content-type', 'authorization', 'expo-origin'] });
+app.use('/api/*', (c, next) => (PRIVATE.test(c.req.path) ? privateCors(c, next) : publicCors(c, next)));
 app.use('/files/*', cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'], exposeHeaders: ['content-range', 'accept-ranges', 'content-length'] }));
 
 app.get('/api/health', c => c.json({ ok: true, service: 'drmushtaque', time: new Date().toISOString() }));
+app.on(['GET', 'POST'], '/api/auth/*', c => createAuth(c.env).handler(c.req.raw));
+app.route('/api/me', me);
+app.route('/api/admin', admin);
 app.route('/api', content);
 app.route('/files', files);
 

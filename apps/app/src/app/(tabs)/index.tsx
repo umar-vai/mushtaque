@@ -1,5 +1,4 @@
 import { Pressable, View, useWindowDimensions } from 'react-native';
-import { Link } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { desktopBreakpoint } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -16,16 +15,15 @@ import { AmalSummary } from '@/components/AmalSummary';
 import { BookCover } from '@/components/BookCover';
 import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
+import { PressLink } from '@/components/PressLink';
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   const { c, fs } = useTheme();
   return (
-    <Link href={href as never} asChild>
-      <Pressable accessibilityRole="link" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 }}>
+    <PressLink href={href as never} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 }}>
         <T v="bodyMedium" tone="primary">{label}</T>
         <ChevronRight color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} />
-      </Pressable>
-    </Link>
+      </PressLink>
   );
 }
 
@@ -72,11 +70,9 @@ export default function Home() {
       <SectionTitle>কিতাবখানা</SectionTitle>
       <View style={{ flexDirection: 'row', gap: wide ? 24 : 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
         {shelf.map(b => (
-          <Link key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} asChild>
-            <Pressable accessibilityRole="link" accessibilityLabel={b.title} style={{ flex: 1 }}>
+          <PressLink key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} accessibilityLabel={b.title} style={{ flex: 1 }}>
               <BookCover title={b.title} width={wide ? 150 : 100} />
-            </Pressable>
-          </Link>
+            </PressLink>
         ))}
       </View>
       <View style={{ flexDirection: 'row', gap: wide ? 24 : 14, marginTop: 6 }}>

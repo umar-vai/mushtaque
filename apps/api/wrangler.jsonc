@@ -21,7 +21,8 @@
   ],
   "vars": {
     "FILES_BASE_URL": "https://files.drmushtaque.com",
-    "YOUTUBE_CHANNEL_ID": ""
+    "YOUTUBE_CHANNEL_ID": "",
+    "BETTER_AUTH_URL": "https://drmushtaque.muhammadabdullahfahad5.workers.dev"
   },
   // YouTube RSS poll for new bayan videos
   "triggers": { "crons": ["*/15 * * * *"] }
