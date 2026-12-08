@@ -4,16 +4,32 @@ import { cors } from 'hono/cors';
 import { content } from './routes/content';
 import { files } from './routes/files';
 import { pollYouTube } from './youtube';
+import { createAuth } from './auth';
+import { me } from './routes/me';
+import { admin } from './routes/admin';
 
 export type AppEnv = { Bindings: Env };
 
 const app = new Hono<AppEnv>();
+// One canonical host: www.drmushtaque.com → drmushtaque.com (keeps path and query).
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); return c.redirect(url.toString(), 301); }
+  await next();
+});
 app.use('*', secureHeaders({ crossOriginResourcePolicy: 'cross-origin' }));
 // Public read-only content may be fetched cross-origin (local dev, native WebViews). Admin routes get their own policy.
-app.use('/api/*', cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'] }));
+const PRIVATE = /^\/api\/(auth|me|admin)(\/|$)/;
+const publicCors = cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'] });
+// Signed-in routes: same origin in production; localhost only for the Expo web dev server.
+const privateCors = cors({ origin: o => (/^http:\/\/localhost:\d+$/.test(o) ? o : null), credentials: true, allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], allowHeaders: ['content-type', 'authorization', 'expo-origin'] });
+app.use('/api/*', (c, next) => (PRIVATE.test(c.req.path) ? privateCors(c, next) : publicCors(c, next)));
 app.use('/files/*', cors({ origin: '*', allowMethods: ['GET', 'HEAD', 'OPTIONS'], exposeHeaders: ['content-range', 'accept-ranges', 'content-length'] }));
 
 app.get('/api/health', c => c.json({ ok: true, service: 'drmushtaque', time: new Date().toISOString() }));
+app.on(['GET', 'POST'], '/api/auth/*', c => createAuth(c.env).handler(c.req.raw));
+app.route('/api/me', me);
+app.route('/api/admin', admin);
 app.route('/api', content);
 app.route('/files', files);
 
@@ -25,14 +41,23 @@ app.get('/_expo/*', async c => {
   return new Response(res.body, res); // asset responses have immutable headers
 });
 
-// Legacy WordPress URL → new URL (301), falls back to static assets.
+// Paths the app itself owns: never look these up in the legacy redirect table.
+const APP_ROUTE = /^\/(?:$|bayan|kitab|amal|more|page\/|articles|duas|schedule|settings|account|admin)/;
+
+// Legacy WordPress URL → new URL (301), falls back to the app (static assets / SPA shell).
 app.all('*', async c => {
-  const path = decodeURIComponent(new URL(c.req.url).pathname).replace(/\/+$/, '') || '/';
+  const url = new URL(c.req.url);
+  let path: string;
+  try { path = decodeURIComponent(url.pathname); } catch { path = url.pathname; }
+  path = path.replace(/\/+$/, '') || '/';
   if (path.startsWith('/wp-content/uploads/')) {
-    return c.redirect(`${c.env.FILES_BASE_URL}/legacy/${path.slice('/wp-content/uploads/'.length)}`, 301);
+    return c.redirect(`${c.env.FILES_BASE_URL}/legacy/${url.pathname.replace(/\/+$/, '').slice('/wp-content/uploads/'.length)}`, 301);
   }
-  const row = await c.env.DB.prepare('SELECT to_path FROM redirects WHERE from_path = ?').bind(path).first<{ to_path: string }>();
-  if (row) return c.redirect(row.to_path, 301);
+  if (path.startsWith('/wp-') || path === '/xmlrpc.php' || path.endsWith('.php')) return c.text('Gone', 410); // WordPress is retired
+  if (!APP_ROUTE.test(path)) {
+    const row = await c.env.DB.prepare('SELECT to_path FROM redirects WHERE from_path = ?').bind(path).first<{ to_path: string }>();
+    if (row) return c.redirect(encodeURI(row.to_path), 301);
+  }
   const res = await c.env.ASSETS.fetch(c.req.raw);
   return new Response(res.body, res);
 });

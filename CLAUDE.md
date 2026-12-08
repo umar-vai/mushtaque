@@ -8,6 +8,7 @@ Audience includes elderly, non-technical people: clarity and large readable Bang
 - `docs/roadmap.md` — phases, what is done, what is next (keep it updated when you finish work)
 - `docs/architecture.md` — stack, data model, request flow, costs
 - `docs/design-system.md` — tokens and UI rules (anti "AI slop" rules are mandatory)
+- `docs/auth-and-admin.md` — sign-in, roles, admin API, uploads, audit log, secrets
 - `apps/app/AGENTS.md` — Expo SDK rules (Expo changes every SDK: check versioned docs, never trust memory)
 
 ## Layout
@@ -37,4 +38,4 @@ Audience includes elderly, non-technical people: clarity and large readable Bang
 - Admin endpoints must check role server-side (`editor`/`admin`) and write to `audit_log`.
 - YouTube: use the official IFrame player inside our branded frame; do not hide YouTube attribution or strip audio
   from YouTube (ToS / Play policy). Audio bayans are files in R2.
-- Work on a branch and open a PR; CI deploys a preview. `main` deploys production.
+- Work on a branch and open a PR; CI checks it. Merging to `main` deploys straight to https://drmushtaque.com (no staging site).

@@ -12,7 +12,7 @@
                 ▼                       ▼                      ▼
           D1 drmushtaque-prod     R2 drmushtaque-media     YouTube RSS (cron 15 min)
           (content, users,        (PDFs, images, audio;    → bayans table → push
-           progress, audit)        files.drmushtaque.com)
+           progress, audit)        drmushtaque.com/files)
 ```
 
 ## Why this stack
@@ -32,7 +32,7 @@ user_progress · push_tokens · redirects · audit_log (+ Better Auth tables in 
 ## Files
 R2 keys: `legacy/<yyyy>/<mm>/<name>` for migrated WordPress media (keeps old URLs mappable),
 `books/<slug>.pdf`, `covers/<slug>.webp`, `audio/<id>.mp3` for new uploads. Served from
-`files.drmushtaque.com` (R2 custom domain, long cache); `/files/*` on the Worker is a fallback with Range support.
+Files are served by the Worker at `drmushtaque.com/files/*` from R2 (Range support, 1-year immutable cache). No separate files domain.
 
 ## Cost (expected)
 | Item | Expected |

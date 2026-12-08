@@ -6,12 +6,20 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Production only: the real domain. No workers.dev / preview URLs (no staging site).
+  "routes": [
+    { "pattern": "drmushtaque.com", "custom_domain": true },
+    { "pattern": "www.drmushtaque.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   // Web build of apps/app is exported into ./public (npm run build:web at repo root)
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/files/*", "/_expo/*"]
+    // Everything except fonts/images goes through the Worker first, so legacy WordPress URLs can be redirected.
+    "run_worker_first": ["/*", "!/assets/*", "!/favicon.ico"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "drmushtaque-prod", "database_id": "026f5f4c-09c0-41ef-834c-3dbe8693c847", "migrations_dir": "migrations" }
@@ -20,8 +28,9 @@
     { "binding": "MEDIA", "bucket_name": "drmushtaque-media" }
   ],
   "vars": {
-    "FILES_BASE_URL": "https://files.drmushtaque.com",
-    "YOUTUBE_CHANNEL_ID": ""
+    "FILES_BASE_URL": "https://drmushtaque.com/files",
+    "YOUTUBE_CHANNEL_ID": "",
+    "BETTER_AUTH_URL": "https://drmushtaque.com"
   },
   // YouTube RSS poll for new bayan videos
   "triggers": { "crons": ["*/15 * * * *"] }

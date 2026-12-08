@@ -14,9 +14,12 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@better-auth/expo": "^1.7.30",
     "@drmushtaque/shared": "*",
+    "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.0",
-    "hono": "^4.10.0"
+    "hono": "^4.10.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "drizzle-kit": "^0.31.0",

@@ -31,7 +31,8 @@
       "expo-router",
       "expo-font",
       "expo-web-browser",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true

@@ -36,6 +36,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected?: b
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={onPress}
       style={{
