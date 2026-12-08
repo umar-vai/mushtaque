@@ -16,9 +16,8 @@
 
 ## One-time setup (owner)
 1. Google Cloud Console → APIs & Services → Credentials → **Create OAuth client ID**, type *Web application*:
-   - Authorized JavaScript origins: `https://drmushtaque.com` (and the workers.dev URL while testing)
+   - Authorized JavaScript origins: `https://drmushtaque.com`
    - Authorized redirect URIs: `https://drmushtaque.com/api/auth/callback/google`
-     (and `https://drmushtaque.muhammadabdullahfahad5.workers.dev/api/auth/callback/google` while testing)
    - OAuth consent screen: app name "ড. মুশতাক আহমদ", scopes `email`, `profile`, `openid` only.
 2. Set the Worker secrets (from `apps/api`):
    ```
@@ -27,7 +26,6 @@
    npx wrangler secret put ADMIN_EMAILS        # e.g. first.admin@gmail.com,second@gmail.com
    ```
    `BETTER_AUTH_SECRET` is already set. Never rotate it casually: it signs every session (all users get signed out).
-3. When the site moves to `drmushtaque.com`, change `BETTER_AUTH_URL` in `wrangler.jsonc`.
 
 ## Local development
 `apps/api/.dev.vars` (copy `.dev.vars.example`). Without real Google keys you can still test the admin panel by creating a
