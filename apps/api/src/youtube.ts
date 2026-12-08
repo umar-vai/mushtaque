@@ -37,3 +37,18 @@ export function cleanTitle(t: string) {
 function decodeXml(s: string) {
   return s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 }
+
+/**
+ * Title + thumbnail for one video via YouTube's public oEmbed endpoint (no API key, no quota).
+ * Fails for private/deleted videos and for videos whose owner disabled embedding: those could not play
+ * in our player anyway, so the admin gets a clear message instead of a broken bayan.
+ */
+export async function youtubeMeta(id: string): Promise<{ ok: true; meta: { id: string; title: string; channel: string; thumbnail: string } } | { ok: false; error: 'not_found' | 'not_embeddable' | 'unavailable' }> {
+  const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`;
+  const res = await fetch(url, { headers: { 'accept-language': 'bn,en' } });
+  if (res.status === 401 || res.status === 403) return { ok: false, error: 'not_embeddable' };
+  if (res.status === 400 || res.status === 404) return { ok: false, error: 'not_found' };
+  if (!res.ok) return { ok: false, error: 'unavailable' };
+  const j = await res.json() as { title?: string; author_name?: string };
+  return { ok: true, meta: { id, title: cleanTitle(j.title ?? ''), channel: j.author_name ?? '', thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } };
+}

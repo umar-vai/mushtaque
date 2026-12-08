@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanTitle, parseFeed } from './youtube';
+import { cleanTitle, parseFeed, youtubeMeta } from './youtube';
 
 const feed = `<?xml version="1.0"?><feed>
 <title>Channel</title>
@@ -38,5 +38,22 @@ describe('shorts', () => {
     const xml = `<entry><yt:videoId>s1</yt:videoId><title>ক্লিপ</title><link rel="alternate" href="https://www.youtube.com/shorts/s1"/></entry>
 <entry><yt:videoId>v1</yt:videoId><title>বয়ান</title><link rel="alternate" href="https://www.youtube.com/watch?v=v1"/></entry>`;
     expect(parseFeed(xml).map(e => [e.id, e.short])).toEqual([['s1', true], ['v1', false]]);
+  });
+});
+
+describe('youtubeMeta', () => {
+  const mock = (status: number, body: unknown = {}) => {
+    globalThis.fetch = (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
+  };
+  it('returns cleaned title, channel and thumbnail', async () => {
+    mock(200, { title: 'জিকিরের ফজিলত | ড. মুশতাক আহমাদ', author_name: 'Dr. Mushtaque Ahmad' });
+    expect(await youtubeMeta('KWHjCk1C1rc')).toEqual({ ok: true, meta: {
+      id: 'KWHjCk1C1rc', title: 'জিকিরের ফজিলত', channel: 'Dr. Mushtaque Ahmad', thumbnail: 'https://i.ytimg.com/vi/KWHjCk1C1rc/hqdefault.jpg',
+    } });
+  });
+  it('maps YouTube refusals to clear errors', async () => {
+    mock(401); expect(await youtubeMeta('x')).toEqual({ ok: false, error: 'not_embeddable' });
+    mock(404); expect(await youtubeMeta('x')).toEqual({ ok: false, error: 'not_found' });
+    mock(500); expect(await youtubeMeta('x')).toEqual({ ok: false, error: 'unavailable' });
   });
 });

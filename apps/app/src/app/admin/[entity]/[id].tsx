@@ -61,7 +61,9 @@ export default function AdminEdit() {
 
   const save = async () => {
     if (!values) return;
-    const missing = Object.fromEntries(cfg.fields.filter(f => f.required && visible(f, values) && (values[f.name] == null || values[f.name] === '')).map(f => [f.name, 'এটি পূরণ করা দরকার']));
+    // A video bayan's title may be left empty: the server takes it from YouTube.
+    const titleFromYouTube = (f: Field) => f.name === 'title' && values.kind === 'video' && !!values.youtubeId;
+    const missing = Object.fromEntries(cfg.fields.filter(f => f.required && visible(f, values) && !titleFromYouTube(f) && (values[f.name] == null || values[f.name] === '')).map(f => [f.name, 'এটি পূরণ করা দরকার']));
     setErrors(missing);
     if (Object.keys(missing).length) { setMessage('লাল চিহ্নিত ঘরগুলো পূরণ করুন।'); return; }
     setSaving(true); setMessage(null);
@@ -91,7 +93,7 @@ export default function AdminEdit() {
       {!values ? <T tone="muted">{message ?? 'লোড হচ্ছে…'}</T> : (
         <View style={{ gap: 20 }}>
           {cfg.fields.filter(f => visible(f, values)).map(f => (
-            <FieldRow key={f.name} field={f} value={values[f.name]} onChange={v => set(f.name, v)} setOther={set} error={errors[f.name]} />
+            <FieldRow key={f.name} field={f} value={values[f.name]} onChange={v => set(f.name, v)} setOther={set} error={errors[f.name]} values={values} />
           ))}
           {message ? <T style={{ color: c.danger }}>{message}</T> : null}
           <Button label={saving ? 'সংরক্ষণ হচ্ছে…' : 'সংরক্ষণ করুন'} onPress={save} disabled={saving} />

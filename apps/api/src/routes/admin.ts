@@ -3,7 +3,8 @@ import { drizzle } from 'drizzle-orm/d1';
 import { desc, eq, getTableColumns, like, or, sql } from 'drizzle-orm';
 import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { z } from 'zod';
-import { AdminInput, sanitizeHtml, type AdminEntity } from '@drmushtaque/shared';
+import { AdminInput, parseYouTubeId, sanitizeHtml, type AdminEntity } from '@drmushtaque/shared';
+import { youtubeMeta } from '../youtube';
 import * as s from '../db/schema';
 import { requireRole, type AuthedEnv } from '../session';
 
@@ -22,6 +23,27 @@ admin.use('*', async (c, next) => {
 });
 
 admin.get('/me', c => c.json(c.get('user')));
+
+/** Paste a YouTube link → its title and thumbnail (admin form preview). */
+admin.get('/youtube', async c => {
+  const id = parseYouTubeId(c.req.query('url'));
+  if (!id) return c.json({ error: 'bad_link' }, 400);
+  const r = await youtubeMeta(id);
+  return r.ok ? c.json(r.meta) : c.json({ error: r.error, id }, r.error === 'unavailable' ? 502 : 422);
+});
+
+/** Video bayans: accept a full link and fill a missing title from YouTube, so a link alone is enough. */
+async function prepareBayan(body: unknown) {
+  if (!body || typeof body !== 'object') return body;
+  const b = { ...(body as Record<string, unknown>) };
+  if (b.kind !== 'video' || b.youtubeId == null) return b;
+  b.youtubeId = parseYouTubeId(String(b.youtubeId)) ?? b.youtubeId;
+  if (!String(b.title ?? '').trim() && typeof b.youtubeId === 'string') {
+    const r = await youtubeMeta(b.youtubeId).catch(() => null);
+    if (r?.ok) b.title = r.meta.title;
+  }
+  return b;
+}
 
 type Entity = { table: SQLiteTable & { id: any }; search: any[]; order: any; html?: string[] };
 const entities: Record<AdminEntity, Entity> = {
@@ -76,7 +98,9 @@ for (const name of Object.keys(entities) as AdminEntity[]) {
   });
 
   admin.post(`/${name}`, async c => {
-    const p = parse(name, await c.req.json().catch(() => null), false);
+    let body = await c.req.json().catch(() => null);
+    if (name === 'bayans') body = await prepareBayan(body);
+    const p = parse(name, body, false);
     if (p.error) return c.json({ error: 'invalid', issues: p.error }, 400);
     const db = drizzle(c.env.DB);
     try {
@@ -92,7 +116,9 @@ for (const name of Object.keys(entities) as AdminEntity[]) {
   admin.put(`/${name}/:id`, async c => {
     const id = idParam(c);
     if (!id) return c.json({ error: 'bad_id' }, 400);
-    const p = parse(name, await c.req.json().catch(() => null), true);
+    let body = await c.req.json().catch(() => null);
+    if (name === 'bayans') body = await prepareBayan(body);
+    const p = parse(name, body, true);
     if (p.error) return c.json({ error: 'invalid', issues: p.error }, 400);
     const db = drizzle(c.env.DB);
     try {
