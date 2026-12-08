@@ -13,10 +13,13 @@ export function prayerDay(date = new Date(), loc = DHAKA) {
   const t = new PrayerTimes(new Coordinates(loc.lat, loc.lng), date, params);
   const list = ORDER.map(k => ({ key: k, name: PRAYER_NAMES[k], time: t[k] as Date }));
   const now = date.getTime();
-  let next = list.find(p => p.time.getTime() > now) ?? null;
-  if (!next) {
-    const tomorrow = new PrayerTimes(new Coordinates(loc.lat, loc.lng), new Date(date.getTime() + 86400000), params);
-    next = { key: 'fajr', name: PRAYER_NAMES.fajr, time: tomorrow.fajr };
-  }
-  return { list, next, minutesLeft: Math.max(0, Math.round((next.time.getTime() - now) / 60000)) };
+  const at = (offsetDays: number) => new PrayerTimes(new Coordinates(loc.lat, loc.lng), new Date(date.getTime() + offsetDays * 86400000), params);
+  const i = list.findIndex(p => p.time.getTime() > now);
+  const next = i >= 0 ? list[i] : { key: 'fajr' as PrayerKey, name: PRAYER_NAMES.fajr, time: at(1).fajr };
+  // Previous prayer start: before today's Fajr it is yesterday's Isha.
+  const prevTime = i > 0 ? list[i - 1].time : i === 0 ? at(-1).isha : list[list.length - 1].time;
+  const span = next.time.getTime() - prevTime.getTime();
+  /** 0…1: how far we are from the previous prayer to the next one. */
+  const progress = span > 0 ? Math.min(1, Math.max(0, (now - prevTime.getTime()) / span)) : 0;
+  return { list, next, progress, minutesLeft: Math.max(0, Math.round((next.time.getTime() - now) / 60000)) };
 }

@@ -35,6 +35,20 @@ Numbers, dates and times are shown in Bangla numerals (`lib/bn.ts`); dates show 
 `AppBar`, `Screen`, `PrayerStrip`, `ScheduleCard`, `Poster`, `BayanCard`, `BookCover`, `AmalSummary`, `Empty`,
 `Html` (sanitized subset renderer), `YouTubePlayer` (branded frame, YouTube attribution kept), `PdfView`.
 
+## Motion (`components/Motion.tsx`, tokens `motion` in `packages/ui`)
+The app should feel alive, never busy, and never slower. Like turning a page: short, soft landing, then still.
+- **Cheap only:** animate opacity and transform. Web uses CSS keyframes/transitions (no JS per frame);
+  phones use `Animated` with the native driver. No animation library (no extra bundle).
+- **Once, on arrival:** `Enter` (rise/fade/scale/drawX) when content appears; lists stagger 55ms, capped at 8 items
+  so long lists never wait. Nothing loops except `Placeholder` while data loads.
+- **Feedback:** `Tap` (drop-in Pressable) sinks to 0.97 on press and springs back; `Toggle` grows selection marks
+  (tab pill, active row); `Pop` bounces the zikr count; the zikr ring glides; light haptic per count on phones,
+  success haptic when the target is reached.
+- **Signature:** section hairlines draw outward from the gold stars; the prayer strip has a gold thread filling
+  from the previous prayer to the next.
+- **Reduced motion:** every primitive is a no-op when the OS asks for reduced motion (`useReducedMotion`).
+- Use the primitives — never hand-roll `Animated` in screens. No parallax, no bouncing icons, no infinite pulses.
+
 ## Banned ("AI slop")
 Gradients, glassmorphism, glows, emoji as icons, purple/blue SaaS palettes, uppercase tracked labels,
 identical card grids, meaningless stats, stock illustrations, filler copy, English UI strings.

@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { BookText, CalendarDays, CircleUserRound, ChevronRight, HandHeart, HeartHandshake, Landmark, MessageCircleQuestion, ScrollText, Settings, UserRound, type LucideIcon } from 'lucide-react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/components/Screen';
@@ -6,6 +6,7 @@ import { AppBar } from '@/components/AppBar';
 import { SectionTitle } from '@/components/Ornament';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
+import { Enter } from '@/components/Motion';
 
 type Item = { href: string; label: string; hint?: string; Icon: LucideIcon };
 const GROUPS: { title: string; items: Item[] }[] = [
@@ -35,9 +36,9 @@ export default function More() {
       {GROUPS.map((g, gi) => (
         <View key={g.title}>
           <SectionTitle first={gi === 0}>{g.title}</SectionTitle>
-          <View style={{ backgroundColor: c.surface, borderRadius: 10, borderWidth: 1, borderColor: c.line }}>
+          <Enter index={gi} style={{ backgroundColor: c.surface, borderRadius: 10, borderWidth: 1, borderColor: c.line }}>
             {g.items.map((it, i) => (
-              <PressLink key={it.href} href={it.href as never} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, minHeight: 64, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: c.line, backgroundColor: pressed ? c.surface2 : 'transparent' })}>
+              <PressLink key={it.href} href={it.href as never} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, minHeight: 64, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: c.line, backgroundColor: pressed ? c.surface2 : 'transparent' })} scaleTo={0.99}>
                   <it.Icon color={c.primaryText} size={fs(1.35)} strokeWidth={1.75} />
                   <View style={{ flex: 1 }}>
                     <T v="bodyMedium">{it.label}</T>
@@ -46,7 +47,7 @@ export default function More() {
                   <ChevronRight color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
                 </PressLink>
             ))}
-          </View>
+          </Enter>
         </View>
       ))}
     </Screen>

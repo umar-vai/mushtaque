@@ -5,6 +5,7 @@ import { BookOpen, Ellipsis, House, PlayCircle, Sparkles, type LucideIcon } from
 import { desktopBreakpoint, minTapTarget } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { T } from './T';
+import { Tap, Toggle } from './Motion';
 import { TextSizeControl } from './TextSizeControl';
 
 export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: string) => boolean }[] = [
@@ -15,7 +16,7 @@ export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: s
   { href: '/more', label: 'আরও', Icon: Ellipsis, match: p => ['/more', '/page', '/articles', '/schedule', '/settings', '/duas'].some(x => p.startsWith(x)) },
 ];
 
-/** Bottom tab bar (phone). Labeled icons, pill on the active tab, 60px tall targets. */
+/** Bottom tab bar (phone). Labeled icons, pill on the active tab (grows in when selected), 60px tall targets. */
 export function BottomTabs() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -27,14 +28,16 @@ export function BottomTabs() {
       {TABS.map(({ href, label, Icon, match }) => {
         const on = match(path);
         return (
-          <Pressable key={href} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}
+          <Tap key={href} scaleTo={0.92} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}
             onPress={() => router.navigate(href as never)}
             style={{ flex: 1, minHeight: 60, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 12 }}>
-            <View style={{ width: 56, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primarySoft : 'transparent' }}>
-              <Icon color={on ? c.primaryText : c.muted} size={26} strokeWidth={1.75} />
+            <View style={{ width: 56, height: 32, alignItems: 'center', justifyContent: 'center' }}>
+              <Toggle on={on} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 16, backgroundColor: c.primarySoft }} />
+              {/* position: relative keeps the icon painted above the (positioned) pill */}
+              <View style={{ position: 'relative' }}><Icon color={on ? c.primaryText : c.muted} size={26} strokeWidth={1.75} /></View>
             </View>
             <T v="label" style={{ color: on ? c.primaryText : c.muted }}>{label}</T>
-          </Pressable>
+          </Tap>
         );
       })}
     </View>

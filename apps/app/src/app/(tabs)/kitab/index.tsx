@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { BookOpen, Search } from 'lucide-react-native';
 import { desktopBreakpoint, fonts, radius } from '@drmushtaque/ui';
@@ -15,6 +15,7 @@ import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
+import { Enter, Placeholder } from '@/components/Motion';
 
 const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ? 0 : 1))} এমবি` : '');
 
@@ -62,8 +63,13 @@ export default function Library() {
 
       <SectionTitle>সব কিতাব</SectionTitle>
       {!loading && !shown.length ? <Empty title="কোনো কিতাব মেলেনি" body="অন্য নাম লিখে খুঁজে দেখুন।" /> : null}
+      {loading && !books.length ? (
+        <View style={{ flexDirection: 'row', gap: 14, paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
+          {Array.from({ length: cols }, (_, i) => <Placeholder key={i} style={{ flex: 1, aspectRatio: 0.7, borderRadius: 3, backgroundColor: c.surface2 }} />)}
+        </View>
+      ) : null}
       {rows.map((row, r) => (
-        <View key={r}>
+        <Enter key={`${cat ?? ''}-${r}`} index={r}>
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
             {row.map(b => (
               <PressLink key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} accessibilityLabel={`${b.title}, পড়ুন`} style={{ flex: 1, alignItems: 'center' }}>
@@ -81,7 +87,7 @@ export default function Library() {
             ))}
             {Array.from({ length: cols - row.length }, (_, i) => <View key={'y' + i} style={{ flex: 1 }} />)}
           </View>
-        </View>
+        </Enter>
       ))}
     </Screen>
   );

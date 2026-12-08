@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseFeed } from './youtube';
+import { cleanTitle, parseFeed } from './youtube';
 
 const feed = `<?xml version="1.0"?><feed>
 <title>Channel</title>
@@ -19,5 +19,16 @@ describe('parseFeed', () => {
 
   it('does not take the channel title as a video', () => {
     expect(parseFeed('<feed><title>Channel</title></feed>')).toEqual([]);
+  });
+});
+
+describe('cleanTitle', () => {
+  it('drops the channel name at the end, keeps the rest', () => {
+    expect(cleanTitle('মানুষের মনোজগৎ ঠিক করার উপায় | মানসিক প্রশান্তি | ড. মুশতাক আহমাদ')).toBe('মানুষের মনোজগৎ ঠিক করার উপায় | মানসিক প্রশান্তি');
+    expect(cleanTitle('কারা বিনা হিসাবে জান্নাতে যাবে! | Dr. Mushtaq Ahmed')).toBe('কারা বিনা হিসাবে জান্নাতে যাবে!');
+    expect(cleanTitle('কেন আসমানে  রুহ বানাতে হবে')).toBe('কেন আসমানে রুহ বানাতে হবে');
+  });
+  it('never empties a title that is only the name', () => {
+    expect(cleanTitle('Dr. Mushtaque Ahmad')).toBe('Dr. Mushtaque Ahmad');
   });
 });

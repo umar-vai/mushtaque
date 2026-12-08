@@ -30,6 +30,8 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Native check on an Android phone (Expo Go)
 - [ ] Bayan audio player (expo-audio, background playback) once audio files exist in R2
 - [ ] Accessibility + design critique pass on every screen
+- [x] Motion system (`components/Motion.tsx`): entrance stagger, press feedback, tab pill, section hairlines,
+      prayer progress thread, zikr ring glide + haptics, loading placeholders; reduced-motion aware, CSS on web
 
 ## Phase 3 — Auth & admin (see docs/auth-and-admin.md)
 - [x] Better Auth (Google) on Workers + D1, roles user/editor/admin, ADMIN_EMAILS bootstrap
@@ -42,14 +44,17 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Notices shown in the app (home banner) + push on publish (Phase 4)
 
 ## Phase 4 — Integrations
-- [ ] YouTube RSS cron → bayans (code exists: `apps/api/src/youtube.ts`; needs channel id)
+- [~] YouTube RSS cron → bayans: channel `UCcJCKagn8EDWru7lk19H_Vg` (youtube.com/@DrMushtaque) set in wrangler,
+      runs every 15 min, trailing channel name stripped from titles. RSS only lists the newest 15 videos →
+      [ ] one-off backfill of the older videos (since 2016)
 - [ ] Push: Expo push (app) + Web Push (browser) for new video / notices
 - [ ] Prayer times (adhan, Hanafi, Dhaka default) + reminders
 - [ ] Offline books and duas on mobile
 
 ## Phase 5 — Cutover
-- [ ] Staging at preview URL, content parity check
-- [ ] `drmushtaque.com` → Worker custom domain, `files.drmushtaque.com` → R2 custom domain
+- [x] No staging by decision; production only (merge to `main` deploys)
+- [x] `drmushtaque.com` + `www` → Worker custom domain; files served at `drmushtaque.com/files` (no separate subdomain)
+- [ ] Content parity check against the old site
 - [ ] Keep WP read-only 1–2 weeks → final backup → remove WP from Hostinger (needs owner approval) → rotate passwords
 
 ## Phase 6 — Mobile release
@@ -58,4 +63,4 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] OTA channels `preview` / `production`
 
 ## Needed from the owner
-- YouTube channel URL · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
+- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account

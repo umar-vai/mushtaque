@@ -22,8 +22,15 @@ export function parseFeed(xml: string): { id: string; title: string; published: 
     const pick = (re: RegExp) => m[1].match(re)?.[1] ?? null;
     const id = pick(/<yt:videoId>([^<]+)<\/yt:videoId>/);
     if (!id) return [];
-    return [{ id, title: decodeXml(pick(/<title>([^<]*)<\/title>/) ?? ''), published: pick(/<published>([^<]+)<\/published>/) }];
+    return [{ id, title: cleanTitle(decodeXml(pick(/<title>([^<]*)<\/title>/) ?? '')), published: pick(/<published>([^<]+)<\/published>/) }];
   });
+}
+
+/** Drops a trailing "| Dr. Mushtaq Ahmed" / "| ড. মুশতাক আহমাদ" segment: the app already says whose bayan it is. */
+export function cleanTitle(t: string) {
+  const parts = t.split('|').map(x => x.trim()).filter(Boolean);
+  while (parts.length > 1 && /(mush?taq|মুশতাক)/i.test(parts[parts.length - 1])) parts.pop();
+  return parts.join(' | ').replace(/\s{2,}/g, ' ').trim();
 }
 
 function decodeXml(s: string) {
