@@ -14,10 +14,10 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [x] Hostinger uploads listed (990 files, 2.32 GB; 145 PDFs = 2.23 GB)
 - [~] All media downloaded over HTTPS with size + magic-byte checks (`tools/migrate/download-uploads.mjs`)
 - [x] Content extracted + sanitized → `content/seed/*.json` (39 pages, 21 articles, 25 categories, 145 books)
-- [ ] Media uploaded to R2 under `legacy/<yyyy>/<mm>/<file>`
-- [ ] Seed D1 from `content/seed` (`tools/migrate/seed-d1.mjs`)
+- [~] Media uploaded to R2 under `legacy/<yyyy>/<mm>/<file>`
+- [x] Seed D1 from `content/seed` (`tools/migrate/seed-d1.mjs`) — re-run after downloads finish to fill file sizes
 - [ ] Clean up book titles/authors/categories (many PDFs have filename-based titles)
-- [ ] Legacy URL → new URL redirect table
+- [x] Legacy URL → new URL redirect table (60 rows in `redirects`)
 
 ## Phase 2 — Design system & core screens
 - [ ] Pick a design direction (artifact with 2–3 directions) → lock tokens in `packages/ui`
