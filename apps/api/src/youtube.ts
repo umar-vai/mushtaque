@@ -8,7 +8,7 @@ export async function pollYouTube(env: Env): Promise<{ added: number }> {
   if (!res.ok) throw new Error(`youtube rss ${res.status}`);
   const entries = parseFeed(await res.text());
   let added = 0;
-  for (const e of entries) {
+  for (const e of entries.filter(e => !e.short)) {
     const r = await env.DB.prepare(
       `INSERT INTO bayans (kind, title, youtube_id, published_at) VALUES ('video', ?, ?, ?) ON CONFLICT(youtube_id) DO NOTHING`,
     ).bind(e.title, e.id, e.published ?? new Date().toISOString()).run();
@@ -17,12 +17,13 @@ export async function pollYouTube(env: Env): Promise<{ added: number }> {
   return { added };
 }
 
-export function parseFeed(xml: string): { id: string; title: string; published: string | null }[] {
+/** Shorts are skipped: the bayan section is for full talks (the feed links them as /shorts/<id>). */
+export function parseFeed(xml: string): { id: string; title: string; published: string | null; short: boolean }[] {
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(m => {
     const pick = (re: RegExp) => m[1].match(re)?.[1] ?? null;
     const id = pick(/<yt:videoId>([^<]+)<\/yt:videoId>/);
     if (!id) return [];
-    return [{ id, title: cleanTitle(decodeXml(pick(/<title>([^<]*)<\/title>/) ?? '')), published: pick(/<published>([^<]+)<\/published>/) }];
+    return [{ id, title: cleanTitle(decodeXml(pick(/<title>([^<]*)<\/title>/) ?? '')), published: pick(/<published>([^<]+)<\/published>/), short: /youtube\.com\/shorts\//.test(m[1]) }];
   });
 }
 

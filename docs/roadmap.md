@@ -45,8 +45,10 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 
 ## Phase 4 — Integrations
 - [~] YouTube RSS cron → bayans: channel `UCcJCKagn8EDWru7lk19H_Vg` (youtube.com/@DrMushtaque) set in wrangler,
-      runs every 15 min, trailing channel name stripped from titles. RSS only lists the newest 15 videos →
-      [ ] one-off backfill of the older videos (since 2016)
+      runs every 15 min, trailing channel name stripped from titles, Shorts skipped (bayans = full talks).
+      RSS only lists the newest 15 videos →
+      [ ] one-off backfill of older videos: `tools/migrate/backfill-youtube.mjs` (YouTube Data API v3) — needs a
+      YouTube API key from the owner; skips Shorts/clips ≤ 3 min
 - [ ] Push: Expo push (app) + Web Push (browser) for new video / notices
 - [ ] Prayer times (adhan, Hanafi, Dhaka default) + reminders
 - [ ] Offline books and duas on mobile
@@ -63,4 +65,4 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] OTA channels `preview` / `production`
 
 ## Needed from the owner
-- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
+- ~~YouTube channel URL~~ (done: @DrMushtaque) · YouTube Data API key (one-off backfill) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account

@@ -12,8 +12,8 @@ const feed = `<?xml version="1.0"?><feed>
 describe('parseFeed', () => {
   it('reads video id, decoded title and date; skips entries without an id', () => {
     expect(parseFeed(feed)).toEqual([
-      { id: 'abc123', title: 'জুমার বয়ান & দোয়া', published: '2026-12-01T10:00:00+00:00' },
-      { id: 'def456', title: 'দ্বিতীয়', published: null },
+      { id: 'abc123', title: 'জুমার বয়ান & দোয়া', published: '2026-12-01T10:00:00+00:00', short: false },
+      { id: 'def456', title: 'দ্বিতীয়', published: null, short: false },
     ]);
   });
 
@@ -30,5 +30,13 @@ describe('cleanTitle', () => {
   });
   it('never empties a title that is only the name', () => {
     expect(cleanTitle('Dr. Mushtaque Ahmad')).toBe('Dr. Mushtaque Ahmad');
+  });
+});
+
+describe('shorts', () => {
+  it('marks entries linked as /shorts/', () => {
+    const xml = `<entry><yt:videoId>s1</yt:videoId><title>ক্লিপ</title><link rel="alternate" href="https://www.youtube.com/shorts/s1"/></entry>
+<entry><yt:videoId>v1</yt:videoId><title>বয়ান</title><link rel="alternate" href="https://www.youtube.com/watch?v=v1"/></entry>`;
+    expect(parseFeed(xml).map(e => [e.id, e.short])).toEqual([['s1', true], ['v1', false]]);
   });
 });
