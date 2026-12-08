@@ -18,6 +18,7 @@ import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
 import { Enter } from '@/components/Motion';
 import { NoticeBanner } from '@/components/NoticeBanner';
+import { OfflineNote } from '@/components/OfflineNote';
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   const { c, fs } = useTheme();
@@ -108,6 +109,7 @@ export default function Home() {
       }
     >
       <Enter variant="fade"><T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T></Enter>
+      <OfflineNote show={books.offline && !!books.data} />
       <NoticeBanner />
       <Enter index={1}>{prayer}</Enter>
       <Enter index={2}>{scheduleBlock}</Enter>

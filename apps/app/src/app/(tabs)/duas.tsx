@@ -8,6 +8,7 @@ import { Html } from '@/components/Html';
 import { SectionTitle } from '@/components/Ornament';
 import { T } from '@/components/T';
 import { Enter } from '@/components/Motion';
+import { OfflineNote } from '@/components/OfflineNote';
 
 /** Structured duas (admin-managed) first; falls back to the migrated "দোয়া-দূরূদ" page content. */
 export default function Duas() {
@@ -17,6 +18,7 @@ export default function Duas() {
   const items = duas.data?.items ?? [];
   return (
     <Screen header={<AppBar title="দোয়া-দূরূদ" back />}>
+      <OfflineNote show={(duas.offline || page.offline) && (!!items.length || !!page.data)} />
       {items.map((d, i) => (
         <View key={d.id}>
           <SectionTitle first={i === 0}>{d.title}</SectionTitle>

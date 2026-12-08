@@ -16,6 +16,8 @@ import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
 import { Enter, Placeholder } from '@/components/Motion';
+import { offlineSupported, useOfflineBooks } from '@/lib/offlineBooks';
+import { OfflineNote } from '@/components/OfflineNote';
 
 const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ? 0 : 1))} এমবি` : '');
 
@@ -23,15 +25,17 @@ export default function Library() {
   const { c, fs } = useTheme();
   const { width } = useWindowDimensions();
   const cols = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
-  const { data, loading } = useApi<BooksResponse>('/books');
+  const { data, loading, offline: noNet } = useApi<BooksResponse>('/books');
   const catList = useApi<{ items: { slug: string; name: string }[] }>('/categories');
   const catName = (slug: string) => catList.data?.items.find(x => x.slug === slug)?.name ?? slug;
   const last = useLastRead();
+  const offline = useOfflineBooks();
+  const [onPhone, setOnPhone] = useState(false);
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const books = data?.items ?? [];
   const cats = useMemo(() => [...new Set(books.map(b => b.category).filter(Boolean) as string[])], [books]);
-  const shown = books.filter(b => (!cat || b.category === cat) && (!q.trim() || b.title.toLowerCase().includes(q.trim().toLowerCase())));
+  const shown = books.filter(b => (!onPhone || !!offline.saved[b.slug]) && (!cat || b.category === cat) && (!q.trim() || b.title.toLowerCase().includes(q.trim().toLowerCase())));
   const rows: (typeof shown)[] = [];
   for (let i = 0; i < shown.length; i += cols) rows.push(shown.slice(i, i + cols));
 
@@ -44,7 +48,8 @@ export default function Library() {
       </View>
       {cats.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
-          <Chip label="সব" selected={!cat} onPress={() => setCat(null)} />
+          <Chip label="সব" selected={!cat && !onPhone} onPress={() => { setCat(null); setOnPhone(false); }} />
+          {offlineSupported && Object.keys(offline.saved).length ? <Chip label={`ফোনে রাখা (${bn(Object.keys(offline.saved).length)})`} selected={onPhone} onPress={() => { setOnPhone(!onPhone); setCat(null); }} /> : null}
           {cats.map(x => <Chip key={x} label={catName(x)} selected={cat === x} onPress={() => setCat(x)} />)}
         </ScrollView>
       ) : null}
@@ -61,6 +66,7 @@ export default function Library() {
         </View>
       ) : null}
 
+      <OfflineNote show={noNet && !!books.length} />
       <SectionTitle>সব কিতাব</SectionTitle>
       {!loading && !shown.length ? <Empty title="কোনো কিতাব মেলেনি" body="অন্য নাম লিখে খুঁজে দেখুন।" /> : null}
       {loading && !books.length ? (
@@ -82,7 +88,7 @@ export default function Library() {
             {row.map(b => (
               <View key={b.slug} style={{ flex: 1 }}>
                 <T v="meta" numberOfLines={3}>{b.title}</T>
-                <T v="label" tone="muted">{mb(b.sizeBytes)}</T>
+                <T v="label" tone={offline.saved[b.slug] ? 'primary' : 'muted'}>{offline.saved[b.slug] ? 'ফোনে আছে' : mb(b.sizeBytes)}</T>
               </View>
             ))}
             {Array.from({ length: cols - row.length }, (_, i) => <View key={'y' + i} style={{ flex: 1 }} />)}

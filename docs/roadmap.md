@@ -55,7 +55,12 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [x] Prayer reminders on phones: Settings → off / at time / 10 min before; local notifications (expo-notifications),
       3 days scheduled and rolled forward on every launch, no server; web hides the option
 - [ ] Reminder location other than Dhaka (city picker)
-- [ ] Offline books and duas on mobile
+- [x] Offline content: every API response (≤300 KB) is also kept on the device (AsyncStorage / localStorage);
+      screens show the saved copy with an "ইন্টারনেট নেই" note when the network fails (duas, books list, home…)
+- [x] Offline books on phones: "কিতাবটি পড়ুন" downloads the PDF once with progress (expo-file-system), then opens
+      it in the phone's PDF viewer (`File.preview`); "ফোনে রাখা" filter in the library, remove to free space
+- [ ] Web offline (service worker) — not planned unless asked
+- [ ] In-app native PDF reader (react-native-pdf, needs a dev build) instead of the phone's PDF app
 
 ## Phase 5 — Cutover
 - [x] No staging by decision; production only (merge to `main` deploys)
