@@ -6,17 +6,21 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [x] Monorepo (npm workspaces): `apps/app`, `apps/api`, `packages/shared`, `packages/ui`
 - [x] D1 `drmushtaque-prod` created + initial migration applied (local + remote)
 - [x] R2 bucket `drmushtaque-media` created
+- [x] Migration `.sql` files tracked in git (the `*.sql` ignore rule had left them out)
 - [x] CLAUDE.md + docs
-- [ ] GitHub Actions: CI (typecheck/test), preview deploy on PR, production deploy on `main`
-- [ ] Cloudflare API token + Expo token added as GitHub secrets (user action)
+- [x] GitHub Actions: CI (typecheck/test/web build) on PRs, production deploy on `main` (no preview deploys)
+- [x] Cloudflare API token in GitHub secrets (deploys succeed)
+- [ ] Expo token as GitHub secret (user action, needed for EAS)
 
 ## Phase 1 — Content rescue
 - [x] Hostinger uploads listed (990 files, 2.32 GB; 145 PDFs = 2.23 GB)
-- [~] All media downloaded over HTTPS with size + magic-byte checks (`tools/migrate/download-uploads.mjs`)
+- [x] All media downloaded over HTTPS with size + magic-byte checks (`tools/migrate/download-uploads.mjs`)
 - [x] Content extracted + sanitized → `content/seed/*.json` (39 pages, 21 articles, 25 categories, 145 books)
-- [~] Media uploaded to R2 under `legacy/<yyyy>/<mm>/<file>`
-- [x] Seed D1 from `content/seed` (`tools/migrate/seed-d1.mjs`) — re-run after downloads finish to fill file sizes
-- [ ] Clean up book titles/authors/categories (many PDFs have filename-based titles)
+- [x] Media uploaded to R2 under `legacy/<yyyy>/<mm>/<file>`
+- [x] Seed D1 from `content/seed` (`tools/migrate/seed-d1.mjs`) — file sizes filled; all 145 live PDF links checked
+- [x] Clean up book titles/authors/categories, hide 14 identical copies (`tools/migrate/book-cleanup.mjs`):
+      applied to `drmushtaque-prod` 2026-12-09 (131 shown, 14 hidden; backup + rollback SQL in `_private/`)
+- [ ] Office to check the new names/categories; assign categories to the 5 books left without one
 - [x] Legacy URL → new URL redirect table (60 rows in `redirects`)
 
 ## Phase 2 — Design system & core screens
