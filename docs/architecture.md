@@ -10,7 +10,7 @@
         │ static assets (web build) · /api/* · /files/* · legacy 301s · cron │
         └───────┬───────────────────────┬──────────────────────┬────────────┘
                 ▼                       ▼                      ▼
-          D1 drmushtaque-prod     R2 drmushtaque-media     YouTube RSS (cron 15 min)
+          D1 drmushtaque-prod     R2 drmushtaque-media     YouTube RSS (cron 15 min → drafts)
           (content, users,        (PDFs, images, audio;    → bayans table → push
            progress, audit)        drmushtaque.com/files)
 ```

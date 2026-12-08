@@ -1,13 +1,14 @@
-import { Pressable, Platform, type PressableProps } from 'react-native';
+import { Platform, type PressableProps } from 'react-native';
 import { router, type Href } from 'expo-router';
+import { Tap } from './Motion';
 
 /**
- * Pressable that navigates. Used instead of `<Link asChild><Pressable style={fn}>`, which on web drops
+ * Pressable that navigates (with gentle press feedback, see Motion.Tap). Used instead of `<Link asChild><Pressable style={fn}>`, which on web drops
  * function styles (rows lost flexDirection and wrapped). Web keeps link semantics for screen readers.
  */
-export function PressLink({ href, ...rest }: PressableProps & { href: Href }) {
+export function PressLink({ href, ...rest }: PressableProps & { href: Href; scaleTo?: number }) {
   return (
-    <Pressable
+    <Tap
       accessibilityRole="link"
       {...(Platform.OS === 'web' ? ({ href: typeof href === 'string' ? href : undefined } as object) : null)}
       {...rest}

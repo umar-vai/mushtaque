@@ -38,4 +38,6 @@ Audience includes elderly, non-technical people: clarity and large readable Bang
 - Admin endpoints must check role server-side (`editor`/`admin`) and write to `audit_log`.
 - YouTube: use the official IFrame player inside our branded frame; do not hide YouTube attribution or strip audio
   from YouTube (ToS / Play policy). Audio bayans are files in R2.
+- Bayan videos are hand-picked by the office (paste a link in admin; title/thumbnail come from YouTube).
+  Never bulk-import the channel (~2,500 videos); the cron only adds new channel videos as hidden drafts.
 - Work on a branch and open a PR; CI checks it. Merging to `main` deploys straight to https://drmushtaque.com (no staging site).

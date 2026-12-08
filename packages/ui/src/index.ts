@@ -53,3 +53,20 @@ export const radius = { sm: 3, md: 10, lg: 12, pill: 16, full: 999 } as const;
 export const minTapTarget = 48;
 /** Width at which the web layout switches from bottom tabs to a top navigation bar. */
 export const desktopBreakpoint = 1024;
+
+/**
+ * Motion — calm and quick, like turning a page. Only opacity/transform are animated (GPU-cheap:
+ * CSS on web, native driver on phones). Everything is skipped when the user asks for reduced motion.
+ */
+export const motion = {
+  fast: 160,      // press feedback, toggles
+  base: 320,      // things entering the screen
+  slow: 600,      // ornament lines drawing, progress
+  stagger: 55,    // delay between list items
+  maxStagger: 8,  // items after this enter together (long lists never wait)
+  rise: 12,       // px an entering item travels upward
+  pressScale: 0.97,
+  /** CSS easing (web) matching Easing.bezier(0.2, 0.7, 0.2, 1) on native: fast start, soft landing. */
+  easeCss: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+  ease: [0.2, 0.7, 0.2, 1] as const,
+} as const;

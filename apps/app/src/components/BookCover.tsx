@@ -12,7 +12,7 @@ export function BookCover({ title, width = 100 }: { title: string; width?: numbe
   const cloth = clothColors[hash(title) % clothColors.length];
   const size = Math.max(10, Math.round(width * 0.12));
   return (
-    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+    <View aria-hidden
       style={{ width, aspectRatio: 3 / 4.2, backgroundColor: cloth, borderTopLeftRadius: 3, borderBottomLeftRadius: 3, borderTopRightRadius: 6, borderBottomRightRadius: 6,
         shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, elevation: 2, overflow: 'hidden' }}>
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: 'rgba(0,0,0,0.22)' }} />

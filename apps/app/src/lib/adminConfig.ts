@@ -1,6 +1,6 @@
-import type { AdminEntity } from '@drmushtaque/shared';
+import { parseYouTubeId, type AdminEntity } from '@drmushtaque/shared';
 
-export type FieldType = 'text' | 'textarea' | 'richtext' | 'arabic' | 'number' | 'select' | 'datetime' | 'bool' | 'file';
+export type FieldType = 'text' | 'textarea' | 'richtext' | 'arabic' | 'number' | 'select' | 'datetime' | 'bool' | 'file' | 'youtube';
 export type Field = {
   name: string; label: string; type: FieldType; required?: boolean; hint?: string;
   options?: { value: string; label: string }[];
@@ -30,8 +30,8 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
     title: 'বয়ান', singular: 'বয়ান', listTitle: r => r.title, listMeta: r => [r.kind === 'video' ? 'ভিডিও' : 'অডিও', r.place, r.status === 'draft' ? 'খসড়া' : ''].filter(Boolean).join(' · '),
     fields: [
       { name: 'kind', label: 'ধরন', type: 'select', required: true, options: [{ value: 'video', label: 'ভিডিও (YouTube)' }, { value: 'audio', label: 'অডিও ফাইল' }] },
-      { name: 'title', label: 'শিরোনাম', type: 'text', required: true },
-      { name: 'youtubeId', label: 'YouTube লিংক বা আইডি', type: 'text', when: { field: 'kind', is: 'video' }, hint: 'নতুন ভিডিও চ্যানেল থেকে নিজে থেকেই আসে; শুধু পুরনো ভিডিও হাতে যোগ করুন।' },
+      { name: 'youtubeId', label: 'YouTube ভিডিওর লিংক', type: 'youtube', required: true, when: { field: 'kind', is: 'video' }, hint: 'শুধু লিংকটি দিন: শিরোনাম ও ছবি YouTube থেকে নিজে থেকেই আসবে, ভিডিও চলবে আমাদের প্লেয়ারে। চ্যানেলের নতুন ভিডিও এখানে "খসড়া" হয়ে জমা থাকে; যেগুলো চান সেগুলো খুলে "প্রকাশিত" করুন।' },
+      { name: 'title', label: 'শিরোনাম', type: 'text', required: true, hint: 'লিংক দিলে YouTube-এর শিরোনাম বসে যায়; চাইলে বদলে নিন।' },
       { name: 'audioKey', label: 'অডিও ফাইল', type: 'file', folder: 'audio', accept: '.mp3,.m4a,.opus', when: { field: 'kind', is: 'audio' } },
       { name: 'place', label: 'স্থান', type: 'text' },
       { name: 'recordedAt', label: 'রেকর্ডের তারিখ', type: 'datetime' },
@@ -93,10 +93,9 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
 
 export const ENTITY_ORDER: AdminEntity[] = ['schedule', 'bayans', 'books', 'duas', 'notices', 'articles', 'pages', 'categories'];
 
-/** Accepts a full YouTube URL or a bare 11-character id. */
+/** Accepts a full YouTube URL or a bare 11-character id (unparseable input is sent as-is and rejected). */
 export function youtubeId(input: string): string {
-  const m = input.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/);
-  return m ? m[1] : input.trim();
+  return parseYouTubeId(input) ?? input.trim();
 }
 
 /** "2026-12-20 18:30" or "২০২৬-১২-২০ ১৮:৩০" (device time) ⇄ ISO string. */

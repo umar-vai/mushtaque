@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "worker-local", "url": "http://localhost:8787", "port": 8787 }
+    { "name": "worker-local", "url": "http://localhost:8787", "port": 8787 },
+    { "name": "app-web", "runtimeExecutable": "npx", "runtimeArgs": ["expo", "start", "--web", "--port", "8081"], "cwd": "apps/app", "port": 8081, "env": { "EXPO_PUBLIC_API_BASE": "https://drmushtaque.com" } }
   ]
 }

@@ -5,6 +5,7 @@ import { T } from '@/components/T';
 import { Chip } from '@/components/Button';
 import type { Field } from '@/lib/adminConfig';
 import { FileField } from './FileField';
+import { YouTubeField } from './YouTubeField';
 
 export function Input({ multiline, arabic, style, ...rest }: TextInputProps & { arabic?: boolean }) {
   const { c, fs } = useTheme();
@@ -24,8 +25,8 @@ export function Input({ multiline, arabic, style, ...rest }: TextInputProps & { 
   );
 }
 
-export function FieldRow({ field, value, onChange, setOther, error }: {
-  field: Field; value: any; onChange: (v: any) => void; setOther: (name: string, v: any) => void; error?: string;
+export function FieldRow({ field, value, onChange, setOther, error, values }: {
+  field: Field; value: any; onChange: (v: any) => void; setOther: (name: string, v: any) => void; error?: string; values?: Record<string, any>;
 }) {
   const { c } = useTheme();
   const label = (
@@ -47,6 +48,9 @@ export function FieldRow({ field, value, onChange, setOther, error }: {
           <Chip label="না" selected={!value} onPress={() => onChange(false)} />
         </View>
       );
+      break;
+    case 'youtube':
+      control = <YouTubeField value={value} onChange={onChange} title={values?.title ?? null} setTitle={t => setOther('title', t)} />;
       break;
     case 'file':
       control = <FileField field={field} value={value} onUploaded={(key, size) => { onChange(key); if (field.sizeField) setOther(field.sizeField, size); }} />;

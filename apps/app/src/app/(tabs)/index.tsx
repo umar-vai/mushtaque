@@ -1,4 +1,4 @@
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { ChevronRight } from 'lucide-react-native';
 import { desktopBreakpoint } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -16,6 +16,9 @@ import { BookCover } from '@/components/BookCover';
 import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
+import { Enter } from '@/components/Motion';
+import { NoticeBanner } from '@/components/NoticeBanner';
+import { OfflineNote } from '@/components/OfflineNote';
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   const { c, fs } = useTheme();
@@ -69,10 +72,12 @@ export default function Home() {
     <View>
       <SectionTitle>কিতাবখানা</SectionTitle>
       <View style={{ flexDirection: 'row', gap: wide ? 24 : 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
-        {shelf.map(b => (
-          <PressLink key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} accessibilityLabel={b.title} style={{ flex: 1 }}>
+        {shelf.map((b, i) => (
+          <Enter key={b.slug} index={i} delay={150} style={{ flex: 1 }}>
+            <PressLink href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} accessibilityLabel={b.title}>
               <BookCover title={b.title} width={wide ? 150 : 100} />
             </PressLink>
+          </Enter>
         ))}
       </View>
       <View style={{ flexDirection: 'row', gap: wide ? 24 : 14, marginTop: 6 }}>
@@ -86,10 +91,10 @@ export default function Home() {
     return (
       <Screen maxWidth={1180} contentStyle={{ paddingHorizontal: 48, paddingTop: 32 }}>
         <View style={{ flexDirection: 'row', gap: 40 }}>
-          <View style={{ flex: 1.7 }}>{prayer}<View style={{ height: 8 }} />{bayanBlock}</View>
-          <View style={{ flex: 1 }}>{scheduleBlock}{amalBlock}</View>
+          <View style={{ flex: 1.7 }}><NoticeBanner /><Enter>{prayer}</Enter><View style={{ height: 8 }} /><Enter index={2}>{bayanBlock}</Enter></View>
+          <View style={{ flex: 1 }}><Enter index={1}>{scheduleBlock}</Enter><Enter index={3}>{amalBlock}</Enter></View>
         </View>
-        {shelfBlock}
+        <Enter index={4}>{shelfBlock}</Enter>
       </Screen>
     );
   }
@@ -103,12 +108,14 @@ export default function Home() {
         />
       }
     >
-      <T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T>
-      {prayer}
-      {scheduleBlock}
-      {bayanBlock}
-      {amalBlock}
-      {shelfBlock}
+      <Enter variant="fade"><T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T></Enter>
+      <OfflineNote show={books.offline && !!books.data} />
+      <NoticeBanner />
+      <Enter index={1}>{prayer}</Enter>
+      <Enter index={2}>{scheduleBlock}</Enter>
+      <Enter index={3}>{bayanBlock}</Enter>
+      <Enter index={4}>{amalBlock}</Enter>
+      {shelfBlock ? <Enter index={5}>{shelfBlock}</Enter> : null}
     </Screen>
   );
 }

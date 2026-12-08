@@ -103,3 +103,14 @@ export const ProgressItem = z.object({
   meta: z.string().max(2000).nullish(),
 });
 export type ProgressItem = z.infer<typeof ProgressItem>;
+
+/** YouTube video id from a pasted link (watch, youtu.be, shorts, live, embed, m.) or a bare 11-character id. */
+export function parseYouTubeId(input: string | null | undefined): string | null {
+  const s = (input ?? '').trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})(?![\w-])/);
+  return m ? m[1] : null;
+}
+
+/** What the admin sees after pasting a link: YouTube's own title and thumbnail. */
+export type YouTubeMeta = { id: string; title: string; channel: string; thumbnail: string };

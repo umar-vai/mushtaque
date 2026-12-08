@@ -30,6 +30,8 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Native check on an Android phone (Expo Go)
 - [ ] Bayan audio player (expo-audio, background playback) once audio files exist in R2
 - [ ] Accessibility + design critique pass on every screen
+- [x] Motion system (`components/Motion.tsx`): entrance stagger, press feedback, tab pill, section hairlines,
+      prayer progress thread, zikr ring glide + haptics, loading placeholders; reduced-motion aware, CSS on web
 
 ## Phase 3 — Auth & admin (see docs/auth-and-admin.md)
 - [x] Better Auth (Google) on Workers + D1, roles user/editor/admin, ADMIN_EMAILS bootstrap
@@ -39,17 +41,31 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
 - [ ] Sign-in tested on a real Android build (needs EAS build; Expo Go can't use the custom scheme)
 - [ ] Reading position + bookmarks sync; admin-managed zikr list (zikr_definitions)
-- [ ] Notices shown in the app (home banner) + push on publish (Phase 4)
+- [x] Notices shown in the app: home banner (last 30 days, dismissible per device), `GET /api/notices`
+- [ ] Push on notice publish (Phase 4)
 
 ## Phase 4 — Integrations
-- [ ] YouTube RSS cron → bayans (code exists: `apps/api/src/youtube.ts`; needs channel id)
-- [ ] Push: Expo push (app) + Web Push (browser) for new video / notices
-- [ ] Prayer times (adhan, Hanafi, Dhaka default) + reminders
-- [ ] Offline books and duas on mobile
+- [x] Bayan videos are **hand-picked** (decided 2026-12-09; the channel has ~2,500 videos, no bulk import):
+      Admin → বয়ান: paste a YouTube link → YouTube title + thumbnail filled in (oEmbed, no key), plays in our player
+- [x] YouTube RSS cron (channel `UCcJCKagn8EDWru7lk19H_Vg`, every 15 min): new channel videos arrive as hidden
+      **drafts** for the office to publish; Shorts skipped; channel name stripped from titles
+- [ ] Optional, later: a "most viewed" shelf (would need a YouTube Data API key)
+- [ ] Push: Expo push (app) + Web Push (browser) for new video / notices — later, owner provides Expo + Play accounts
+- [x] Prayer times (adhan, Hanafi, Dhaka) on home with progress thread
+- [x] Prayer reminders on phones: Settings → off / at time / 10 min before; local notifications (expo-notifications),
+      3 days scheduled and rolled forward on every launch, no server; web hides the option
+- [ ] Reminder location other than Dhaka (city picker)
+- [x] Offline content: every API response (≤300 KB) is also kept on the device (AsyncStorage / localStorage);
+      screens show the saved copy with an "ইন্টারনেট নেই" note when the network fails (duas, books list, home…)
+- [x] Offline books on phones: "কিতাবটি পড়ুন" downloads the PDF once with progress (expo-file-system), then opens
+      it in the phone's PDF viewer (`File.preview`); "ফোনে রাখা" filter in the library, remove to free space
+- [ ] Web offline (service worker) — not planned unless asked
+- [ ] In-app native PDF reader (react-native-pdf, needs a dev build) instead of the phone's PDF app
 
 ## Phase 5 — Cutover
-- [ ] Staging at preview URL, content parity check
-- [ ] `drmushtaque.com` → Worker custom domain, `files.drmushtaque.com` → R2 custom domain
+- [x] No staging by decision; production only (merge to `main` deploys)
+- [x] `drmushtaque.com` + `www` → Worker custom domain; files served at `drmushtaque.com/files` (no separate subdomain)
+- [ ] Content parity check against the old site
 - [ ] Keep WP read-only 1–2 weeks → final backup → remove WP from Hostinger (needs owner approval) → rotate passwords
 
 ## Phase 6 — Mobile release
@@ -58,4 +74,4 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] OTA channels `preview` / `production`
 
 ## Needed from the owner
-- YouTube channel URL · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
+- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
