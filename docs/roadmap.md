@@ -20,11 +20,16 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [x] Legacy URL → new URL redirect table (60 rows in `redirects`)
 
 ## Phase 2 — Design system & core screens
-- [ ] Pick a design direction (artifact with 2–3 directions) → lock tokens in `packages/ui`
-- [ ] Fonts (Tiro Bangla / Noto Sans Bengali / Amiri), text-size setting, dark mode
-- [ ] Tabs: হোম · বয়ান · কিতাব · আমল · আরও
-- [ ] Home, Bayan list + player, Kitab library + PDF reader, Dua, Zikr counter, Daily amal, Schedule,
-      About Hazrat, Madrasa/Khanqah, Articles, Q&A, Donate (info)
+- [x] Design direction chosen: **A · Manuscript** (`design/directions.md`) → tokens locked in `packages/ui`
+- [x] Fonts (Tiro Bangla headings, Hind Siliguri body, Amiri Arabic), text-size control (5 steps), real dark mode
+- [x] Navigation: bottom tabs হোম · বয়ান · কিতাব · আমল · আরও on phones, top nav on desktop (≥1024px)
+- [x] Home (prayer strip, next schedule, latest bayan, today's amal, kitab shelf), Bayan list + branded player,
+      Kitab library + reader (inline PDF on web, system viewer on native), Amal zikr counter, Duas, Schedule,
+      Articles, generic pages (About, Madrasa, Fatwa, Donate…), Settings
+- [x] Deployed to the workers.dev preview; deep links verified (missing `/_expo/*` chunks now 404 instead of index.html)
+- [ ] Native check on an Android phone (Expo Go)
+- [ ] Bayan audio player (expo-audio, background playback) once audio files exist in R2
+- [ ] Accessibility + design critique pass on every screen
 
 ## Phase 3 — Auth & admin
 - [ ] Better Auth (Google) on Workers + D1, roles user/editor/admin

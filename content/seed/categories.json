@@ -1,127 +1,127 @@
 [
   {
     "slug": "fatwa",
-    "name": "fatwa",
+    "name": "ফতোয়া",
     "sortOrder": 0
   },
   {
     "slug": "kurbani",
-    "name": "kurbani",
+    "name": "কুরবানি",
     "sortOrder": 1
   },
   {
     "slug": "attoshuddhi",
-    "name": "attoshuddhi",
+    "name": "আত্মশুদ্ধি",
     "sortOrder": 2
   },
   {
     "slug": "shariat-marifat",
-    "name": "shariat-marifat",
+    "name": "শরীঅত ও মারিফত",
     "sortOrder": 3
   },
   {
     "slug": "deoband",
-    "name": "deoband",
+    "name": "দেওবন্দ",
     "sortOrder": 4
   },
   {
     "slug": "haq-batil",
-    "name": "haq-batil",
+    "name": "হক ও বাতিল",
     "sortOrder": 5
   },
   {
     "slug": "madrasa-khanqah",
-    "name": "madrasa-khanqah",
+    "name": "মাদ্রাসা ও খানকা",
     "sortOrder": 6
   },
   {
     "slug": "navi-sahaba",
-    "name": "navi-sahaba",
+    "name": "নবী ও সাহাবী",
     "sortOrder": 7
   },
   {
     "slug": "mashayekh-akabir",
-    "name": "mashayekh-akabir",
+    "name": "মাশায়েখ ও আকাবির",
     "sortOrder": 8
   },
   {
     "slug": "mawt-akhirat",
-    "name": "mawt-akhirat",
+    "name": "মওত ও আখিরাত",
     "sortOrder": 9
   },
   {
     "slug": "jannat-jahannam",
-    "name": "jannat-jahannam",
+    "name": "জান্নাত ও জাহান্নাম",
     "sortOrder": 10
   },
   {
     "slug": "dampatya-jibon",
-    "name": "dampatya-jibon",
+    "name": "দাম্পত্য জীবন",
     "sortOrder": 11
   },
   {
     "slug": "adarsho-poribar",
-    "name": "adarsho-poribar",
+    "name": "আদর্শ পরিবার",
     "sortOrder": 12
   },
   {
     "slug": "mamulat",
-    "name": "mamulat",
+    "name": "মামূলাত ও আসবাক",
     "sortOrder": 13
   },
   {
     "slug": "zikr-morakaba",
-    "name": "zikr-morakaba",
+    "name": "যিকির ও মোরাকাবা",
     "sortOrder": 14
   },
   {
     "slug": "akhlaq-adab",
-    "name": "akhlaq-adab",
+    "name": "আখলাক ও আদাব",
     "sortOrder": 15
   },
   {
     "slug": "islahe-nafs",
-    "name": "islahe-nafs",
+    "name": "ইসলাহে নফস",
     "sortOrder": 16
   },
   {
     "slug": "allah-muhabbat",
-    "name": "allah-muhabbat",
+    "name": "আল্লাহর মুহাব্বত",
     "sortOrder": 17
   },
   {
     "slug": "zat-sifat",
-    "name": "zat-sifat",
+    "name": "যাত ও সিফাত",
     "sortOrder": 18
   },
   {
     "slug": "iman-aqeeda",
-    "name": "iman-aqeeda",
+    "name": "ঈমান ও আকীদা",
     "sortOrder": 19
   },
   {
     "slug": "peer-muridi",
-    "name": "peer-muridi",
+    "name": "পীর-মুরীদী",
     "sortOrder": 20
   },
   {
     "slug": "tariqah-silsila",
-    "name": "tariqah-silsila",
+    "name": "তরীকতের সিলসিলা",
     "sortOrder": 21
   },
   {
     "slug": "namaz",
-    "name": "namaz",
+    "name": "নামায",
     "sortOrder": 22
   },
   {
     "slug": "ibadat",
-    "name": "ibadat",
+    "name": "ইবাদত",
     "sortOrder": 23
   },
   {
     "slug": "masla-masail",
-    "name": "masla-masail",
+    "name": "মাসআলা-মাসায়েল",
     "sortOrder": 24
   }
 ]

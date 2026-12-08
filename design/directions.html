@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khanqah App Directions</title>
+<meta name="claude:search" content="Three visual design directions for a Bangla-first Islamic scholar app: phone screens for home with prayer times, a bayan video player, a kitab library and PDF reader, and a zikr counter, plus a desktop home. Each direction has light and dark modes, a working text-size control and a tappable counter. Like a design-review board of mobile mockups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-devotional: calm, legible, unhurried; a review board for picking one of three
+   IDEA each direction borrows a real object: a bound manuscript, a mosque courtyard arch, a printed almanac
+   PICTURE the phones themselves, at true 390px, five screens per direction plus a scaled desktop home
+   COLOUR page is quiet warm grey; inside, ivory paper, ink green, muted gold, each tuned per direction, with night versions
+   TYPE Tiro Bangla / Noto Serif Bengali headings, Hind Siliguri / Noto Sans Bengali body, Amiri / Noto Naskh for Arabic
+   LAYOUT direction header with tokens, then a snapping row of phones, then the desktop; stacks on phones */
+:root{color-scheme:light dark;--pg:light-dark(#E8E5DD,#131412);--pk:light-dark(#1B1C19,#ECEAE3);--pm:light-dark(#55574F,#A8A99F);--pl:light-dark(#CFCBBF,#2D2F2A);--pc:light-dark(#F4F2EC,#1B1D1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--pg);color:var(--pk);font:16px/1.55 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.intro{max-width:1240px;margin:0 auto}
+.intro h1{font:600 clamp(30px,4vw,44px)/1.08 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.intro p{max-width:68ch;color:var(--pm);margin:0 0 8px}
+.jump{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px solid var(--pl);display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px)}
+.jump a{flex:none;color:var(--pk);text-decoration:none;padding:10px 16px;border-radius:10px;border:1px solid var(--pl);font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px}
+.jump a:hover{background:var(--pc)}
+.jump a b{font-family:"Hind Siliguri";font-weight:500}
+.dir{border-top:1px solid var(--pl)}
+.dh{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.dh h2{font:600 clamp(26px,3vw,36px)/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.dh h2 span{font-family:"Hind Siliguri";font-weight:500;color:var(--pm);font-size:.7em;margin-left:8px;letter-spacing:0}
+.dh ul{margin:12px 0 0;padding-left:18px;color:var(--pm)}
+.dh li{margin:4px 0}.dh li b{color:var(--pk);font-weight:600}
+.tok{background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:20px}
+.sw{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:6px;align-items:center;font-size:13px;color:var(--pm)}
+.sw i{display:block;height:32px;border-radius:6px;border:1px solid rgba(128,128,128,.25)}
+.spec{margin-top:16px;display:grid;gap:4px}
+.spec .s1{font-size:28px;line-height:1.2}.spec .s2{font-size:18px}.spec .s3{font-size:26px;direction:rtl;text-align:right}
+.spec small{color:var(--pm);font:13px Inter,sans-serif}
+.mode{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.mode button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--pl);background:transparent;color:var(--pk);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--pk);color:var(--pg);border-color:var(--pk)}
+.mode button:focus-visible,.jump a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.row{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px max(4vw,16px) 12px;max-width:none}
+.row>figure{flex:none;scroll-snap-align:center;margin:0}
+figcaption{font:500 14px Inter,"Hind Siliguri",sans-serif;color:var(--pm);text-align:center;margin-top:12px}
+.dk-cap{max-width:1240px;margin:24px auto 8px;padding:0 max(4vw,16px);color:var(--pm);font-size:14px}
+.dwrap{max-width:1240px;margin:0 auto 8px;overflow:hidden;border-radius:14px;border:1px solid var(--pl)}
+.dwrap>.desk{transform-origin:0 0;width:1280px}
+.foot{max-width:1240px;margin:0 auto;color:var(--pm);font-size:14px}
+@media(max-width:900px){.dh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.row{padding-inline:8px;gap:16px}.ph{transform:scale(.9);transform-origin:top center;margin-bottom:-84px}}
+
+/* ---------- device ---------- */
+.ph{width:390px;height:844px;border-radius:48px;background:#141414;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.12)}
+.scr{--z:1;height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--bd);font-size:calc(18px*var(--z));line-height:1.6;transition:background-color .2s,color .2s}
+.desk.scr{border-radius:0;height:auto;overflow:visible;font-size:calc(18px*var(--z))}
+:where(.scr button){font:inherit;color:inherit;cursor:pointer}
+.scr :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.ic{width:1.33em;height:1.33em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em}
+.ic.f{fill:currentColor;stroke:none}
+.sb{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:500 15px var(--bd);color:var(--ink)}
+.sb i{display:inline-block;width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.sb i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.ab{flex:none;display:flex;align-items:center;gap:8px;padding:4px 16px 12px 20px;min-height:60px}
+.ab .tt{flex:1}
+.ab h1{font:400 1.33em/1.25 var(--hd);margin:0;color:var(--ink)}
+.ab p{margin:0;font-size:.89em;color:var(--mut);line-height:1.4}
+.back{width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;margin-left:-12px;border-radius:12px}
+.tsz{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.tsz button{width:48px;height:48px;border:0;background:transparent;font-family:var(--hd);line-height:1;color:var(--ink)}
+.tsz button+button{border-left:1px solid var(--line)}
+.tsz button:first-child{font-size:16px}.tsz button:last-child{font-size:24px}
+.tsz button:hover{background:var(--sf2)}
+.main{flex:1;overflow-y:auto;padding:0 20px 28px;scrollbar-width:thin}
+.main h2{font:400 1.17em/1.3 var(--hd);margin:28px 0 12px;color:var(--ink)}
+.mut{color:var(--mut)}
+.lnk{display:flex;align-items:center;gap:6px;min-height:48px;color:var(--acct);font-weight:500;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border:0;border-radius:var(--r);background:var(--acc);color:var(--onacc);font-weight:500;font-size:1em;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid var(--line2);border-radius:var(--r);background:transparent;font-weight:500;flex:1}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--sf);padding:4px 4px 14px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;justify-content:center;color:var(--mut);text-decoration:none;font-size:.83em;font-weight:500;border-radius:12px}
+.tabs a .ic{width:26px;height:26px}
+.tabs a[aria-current]{color:var(--acct)}
+.tabs a[aria-current] .pill{background:var(--accsoft)}
+.tabs .pill{display:grid;place-items:center;width:56px;height:32px;border-radius:16px}
+.logo{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--mut);flex:none}
+.wm{font:400 1.33em/1.2 var(--hd);margin:0}
+
+/* prayer strip (shared base) */
+.pt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pc{display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:0}
+.pn{font-size:.89em;color:var(--ink2)}
+.pv{font-size:1.11em;font-weight:500;font-variant-numeric:tabular-nums}
+.nx{margin:10px 0 0;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.nx b{color:var(--ink);font-weight:600}
+/* schedule */
+.sch{display:flex;gap:16px;padding:16px}
+.sd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;text-align:center;line-height:1.25}
+.sd b{font:400 2.2em/1 var(--hd)}
+.sd span{font-size:.83em;color:var(--ink2)}
+.si h3{font:500 1.06em/1.35 var(--bd);margin:0 0 6px}
+.si p{margin:2px 0;display:flex;gap:8px;align-items:flex-start;color:var(--ink2)}
+.si p .ic{margin-top:.15em;color:var(--mut)}
+/* bayan */
+.bc{border-radius:var(--r);overflow:hidden;background:var(--sf);border:1px solid var(--line)}
+.poster{position:relative;aspect-ratio:16/9;background:var(--pbg);color:var(--pfg)}
+.poster svg.art{position:absolute;inset:0;width:100%;height:100%}
+.pp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--sf);color:var(--ink);display:grid;place-items:center;border:0}
+.pp .ic{width:28px;height:28px;margin-left:3px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:.83em;padding:0 8px;border-radius:6px}
+.bi{padding:12px 16px 16px}
+.bi h3{font:500 1.06em/1.4 var(--bd);margin:0 0 4px}
+.bi p{margin:0;font-size:.89em}
+/* amal */
+.am{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.amh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.amh b{font:400 1.8em/1 var(--hd)}
+.am ul{list-style:none;margin:0 0 14px;padding:0}
+.am li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.am li:last-child{border-bottom:0}
+.am li span:nth-child(2){font-variant-numeric:tabular-nums;color:var(--ink2)}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc2);border-radius:3px}
+.done{color:var(--acct)}
+/* player */
+.vf{position:relative}
+.vcap{display:flex;justify-content:space-between;font-size:.83em;color:var(--mut);padding:6px 2px 0}
+.ctl{padding:4px 0 0}
+.ctl h3{font:400 1.22em/1.35 var(--hd);margin:14px 0 4px}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:transparent;margin:0;--p:20%}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc2) var(--p),var(--sf2) var(--p))}
+.rng::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc2) var(--p),var(--sf2) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--acc2);border:3px solid var(--sf);margin-top:-10px}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc2);border:3px solid var(--sf)}
+.tm{display:flex;justify-content:space-between;font-size:.89em;color:var(--ink2);margin-top:-6px;font-variant-numeric:tabular-nums}
+.trn{display:flex;align-items:center;justify-content:center;gap:28px;margin:10px 0}
+.skip{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;font-size:.83em;color:var(--ink2);min-width:64px;min-height:56px;border-radius:12px}
+.skip .ic{width:28px;height:28px}
+.big{width:72px;height:72px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center}
+.big .ic{width:30px;height:30px}
+.spd{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:6px}
+.spd>span{color:var(--ink2);margin-right:4px}
+.spd .chip{min-width:0;padding:0 4px}
+.chip{min-height:48px;min-width:56px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt{display:flex;gap:10px;margin-top:12px}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:grid;grid-template-columns:2em 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);min-height:56px}
+.pl li .n{color:var(--mut);font-variant-numeric:tabular-nums}
+.pl li b{font-weight:500;display:block;line-height:1.45}
+.pl li small{font-size:.89em;color:var(--mut)}
+.pl li .d{font-size:.89em;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pl li.on b,.pl li.on .n{color:var(--acct)}
+/* library */
+.srch{display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid var(--line2);border-radius:var(--r);padding:0 14px;color:var(--mut);background:var(--sf)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:0 20px 4px}
+.chips .chip{flex:none}
+.cont{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px;background:var(--sf);border:1px solid var(--line);border-radius:var(--r)}
+.cont .bk{width:64px;flex:none;font-size:.5em}
+.cont h3{margin:0;font:500 1em/1.4 var(--bd)}
+.cont p{margin:0 0 8px;font-size:.89em}
+.bk{position:relative;aspect-ratio:3/4.2;border-radius:3px 6px 6px 3px;background:var(--cl);color:#EBD9A8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;font-family:var(--hd);box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 7px 0 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.18)}
+.bk b{font-weight:400;font-size:1.15em;line-height:1.3}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding-bottom:10px;border-bottom:3px solid var(--line2);margin-bottom:6px}
+.btl{font-size:.89em;line-height:1.35;margin:6px 0 18px}
+.btl small{display:block;color:var(--mut);font-size:.9em}
+/* reader */
+.rp{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 20px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.rp .ar{font-family:var(--ar);font-size:1.45em;line-height:1.9;direction:rtl;text-align:right;margin:0 0 10px}
+.rp p{margin:0 0 12px;line-height:1.75}
+.rp h4{font:400 1.1em var(--hd);margin:0 0 10px;text-align:center}
+.rp .src{font-size:.83em;color:var(--mut)}
+.rbar{flex:none;background:var(--sf);border-top:1px solid var(--line);padding:6px 16px 16px}
+.rbar .tm{margin-top:-4px}
+.rnav{display:flex;gap:10px;margin-top:6px}
+/* zikr */
+.zk{text-align:center;padding-top:4px}
+.zk .ar{font-family:var(--ar);font-size:2em;line-height:1.5;margin:4px 0 0;direction:rtl}
+.zk .tr{margin:0;font-size:1.06em}
+.zk .mn{margin:0;font-size:.89em;color:var(--mut)}
+.tap{position:relative;border:0;background:transparent;display:grid;place-items:center;margin:14px auto 6px;-webkit-tap-highlight-color:transparent}
+.tap .num{font:400 3.6em/1 var(--hd);font-variant-numeric:tabular-nums}
+.tap .of{display:block;font-size:.89em;color:var(--mut);margin-top:6px}
+.tap .zcol{position:absolute;display:flex;flex-direction:column;align-items:center}
+.tap:active{transform:scale(.985)}
+.zrow{display:flex;gap:10px}
+.saved{font-size:.89em;color:var(--mut);margin:10px 0 0;display:flex;gap:6px;justify-content:center;align-items:center}
+.zl{list-style:none;padding:0;margin:0}
+.zl li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.zl li .c{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.zl li.on b{color:var(--acct)}
+.zl li b{font-weight:500}
+
+/* ============ A · Manuscript ============ */
+.A{--bg:#F4EEDF;--sf:#FBF7EE;--sf2:#E9E0CB;--paper:#FCF9F1;--ink:#1D2621;--ink2:#414C45;--mut:#5A6159;--line:rgba(29,38,33,.13);--line2:rgba(29,38,33,.28);--acc:#154632;--acc2:#1E5A40;--acct:#154632;--accsoft:#DDE6D9;--onacc:#F7F1E2;--gold:#A8864A;--goldt:#7A5B24;--pbg:#183B2C;--pfg:#C9A962;--r:10px;--hd:"Tiro Bangla",serif;--bd:"Hind Siliguri",sans-serif;--ar:Amiri,serif}
+.A.dk{--bg:#111813;--sf:#18211B;--sf2:#26322A;--paper:#1C251F;--ink:#EEE7D4;--ink2:#C9C2AF;--mut:#A7A190;--line:rgba(238,231,212,.13);--line2:rgba(238,231,212,.3);--acc:#9CCBAE;--acc2:#8CC3A2;--acct:#9CCBAE;--accsoft:#22382B;--onacc:#0F1A14;--gold:#C9A962;--goldt:#D8BC7A;--pbg:#0D1F17}
+.A .frame{position:relative;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:2px;margin:4px;background:var(--sf)}
+.A .orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:28px 0 12px}
+.A .orn::before,.A .orn::after{content:"";height:1px;background:var(--gold);flex:1;opacity:.7}
+.A .orn h2{margin:0;color:var(--ink);flex:none}
+.A .orn .ic{width:16px;height:16px}
+.A .pt{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin-top:4px}
+.A .pc+.pc{border-left:1px solid var(--line)}
+.A .pc.on{background:var(--acc);color:var(--onacc)}
+.A .pc.on .pn{color:var(--onacc)}
+.A .sd{border-right:1px solid var(--line);padding-right:14px}
+.A .sd b{color:var(--acct)}
+.A .zring{width:264px;height:264px}
+.A .shelf{border-bottom-color:var(--gold)}
+.A .bk{box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 0 0 0 6px var(--cl),inset 0 0 0 7px rgba(235,217,168,.7),inset 0 0 0 9px var(--cl),inset 0 0 0 10px rgba(235,217,168,.5),0 2px 4px rgba(0,0,0,.2)}
+.A .vf{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;margin:4px}
+
+/* ============ B · Courtyard arch ============ */
+.B{--bg:#F7F5EF;--sf:#FFFFFF;--sf2:#E9E5DA;--paper:#FFFFFF;--ink:#132019;--ink2:#3C4841;--mut:#545E57;--line:rgba(19,32,25,.12);--line2:rgba(19,32,25,.26);--acc:#0D3A2B;--acc2:#0F4A36;--acct:#0D3A2B;--accsoft:#DCE7DF;--onacc:#F3ECD8;--field:#0D3A2B;--fink:#F3ECD8;--fmut:#BCC9BF;--fgold:#D9B868;--gold:#B89248;--goldt:#73581E;--pbg:#0D3A2B;--pfg:#D9B868;--r:14px;--hd:"Noto Serif Bengali",serif;--bd:"Noto Sans Bengali",sans-serif;--ar:"Noto Naskh Arabic",serif}
+.B.dk{--bg:#0A1410;--sf:#12201A;--sf2:#1E3128;--paper:#14231C;--ink:#ECE6D4;--ink2:#C6C1B1;--mut:#A2ABA3;--line:rgba(236,230,212,.12);--line2:rgba(236,230,212,.28);--acc:#D9B868;--acc2:#D9B868;--acct:#E2C47B;--accsoft:#2A3A27;--onacc:#16190F;--field:#10301F;--fink:#F0E9D5;--fmut:#AFC0B3;--fgold:#D9B868;--pbg:#0B2318}
+.B .ab h1,.B .main h2,.B .wm{font-weight:600}
+.B .fband{background:var(--field);color:var(--fink);margin:0 -20px;padding:4px 20px 22px}
+.B .fdate{margin:0 0 14px;font-size:.89em;color:var(--fmut)}
+.B .arch{background:color-mix(in srgb,var(--field) 82%,#000);border:1px solid color-mix(in srgb,var(--fgold) 55%,transparent);border-radius:50% 50% 14px 14px/120px 120px 14px 14px;text-align:center;padding:52px 16px 18px;display:flex;flex-direction:column;align-items:center}
+.B .arch span{font-size:.89em;color:var(--fmut)}
+.B .arch b{font:600 1.4em/1.3 var(--hd);color:var(--fink)}
+.B .arch strong{font:500 3em/1.1 var(--hd);color:var(--fgold);font-variant-numeric:tabular-nums}
+.B .fband .pt{margin-top:16px;border-top:1px solid rgba(243,236,216,.2);padding-top:6px}
+.B .fband .pn{color:var(--fmut)}
+.B .fband .pc.on .pv,.B .fband .pc.on .pn{color:var(--fgold)}
+.B .tile{height:14px;margin:0 -20px;background:var(--field);color:var(--fgold)}
+.B .tile svg{display:block;width:100%;height:14px}
+.B .sch{background:var(--sf);border:1px solid var(--line);border-radius:var(--r)}
+.B .sd{background:var(--field);color:var(--fink);border-radius:50% 50% 8px 8px/38px 38px 8px 8px;padding:22px 8px 10px}
+.B .sd span{color:var(--fmut)}
+.B .sd b{color:var(--fgold)}
+.B .bk{border-radius:6px}
+.B .bk .win{position:absolute;left:16%;right:16%;top:12%;bottom:22%;border:1px solid rgba(235,217,168,.55);border-radius:50% 50% 4px 4px/34% 34% 4px 4px}
+.B .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.B .vf{background:var(--field);margin:0 -20px;padding:18px 20px 14px}
+.B .vf .arcf{border-radius:50% 50% 10px 10px/64px 64px 10px 10px;overflow:hidden;border:1px solid color-mix(in srgb,var(--fgold) 55%,transparent);padding-top:52px;background:color-mix(in srgb,var(--field) 82%,#000)}
+.B .vf .poster{border-radius:0 0 10px 10px}
+.B .vcap{color:var(--fmut)}
+.B .zpanel{background:var(--field);color:var(--fink);margin:0 -20px;padding:8px 20px 20px}
+.B .zpanel .mn{color:var(--fmut)}
+.B .zpanel .tap .of{color:var(--fmut)}
+.B .zpanel .tap .num{color:var(--fink)}
+.B .zpanel .ar{color:var(--fgold)}
+.B .zpanel .btn2{border-color:rgba(243,236,216,.35);color:var(--fink)}
+.B .zpanel .saved{color:var(--fmut)}
+.B .chip[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+
+/* ============ C · Almanac ============ */
+.C{--bg:#FFFFFF;--sf:#FFFFFF;--sf2:#ECEBE6;--paper:#FFFFFF;--ink:#111111;--ink2:#383836;--mut:#565652;--line:rgba(17,17,17,.14);--line2:rgba(17,17,17,.4);--rule:#111111;--acc:#0A5A3A;--acc2:#0A5A3A;--acct:#0A5A3A;--accsoft:#E2EEE7;--onacc:#FFFFFF;--red:#A3241C;--gold:#8A6D33;--goldt:#7A5F28;--pbg:#151515;--pfg:#E9E6DD;--r:4px;--hd:"Noto Serif Bengali",serif;--bd:"Hind Siliguri",sans-serif;--ar:Amiri,serif}
+.C.dk{--bg:#0F0F0E;--sf:#0F0F0E;--sf2:#262624;--paper:#161615;--ink:#F3F1EB;--ink2:#D2CFC6;--mut:#A9A69D;--line:rgba(243,241,235,.16);--line2:rgba(243,241,235,.42);--rule:#F3F1EB;--acc:#6CCB97;--acc2:#6CCB97;--acct:#7AD3A2;--accsoft:#173326;--onacc:#0B140F;--red:#F08A80;--pbg:#1E1E1C}
+.C .ab h1,.C .main h2,.C .wm{font-weight:700}
+.C .main h2{border-top:3px solid var(--rule);padding-top:8px;margin-top:32px;font-size:1.06em}
+.C .mast{border-top:6px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0 12px;margin-top:4px}
+.C .mast b{display:block;font:700 2em/1.15 var(--hd)}
+.C .mast span{font-size:.89em;color:var(--ink2)}
+.C .ttl{list-style:none;margin:0;padding:0}
+.C .ttl li{display:grid;grid-template-columns:4.2em 1fr;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;min-height:52px}
+.C .ttl .tv{font:700 1.6em/1.2 var(--hd);text-align:right;font-variant-numeric:tabular-nums}
+.C .ttl .tn{font-size:1.06em}
+.C .ttl li.on{color:var(--acct)}
+.C .ttl li.on .tn{font-weight:600}
+.C .ttl .tg{display:block;font-size:.83em;font-weight:500}
+.C .sch{padding:12px 0 0;gap:14px}
+.C .sd{min-width:auto;align-items:flex-end;border-right:3px solid var(--rule);padding-right:14px}
+.C .sd b{font:700 3.2em/0.95 var(--hd)}
+.C .sd .fri{color:var(--red);font-weight:600}
+.C .bc{border:0;border-radius:0;background:transparent}
+.C .bi{padding:10px 0 0}
+.C .bi h3{font:700 1.2em/1.35 var(--hd)}
+.C .am{border:0;padding:0;background:transparent}
+.C .am li{grid-template-columns:1.6em 1fr auto}
+.C .bar{display:none}
+.C .ck{width:1.2em;height:1.2em;border:2px solid var(--ink);border-radius:2px;display:grid;place-items:center;margin-top:.2em}
+.C .ck.y{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.C .ck .ic{width:.9em;height:.9em;stroke-width:3}
+.C .btn{border-radius:var(--r)}
+.C .lib{list-style:none;margin:0;padding:0}
+.C .lib li{display:grid;grid-template-columns:10px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.C .lib li i{align-self:stretch;background:var(--cl);border-radius:1px}
+.C .lib b{font:700 1.11em/1.35 var(--hd);display:block}
+.C .lib small{color:var(--mut);font-size:.83em}
+.C .lib .pg{font-size:.83em;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.C .vf{border-top:6px solid var(--rule)}
+.C .vf .poster{margin-top:10px}
+.C .vcap{border-bottom:1px solid var(--rule);padding-bottom:6px}
+.C .tap .num{font:700 6.4em/0.9 var(--hd)}
+.C .tally{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:6px 0 16px}
+.C .tally i{height:14px;border:1.5px solid var(--ink);border-radius:1px}
+.C .tally i.y{background:var(--ink)}
+.C .tally i.h{background:linear-gradient(90deg,var(--ink) var(--p),transparent var(--p))}
+.C .tapbig{min-height:96px;font-size:1.2em}
+.C .chip{border-radius:4px}
+.C .rp{border-radius:0;box-shadow:none;border:0;border-top:3px solid var(--rule);padding:16px 2px}
+
+/* ============ desktop ============ */
+.desk .dnav{display:flex;align-items:center;gap:28px;padding:16px 48px;border-bottom:1px solid var(--line);background:var(--sf)}
+.desk .dnav nav{display:flex;gap:4px;flex:1}
+.desk .dnav nav a{color:var(--ink2);text-decoration:none;padding:10px 12px;border-radius:10px;min-height:48px;display:flex;align-items:center}
+.desk .dnav nav a[aria-current]{color:var(--acct);background:var(--accsoft)}
+.desk .dnav .btn{width:auto;padding:0 20px}
+.desk .dbody{padding:32px 48px 48px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px}
+.desk .dbody h2{font:400 1.33em/1.3 var(--hd);margin:0 0 14px}
+.desk .shelf6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;align-items:end}
+.desk .bi h3{font-size:1.33em}
+.desk .poster{aspect-ratio:2/1}
+.desk .dfoot{padding:24px 48px;border-top:1px solid var(--line);color:var(--mut);font-size:.89em;display:flex;justify-content:space-between}
+.B .desk-band{background:var(--field);color:var(--fink);padding:32px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);gap:40px;align-items:end}
+.B .desk-band h1{font:600 2.2em/1.2 var(--hd);margin:0 0 6px;color:var(--fink)}
+.B .desk-band .pt{border-top:1px solid rgba(243,236,216,.2);padding-top:8px}
+.B .desk-band .pn{color:var(--fmut)}
+.B .desk-band .pc.on .pv,.B .desk-band .pc.on .pn{color:var(--fgold)}
+.B .desk-band .sch{background:color-mix(in srgb,var(--field) 82%,#000);border-color:rgba(243,236,216,.2);color:var(--fink)}
+.B .desk-band .si p,.B .desk-band .si .ic{color:var(--fmut)}
+.B .desk-band .lnk{color:var(--fgold)}
+.C .cols{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:0;padding:0 48px 40px}
+.C .cols>div{padding:0 28px}
+.C .cols>div+div{border-left:1px solid var(--line2)}
+.C .cols>div:first-child{padding-left:0}.C .cols>div:last-child{padding-right:0}
+.C .dmast{margin:0 48px 24px;border-top:8px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:end;padding:14px 0}
+.C .dmast b{font:700 2.6em/1.1 var(--hd)}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="intro">
+    <h1>Three directions for the Dr. Mushtaque app</h1>
+    <p>Each direction shows five phone screens at real 390px width (home, bayan player, kitab library, PDF reader, daily amal) and the web home at desktop width. Use the night button in each section to see its dark mode. The অ buttons in every screen really change the text size, the play and speed buttons respond, and the zikr counter counts when tapped.</p>
+    <p>All schedules, dates, places and timings are sample content. The round dashed mark is a logo slot left empty on purpose, and video thumbnails are drawn placeholders, not photos.</p>
+  </div>
+</header>
+<nav class="jump" aria-label="Directions">
+  <a href="#manuscript">A · Manuscript <b>কিতাবখানা</b></a>
+  <a href="#courtyard">B · Courtyard <b>মিহরাব</b></a>
+  <a href="#almanac">C · Almanac <b>পঞ্জিকা</b></a>
+</nav>
+<main id="dirs"></main>
+<footer class="band"><p class="foot">Tokens for all three directions are summarised in design/directions.md. The direction picked becomes packages/ui.</p></footer>
+
+<script>
+{
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const I={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+book:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+amal:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
+more:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+chev:'<path d="m9 5 7 7-7 7"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+playf:'<path d="M7 4.5v15l12.5-7.5z"/>',
+pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/>',
+rw:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/>',
+ff:'<path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/>',
+head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+mark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+reset:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/>',
+cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z"/><path d="m9.5 13.5 2 2 3.5-3.5"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+star:'<rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/>'
+};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const P=[['ফজর','৫:১২'],['যোহর','১১:৫৭'],['আসর','৩:৩৯'],['মাগরিব','৫:১৫'],['ইশা','৬:৩৪']];
+const BY=[['তাওবার হাকীকত ও আল্লাহর রহমত','৪২:১৮','৬ ডিসেম্বর · খানকা শরীফ'],['দিলের ইসলাহ কেন জরুরি','৩৮:০৫','২৯ নভেম্বর · খানকা শরীফ'],['যিকিরের আদব','২৭:৪০','২২ নভেম্বর · মাদ্রাসা মিলনায়তন'],['সুন্নতের অনুসরণে শান্তি','৫১:১২','১৫ নভেম্বর · জামে মসজিদ'],['ইখলাস: আমলের প্রাণ','৩৩:৫৯','৮ নভেম্বর · খানকা শরীফ']];
+const BK=[['মিশকাত শরীফ','প্রথম খণ্ড','৬৪০','#1F4A37','হাদীস'],['গুনিয়াতুত তালিবীন','শায়খ আব্দুল কাদির জিলানী (রহ.)','৫১২','#5B2B26','তাসাউফ'],['আপ বীতী','শায়খুল হাদীস যাকারিয়া (রহ.)','৪৩২','#4F3E25','জীবনী'],['ফাযায়েলে আমল','দুই খণ্ড একত্রে','৮৮০','#2D3A33','ফাযায়েল'],['বেহেশতী জেওর','সম্পূর্ণ','৭২০','#5A3A2C','মাসায়েল'],['তালীমুদ্দীন','সহজ পাঠ','২৮৮','#36442B','মাসায়েল']];
+const AM=[['সুবহানাল্লাহ',67,100],['আলহামদুলিল্লাহ',100,100],['ইস্তিগফার',100,100],['দরূদ শরীফ',120,300],['কুরআন তিলাওয়াত',0,1,'পারা']];
+const DATE='বুধবার · ২৪ অগ্রহায়ণ ১৪৩৩ · ২৮ জুমাদাল উখরা ১৪৪৮';
+const tsz='<div class="tsz" role="group" aria-label="লেখার আকার"><button data-z="-1" aria-label="লেখা ছোট করুন">অ</button><button data-z="1" aria-label="লেখা বড় করুন">অ</button></div>';
+const sb='<div class="sb" aria-hidden="true"><span>২:৫৭</span><i></i></div>';
+const TABS=[['home','হোম'],['play','বয়ান'],['book','কিতাব'],['amal','আমল'],['more','আরও']];
+const tabs=a=>`<nav class="tabs" aria-label="প্রধান মেনু">${TABS.map(([i,l],k)=>`<a href="#" ${k===a?'aria-current="page"':''}><span class="pill">${ic(i)}</span>${l}</a>`).join('')}</nav>`;
+const ab=(t,s,back)=>`<div class="ab">${back?`<button class="back" aria-label="ফিরে যান">${ic('back')}</button>`:''}<div class="tt"><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div>${tsz}</div>`;
+const H2=(d,t)=>d==='A'?`<div class="orn">${ic('star')}<h2>${t}</h2>${ic('star')}</div>`:`<h2>${t}</h2>`;
+const tile=()=>`<div class="tile" aria-hidden="true"><svg><defs><pattern id="g${Math.random().toString(36).slice(2,7)}" width="28" height="14" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1" opacity=".7"><rect x="9" y="2" width="10" height="10"/><rect x="9" y="2" width="10" height="10" transform="rotate(45 14 7)"/><path d="M0 7h4M24 7h4"/></g></pattern></defs><rect width="100%" height="14" fill="url(#__)"/></svg></div>`.replace(/id="(g\w+)"([\s\S]*)url\(#__\)/,(m,id,mid)=>`id="${id}"${mid}url(#${id})`);
+const poster=d=>`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+${d==='C'?`<g stroke="currentColor" fill="none" opacity=".5"><path d="M0 150h320M0 158h320"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".85"><path d="M128 150V82a32 32 0 0 1 64 0v68"/><path d="M140 150V86a20 20 0 0 1 40 0v64"/></g>`
+:`<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M110 180V86q0-30 50-52 50 22 50 52v94" opacity=".9"/><path d="M124 180V90q0-22 36-40 36 18 36 40v90" opacity=".45"/><path d="M160 50v22" opacity=".8"/><path d="M152 72h16l-3 14h-10z" opacity=".9"/></g><circle cx="160" cy="80" r="3" fill="currentColor" opacity=".8"/>`}
+</svg>`;
+const prayerA=()=>`<div class="pt" role="list" aria-label="আজকের নামাজের সময়">${P.map((p,i)=>`<div class="pc ${i===2?'on':''}" role="listitem"><span class="pn">${p[0]}</span><span class="pv">${p[1]}</span></div>`).join('')}</div><p class="nx">${ic('clock')}<span>পরবর্তী <b>আসর ৩:৩৯</b> · আর ৪২ মিনিট</span></p>`;
+const prayerB=()=>`<div class="fband"><p class="fdate">বুধবার, ৯ ডিসেম্বর · ২৪ অগ্রহায়ণ ১৪৩৩</p><div class="arch"><span>পরবর্তী নামাজ</span><b>আসর</b><strong>৩:৩৯</strong><span>আর ৪২ মিনিট বাকি</span></div><div class="pt" role="list" aria-label="আজকের নামাজের সময়">${P.map((p,i)=>`<div class="pc ${i===2?'on':''}" role="listitem"><span class="pn">${p[0]}</span><span class="pv">${p[1]}</span></div>`).join('')}</div></div>${tile()}`;
+const prayerC=()=>`<ol class="ttl" aria-label="আজকের নামাজের সময়">${P.map((p,i)=>`<li class="${i===2?'on':''}"><span class="tv">${p[1]}</span><span class="tn">${p[0]}${i===2?'<span class="tg">পরবর্তী নামাজ · আর ৪২ মিনিট</span>':''}</span></li>`).join('')}</ol>`;
+const sched=d=>`<article class="sch ${d==='A'?'frame':''}"><div class="sd"><b>১১</b><span>ডিসেম্বর</span><span class="${d==='C'?'fri':''}">শুক্রবার</span></div><div class="si"><h3>ইসলাহী মজলিস ও বয়ান</h3><p>${ic('clock')}<span>বাদ আসর, বিকাল ৪টা</span></p><p>${ic('pin')}<span>জামিয়া ইসলামিয়া দারুল উলূম<br>ভালুকা, ময়মনসিংহ</span></p></div></article><a class="lnk" href="#">পুরো সফরসূচি দেখুন ${ic('chev')}</a>`;
+const bayan=(d,i=0)=>`<article class="bc"><div class="poster">${poster(d)}<button class="pp" aria-label="বয়ান চালান">${ic('playf','f')}</button><span class="dur">${BY[i][1]}</span></div><div class="bi"><h3>${BY[i][0]}</h3><p class="mut">${BY[i][2]}</p></div></article>`;
+const amSum=(d,n=3)=>`<div class="am"><div class="amh"><b>২</b><span>/ ৫ সম্পন্ন · আজকের আমল</span></div><ul>${AM.slice(0,n).map(a=>{const p=Math.round(a[1]/a[2]*100),y=a[1]>=a[2];return `<li>${d==='C'?`<span class="ck ${y?'y':''}">${y?ic('check'):''}</span>`:''}<span class="${y?'done':''}">${a[0]}</span><span>${bn(a[1])}/${bn(a[2])}${a[3]?' '+a[3]:''}</span><span class="bar"><i style="width:${p}%"></i></span></li>`}).join('')}</ul><button class="btn">${ic('amal')}যিকির চালিয়ে যান</button></div>`;
+
+function home(d){
+  let top,pr;
+  if(d==='A'){top=`<div class="ab"><span class="logo" aria-label="লোগোর জায়গা"></span><div class="tt"><p class="wm">ড. মুশতাক</p><p>বুধবার, ৯ ডিসেম্বর · ঢাকা</p></div>${tsz}</div>`;pr=prayerA();}
+  if(d==='B'){top=`<div class="ab" style="background:var(--field);color:var(--fink)"><span class="logo" style="border-color:var(--fmut)" aria-label="লোগোর জায়গা"></span><div class="tt"><p class="wm" style="color:var(--fink)">ড. মুশতাক</p></div><div class="tsz" role="group" aria-label="লেখার আকার" style="border-color:rgba(243,236,216,.3)"><button data-z="-1" aria-label="লেখা ছোট করুন" style="color:var(--fink)">অ</button><button data-z="1" aria-label="লেখা বড় করুন" style="color:var(--fink);border-color:rgba(243,236,216,.3)">অ</button></div></div>`;pr=prayerB();}
+  if(d==='C'){top=`<div class="ab"><span class="logo" aria-label="লোগোর জায়গা"></span><div class="tt"><p class="wm">ড. মুশতাক</p></div>${tsz}</div>`;pr=`<div class="mast"><b>বুধবার, ৯ ডিসেম্বর</b><span>২৪ অগ্রহায়ণ ১৪৩৩ · ২৮ জুমাদাল উখরা ১৪৪৮ · ঢাকা</span></div>${prayerC()}`;}
+  return `${sb.replace('class="sb"',d==='B'?'class="sb" style="background:var(--field);color:var(--fink)"':'class="sb"')}${top}<div class="main">${pr}${H2(d,'হযরতের পরবর্তী মজলিস')}${sched(d)}${H2(d,'সর্বশেষ বয়ান')}${bayan(d)}${H2(d,'আজকের আমল')}${amSum(d)}</div>${tabs(0)}`;
+}
+function player(d){
+  const frame=d==='B'?`<div class="vf"><div class="arcf"><div class="poster">${poster(d)}<button class="pp" aria-label="ভিডিও চালান">${ic('playf','f')}</button></div></div><div class="vcap"><span>ইউটিউব থেকে চালানো হচ্ছে</span><span>এইচডি</span></div></div>`
+   :`<div class="vf"><div class="poster">${poster(d)}<button class="pp" aria-label="ভিডিও চালান">${ic('playf','f')}</button></div></div><div class="vcap"><span>ইউটিউব থেকে চালানো হচ্ছে</span><span>এইচডি</span></div>`;
+  return `${sb}${ab('বয়ান','খানকা শরীফ · ৬ ডিসেম্বর',1)}<div class="main">${frame}<div class="ctl"><h3>${BY[0][0]}</h3><input class="rng" type="range" min="0" max="2538" value="494" aria-label="ভিডিওর অবস্থান" style="--p:19.5%"><div class="tm"><span>৮:১৪</span><span>৪২:১৮</span></div>
+<div class="trn"><button class="skip" aria-label="১০ সেকেন্ড পিছনে">${ic('rw')}১০ সে. পিছনে</button><button class="big js-play" aria-label="চালান">${ic('playf','f')}</button><button class="skip" aria-label="১০ সেকেন্ড সামনে">${ic('ff')}১০ সে. সামনে</button></div>
+<div class="spd" role="group" aria-label="গতি"><span>গতি</span>${['০.৭৫','১','১.২৫','১.৫'].map(s=>`<button class="chip" aria-pressed="${s==='১'}">${s}×</button>`).join('')}</div>
+<div class="opt"><button class="btn2">${ic('head')}শুধু অডিও</button><button class="btn2">${ic('share')}শেয়ার</button></div></div>
+${H2(d,'এই সিরিজের আরও বয়ান')}<ol class="pl">${BY.map((b,i)=>`<li class="${i===0?'on':''}"><span class="n">${bn(i+1)}</span><span><b>${b[0]}</b><small>${b[2]}</small></span><span class="d">${b[1]}</span></li>`).join('')}</ol></div>${tabs(1)}`;
+}
+const cover=(b,d)=>`<div class="bk" style="--cl:${b[3]}">${d==='B'?'<span class="win"></span>':''}${d==='A'?`<svg class="ic" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;margin-bottom:.4em;opacity:.8" aria-hidden="true">${I.star}</svg>`:''}<b>${b[0]}</b></div>`;
+function library(d){
+  const cont=`<div class="cont">${d==='C'?'':cover(BK[0],d)}<div style="flex:1"><h3>মিশকাত শরীফ</h3><p class="mut">পৃষ্ঠা ১৪২ / ৬৪০ · গতকাল পড়েছেন</p><button class="btn">${ic('book')}পড়া চালিয়ে যান</button></div></div>`;
+  let list;
+  if(d==='A') list=[BK.slice(0,3),BK.slice(3,6)].map(r=>`<div class="shelf">${r.map(b=>cover(b,d)).join('')}</div><div class="shelf" style="border:0;padding:0;margin:0">${r.map(b=>`<p class="btl">${b[0]}<small>${bn(b[2])} পৃষ্ঠা</small></p>`).join('')}</div>`).join('');
+  if(d==='B') list=`<div class="grid2">${BK.slice(0,4).map(b=>`<div>${cover(b,d)}<p class="btl">${b[0]}<small>${b[1]}</small></p></div>`).join('')}</div>`;
+  if(d==='C') list=`<ul class="lib">${BK.map(b=>`<li style="--cl:${b[3]}"><i></i><span><b>${b[0]}</b><small>${b[1]} · ${b[4]}</small></span><span class="pg">${b[2]}<br>পৃষ্ঠা</span></li>`).join('')}</ul>`;
+  return `${sb}${ab('কিতাব','৬টি কিতাব · পিডিএফ',0)}<div class="main"><div class="srch">${ic('search')}<span>কিতাবের নাম খুঁজুন</span></div><div class="chips" role="group" aria-label="বিভাগ">${['সব','হাদীস','তাসাউফ','জীবনী','মাসায়েল'].map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join('')}</div>${cont}${H2(d,'সব কিতাব')}${list}</div>${tabs(2)}`;
+}
+function reader(d){
+  return `${sb}${ab('মিশকাত শরীফ','প্রথম খণ্ড · কিতাবুল ঈমান',1)}<div class="main"><div class="rp"><h4>নিয়তের অধ্যায়</h4><p class="ar">عَنْ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ ﷺ: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p><p>হযরত উমর ইবনুল খাত্তাব (রা.) থেকে বর্ণিত, রাসূলুল্লাহ ﷺ বলেছেন: সকল আমল নিয়তের উপর নির্ভরশীল। প্রত্যেক ব্যক্তি তা-ই পাবে, যার সে নিয়ত করেছে।</p><p class="src">— সহীহ বুখারী ও সহীহ মুসলিম</p><p><b>ব্যাখ্যা:</b> আলেমগণ এই হাদীসকে দ্বীনের মূল ভিত্তিগুলোর একটি বলেছেন। বাহ্যিক আমল যত বড়ই হোক, আল্লাহর কাছে তার মূল্য ঠিক হয় অন্তরের উদ্দেশ্য দিয়ে। তাই প্রতিটি কাজের শুরুতে নিয়ত শুদ্ধ করে নেওয়া চাই।</p></div></div>
+<div class="rbar"><input class="rng" type="range" min="1" max="640" value="142" aria-label="পৃষ্ঠা" style="--p:22%"><div class="tm"><span>পৃষ্ঠা ১৪২</span><span>মোট ৬৪০</span></div><div class="rnav"><button class="btn2">${ic('back')}আগের পাতা</button><button class="btn2" aria-label="বুকমার্ক" style="flex:none;width:56px">${ic('mark')}</button><button class="btn2">পরের পাতা ${ic('chev')}</button></div></div>`;
+}
+function ringSVG(d,c){
+  if(d==='A'){const R=118,L=2*Math.PI*R;return `<svg class="zring" viewBox="0 0 264 264" aria-hidden="true"><circle cx="132" cy="132" r="128" fill="none" stroke="var(--gold)" stroke-width="1"/><circle cx="132" cy="132" r="${R}" fill="var(--sf)" stroke="var(--sf2)" stroke-width="8"/><circle class="zp" cx="132" cy="132" r="${R}" fill="none" stroke="var(--acc2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-c/100)}" transform="rotate(-90 132 132)"/><circle cx="132" cy="132" r="104" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6"/><g transform="translate(124 22) scale(.67)" fill="var(--sf)" stroke="var(--gold)" stroke-width="1.5">${I.star}</g></svg>`;}
+  if(d==='B'){let s='';for(let i=0;i<100;i++){const a=i/100*2*Math.PI-Math.PI/2,x=132+116*Math.cos(a),y=132+116*Math.sin(a);s+=`<circle class="bd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%33===32?5.5:4}" fill="${i<c?'var(--fgold)':'none'}" stroke="var(--fgold)" stroke-width="1" opacity="${i<c?1:.45}"/>`;}return `<svg class="zring" viewBox="0 0 264 264" width="264" height="264" aria-hidden="true">${s}</svg>`;}
+  return '';
+}
+function zikr(d){
+  const c=67;
+  const tapInner=`<span class="zcol"><span class="num"><span class="zc">${bn(c)}</span></span><span class="of">১০০ বারের মধ্যে</span></span>`;
+  const counter=d==='C'
+    ?`<button class="tap js-tap" aria-label="গণনা করুন, এখন ৬৭" style="width:100%;margin-top:10px"><span class="num"><span class="zc">${bn(c)}</span></span><span class="of" style="font-size:1em">১০০ বারের মধ্যে</span></button><div class="tally" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<6?'y':i===6?'h':''}" style="--p:70%"></i>`).join('')}</div><button class="btn tapbig js-tap2">এক বার গণনা করুন</button>`
+    :`<button class="tap js-tap" aria-label="গণনা করুন, এখন ৬৭">${ringSVG(d,c)}${tapInner}</button><p class="mn" style="margin-bottom:12px">বৃত্তে চাপ দিলে এক বার গণনা হবে</p>`;
+  const body=`<p class="ar">سُبْحَانَ اللّٰهِ</p><p class="tr">সুবহানাল্লাহ</p><p class="mn">অর্থ: আল্লাহ পবিত্র</p>${counter}<div class="zrow" style="margin-top:12px"><button class="btn2 js-undo">${ic('undo')}এক কমান</button><button class="btn2 js-reset">${ic('reset')}আবার শুরু</button></div><p class="saved" role="status">${ic('cloud')}অগ্রগতি সংরক্ষিত হয়েছে</p>`;
+  return `${sb}${ab('আজকের আমল','বুধবার, ৯ ডিসেম্বর · ২ / ৫ সম্পন্ন',0)}<div class="main"><div class="zk ${d==='B'?'zpanel':''}">${body}</div>${H2(d,'আজকের তালিকা')}<ul class="zl">${AM.map((a,i)=>`<li class="${i===0?'on':''}"><b class="${a[1]>=a[2]?'done':''}">${a[0]}</b><span class="c">${i===0?'<span class="zc2">'+bn(c)+'</span>':bn(a[1])}/${bn(a[2])}${a[3]?' '+a[3]:''}</span></li>`).join('')}</ul></div>${tabs(3)}`;
+}
+function desk(d){
+  const nav=`<div class="dnav"><span class="logo" aria-label="লোগোর জায়গা"></span><p class="wm">ড. মুশতাক</p><nav aria-label="ওয়েবসাইট মেনু">${['হোম','বয়ান','কিতাব','আমল','দোয়া-দূরূদ','মাদ্রাসা','খানকা'].map((l,i)=>`<a href="#" ${i===0?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${tsz}<button class="btn">গুগল দিয়ে প্রবেশ</button></div>`;
+  const shelf=`<div class="shelf6">${BK.map(b=>`<div>${d==='C'?'':cover(b,d)}<p class="btl">${d==='C'?`<b style="font:700 1.11em var(--hd);display:block;border-top:3px solid ${b[3]};padding-top:8px">${b[0]}</b>`:b[0]}<small>${b[1]}</small></p></div>`).join('')}</div>`;
+  const foot=`<div class="dfoot"><span>খানকা ও মাদ্রাসা · ঢাকা</span><span>যোগাযোগ · দান · গোপনীয়তা নীতি</span></div>`;
+  if(d==='A') return `${nav}<div class="dbody"><div><p class="mut" style="margin:0 0 8px">${DATE} · ঢাকা</p>${prayerA()}<div style="height:28px"></div>${H2(d,'সর্বশেষ বয়ান')}${bayan(d)}</div><div>${H2(d,'হযরতের পরবর্তী মজলিস')}${sched(d)}${H2(d,'আজকের আমল')}${amSum(d)}</div></div><div style="padding:0 48px 40px">${H2(d,'কিতাবখানা')}${shelf}</div>${foot}`;
+  if(d==='B') return `${nav}<div class="desk-band"><div><p style="margin:0;color:var(--fmut)">${DATE}</p><h1>আজকের নামাজের সময়</h1><div class="pt">${P.map((p,i)=>`<div class="pc ${i===2?'on':''}"><span class="pn">${p[0]}</span><span class="pv">${p[1]}</span></div>`).join('')}</div></div><div class="arch"><span>পরবর্তী নামাজ</span><b>আসর</b><strong>৩:৩৯</strong><span>আর ৪২ মিনিট বাকি</span></div><div><p style="margin:0 0 10px;font:600 1.2em var(--hd)">হযরতের পরবর্তী মজলিস</p>${sched(d)}</div></div>${tile().replace('class="tile"','class="tile" style="margin:0"')}<div class="dbody"><div><h2>সর্বশেষ বয়ান</h2>${bayan(d)}</div><div><h2>আজকের আমল</h2>${amSum(d,4)}</div></div><div style="padding:0 48px 40px"><h2 style="font:600 1.33em var(--hd)">কিতাব</h2>${shelf}</div>${foot}`;
+  return `${nav}<div style="height:28px"></div><div class="dmast"><b>বুধবার, ৯ ডিসেম্বর ২০২৬</b><span>২৪ অগ্রহায়ণ ১৪৩৩ · ২৮ জুমাদাল উখরা ১৪৪৮ · ঢাকা</span></div><div class="cols"><div><h2 style="margin-top:0">নামাজের সময়</h2>${prayerC()}</div><div><h2 style="margin-top:0">সর্বশেষ বয়ান</h2>${bayan(d)}<ol class="pl" style="margin-top:16px">${BY.slice(1,4).map((b,i)=>`<li><span class="n">${bn(i+2)}</span><span><b>${b[0]}</b><small>${b[2]}</small></span><span class="d">${b[1]}</span></li>`).join('')}</ol></div><div><h2 style="margin-top:0">পরবর্তী মজলিস</h2>${sched(d)}<h2>আজকের আমল</h2>${amSum(d,4)}</div></div><div style="padding:0 48px 40px"><h2>কিতাব</h2>${shelf}</div>${foot}`;
+}
+const DIRS=[
+ {d:'A',id:'manuscript',name:'Manuscript',bn:'কিতাবখানা',idea:'Behaves like a well-bound kitab: ivory paper, ink-green text blocks and a fine double gold rule, the way a hand-copied manuscript frames its pages.',sig:'An eight-point star between twin hairlines marks every section heading, and nowhere else.',moment:'Cloth-bound book covers with tooled gold borders on a shelf line, and a gold-ringed tasbih counter.',type:'Tiro Bangla headings · Hind Siliguri body · Amiri for Arabic',L:['#F4EEDF','#FBF7EE','#1D2621','#154632','#A8864A','#7A5B24'],D:['#111813','#18211B','#EEE7D4','#9CCBAE','#C9A962','#D8BC7A'],f:['Tiro Bangla','Hind Siliguri','Amiri']},
+ {d:'B',id:'courtyard',name:'Courtyard',bn:'মিহরাব',idea:'Behaves like standing in a mosque courtyard: a deep green field across the top of each screen, white limestone below, and the mihrab arch as the one shape that frames what matters now.',sig:'The arch, used for the next prayer, the schedule date and the video frame, edged by a thin girih tile band.',moment:'A 100-bead tasbih ring that fills in gold as you count, and the arched next-prayer panel.',type:'Noto Serif Bengali headings · Noto Sans Bengali body · Noto Naskh Arabic',L:['#F7F5EF','#FFFFFF','#132019','#0D3A2B','#D9B868','#73581E'],D:['#0A1410','#12201A','#ECE6D4','#10301F','#D9B868','#E2C47B'],f:['Noto Serif Bengali','Noto Sans Bengali','Noto Naskh Arabic']},
+ {d:'C',id:'almanac',name:'Almanac',bn:'পঞ্জিকা',idea:'Behaves like a printed Bangla almanac or newspaper timetable: pure white, black ink, thick rules, very large numerals. The most legible of the three, with almost no ornament.',sig:'Heavy black rules above every section and prayer times as large hanging numerals in one right-aligned column.',moment:'The timetable itself, and a huge counter numeral with a printed tally strip.',type:'Noto Serif Bengali bold for headings and numerals · Hind Siliguri body · Amiri',L:['#FFFFFF','#ECEBE6','#111111','#0A5A3A','#A3241C','#8A6D33'],D:['#0F0F0E','#262624','#F3F1EB','#6CCB97','#F08A80','#CDB077'],f:['Noto Serif Bengali','Hind Siliguri','Amiri']}
+];
+const SC=[['হোম',home],['বয়ান প্লেয়ার',player],['কিতাব লাইব্রেরি',library],['পিডিএফ পাঠ',reader],['দৈনিক আমল ও যিকির',zikr]];
+document.getElementById('dirs').innerHTML=DIRS.map(o=>`<section class="dir" id="${o.id}" data-d="${o.d}"><div class="band" style="padding-bottom:0"><div class="dh"><div><h2>${o.d} · ${o.name}<span>${o.bn}</span></h2><ul><li><b>Idea.</b> ${o.idea}</li><li><b>Signature.</b> ${o.sig}</li><li><b>Moment.</b> ${o.moment}</li></ul><div class="mode" role="group" aria-label="Theme for direction ${o.d}"><button aria-pressed="true" data-m="l">Day</button><button aria-pressed="false" data-m="d">Night</button></div></div><div class="tok"><div class="sw"><span>Day</span>${o.L.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}<span>Night</span>${o.D.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div><div class="spec"><span class="s1" style="font-family:'${o.f[0]}';font-weight:${o.d==='A'?400:o.d==='B'?600:700}">হযরতের পরবর্তী মজলিস</span><span class="s2" style="font-family:'${o.f[1]}'">সকল আমল নিয়তের উপর নির্ভরশীল। আসর ৩:৩৯</span><span class="s3" style="font-family:'${o.f[2]}'">سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ</span><small>${o.type} · swatches: ground, surface, ink, primary, accent, accent text</small></div></div></div></div>
+<div class="row">${SC.map(([n,f])=>`<figure><div class="ph"><div class="scr ${o.d}">${f(o.d)}</div></div><figcaption>${n}</figcaption></figure>`).join('')}</div>
+<p class="dk-cap">Web home at 1280px, scaled to fit</p><div class="dwrap"><div class="desk scr ${o.d}">${desk(o.d)}</div></div></section>`).join('');
+
+/* interactions */
+const root=document.getElementById('dirs');
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const scr=b.closest('.scr');
+  if(b.dataset.z&&scr){const z=Math.min(1.4,Math.max(.85,(+scr.style.getPropertyValue('--z')||1)+(+b.dataset.z)*.15));scr.style.setProperty('--z',z.toFixed(2));if(scr.classList.contains('desk'))fit();return;}
+  if(b.dataset.m){const sec=b.closest('.dir');sec.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));sec.querySelectorAll('.scr').forEach(s=>s.classList.toggle('dk',b.dataset.m==='d'));return;}
+  if(b.classList.contains('chip')){b.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
+  if(b.classList.contains('js-play')){const on=b.getAttribute('aria-label')==='চালান';b.setAttribute('aria-label',on?'থামান':'চালান');b.innerHTML=ic(on?'pause':'playf','f');return;}
+  const z=b.closest('.zk');if(!z)return;
+  let c=+(z.dataset.c||67);
+  if(b.classList.contains('js-tap')||b.classList.contains('js-tap2'))c=Math.min(100,c+1);
+  else if(b.classList.contains('js-undo'))c=Math.max(0,c-1);
+  else if(b.classList.contains('js-reset'))c=0;
+  else return;
+  z.dataset.c=c;
+  const s=z.closest('.scr'),d=s.classList.contains('A')?'A':s.classList.contains('B')?'B':'C';
+  s.querySelectorAll('.zc,.zc2').forEach(n=>n.textContent=bn(c));
+  z.querySelector('.js-tap').setAttribute('aria-label','গণনা করুন, এখন '+bn(c));
+  const old=z.querySelector('.zring');if(old)old.outerHTML=ringSVG(d,c);
+  z.querySelectorAll('.tally i').forEach((t,i)=>{const f=Math.max(0,Math.min(10,c-i*10));t.className=f>=10?'y':f>0?'h':'';t.style.setProperty('--p',f*10+'%')});
+});
+const fit=()=>document.querySelectorAll('.dwrap').forEach(w=>{const k=Math.min(1,w.clientWidth/1280),dd=w.firstElementChild;dd.style.transform=`scale(${k})`;w.style.height=dd.offsetHeight*k+'px'});
+const ro=new ResizeObserver(fit);document.querySelectorAll('.dwrap').forEach(w=>ro.observe(w));
+document.fonts&&document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>

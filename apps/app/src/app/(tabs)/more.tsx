@@ -1,0 +1,55 @@
+import { Pressable, View } from 'react-native';
+import { Link } from 'expo-router';
+import { BookText, CalendarDays, ChevronRight, HandHeart, HeartHandshake, Landmark, MessageCircleQuestion, ScrollText, Settings, UserRound, type LucideIcon } from 'lucide-react-native';
+import { useTheme } from '@/theme/ThemeProvider';
+import { Screen } from '@/components/Screen';
+import { AppBar } from '@/components/AppBar';
+import { SectionTitle } from '@/components/Ornament';
+import { T } from '@/components/T';
+
+type Item = { href: string; label: string; hint?: string; Icon: LucideIcon };
+const GROUPS: { title: string; items: Item[] }[] = [
+  { title: 'হযরত ও প্রতিষ্ঠান', items: [
+    { href: '/page/about', label: 'হযরতের পরিচিতি', Icon: UserRound },
+    { href: '/schedule', label: 'সফরসূচি', hint: 'কোথায় কবে মজলিস', Icon: CalendarDays },
+    { href: '/page/মাদ্রাসা', label: 'মাদ্রাসা', Icon: Landmark },
+    { href: '/page/demra-paiti-madrasa', label: 'ডেমরা পাইটি মাদ্রাসা', Icon: Landmark },
+  ] },
+  { title: 'পড়াশোনা', items: [
+    { href: '/duas', label: 'দোয়া-দূরূদ', Icon: HandHeart },
+    { href: '/articles', label: 'প্রবন্ধ', hint: 'হযরতের লেখা ও কিতাব-পরিচিতি', Icon: ScrollText },
+    { href: '/page/fatwa-and-qa', label: 'ফতোয়া ও প্রশ্নোত্তর', Icon: MessageCircleQuestion },
+    { href: '/page/recommended-books', label: 'পড়ার জন্য প্রস্তাবিত কিতাব', Icon: BookText },
+  ] },
+  { title: 'অন্যান্য', items: [
+    { href: '/page/অনুদান', label: 'দান ও অনুদান', Icon: HeartHandshake },
+    { href: '/settings', label: 'সেটিংস', hint: 'লেখার আকার, রাতের রং', Icon: Settings },
+  ] },
+];
+
+export default function More() {
+  const { c, fs } = useTheme();
+  return (
+    <Screen header={<AppBar title="আরও" />}>
+      {GROUPS.map((g, gi) => (
+        <View key={g.title}>
+          <SectionTitle first={gi === 0}>{g.title}</SectionTitle>
+          <View style={{ backgroundColor: c.surface, borderRadius: 10, borderWidth: 1, borderColor: c.line }}>
+            {g.items.map((it, i) => (
+              <Link key={it.href} href={it.href as never} asChild>
+                <Pressable accessibilityRole="link" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, minHeight: 64, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: c.line, backgroundColor: pressed ? c.surface2 : 'transparent' })}>
+                  <it.Icon color={c.primaryText} size={fs(1.35)} strokeWidth={1.75} />
+                  <View style={{ flex: 1 }}>
+                    <T v="bodyMedium">{it.label}</T>
+                    {it.hint ? <T v="meta" tone="muted">{it.hint}</T> : null}
+                  </View>
+                  <ChevronRight color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
+                </Pressable>
+              </Link>
+            ))}
+          </View>
+        </View>
+      ))}
+    </Screen>
+  );
+}

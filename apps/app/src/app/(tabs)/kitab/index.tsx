@@ -1,0 +1,89 @@
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { Link, router } from 'expo-router';
+import { BookOpen, Search } from 'lucide-react-native';
+import { desktopBreakpoint, fonts, radius } from '@drmushtaque/ui';
+import { useTheme } from '@/theme/ThemeProvider';
+import { useApi, type BooksResponse } from '@/lib/api';
+import { useLastRead } from '@/lib/reading';
+import { bn } from '@/lib/bn';
+import { Screen } from '@/components/Screen';
+import { AppBar } from '@/components/AppBar';
+import { BookCover } from '@/components/BookCover';
+import { Button, Chip } from '@/components/Button';
+import { SectionTitle } from '@/components/Ornament';
+import { Empty } from '@/components/Empty';
+import { T } from '@/components/T';
+
+const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ? 0 : 1))} এমবি` : '');
+
+export default function Library() {
+  const { c, fs } = useTheme();
+  const { width } = useWindowDimensions();
+  const cols = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
+  const { data, loading } = useApi<BooksResponse>('/books');
+  const catList = useApi<{ items: { slug: string; name: string }[] }>('/categories');
+  const catName = (slug: string) => catList.data?.items.find(x => x.slug === slug)?.name ?? slug;
+  const last = useLastRead();
+  const [q, setQ] = useState('');
+  const [cat, setCat] = useState<string | null>(null);
+  const books = data?.items ?? [];
+  const cats = useMemo(() => [...new Set(books.map(b => b.category).filter(Boolean) as string[])], [books]);
+  const shown = books.filter(b => (!cat || b.category === cat) && (!q.trim() || b.title.toLowerCase().includes(q.trim().toLowerCase())));
+  const rows: (typeof shown)[] = [];
+  for (let i = 0; i < shown.length; i += cols) rows.push(shown.slice(i, i + cols));
+
+  return (
+    <Screen maxWidth={1100} header={<AppBar title="কিতাব" subtitle={books.length ? `${bn(books.length)}টি কিতাব · পিডিএফ` : 'পিডিএফ কিতাব'} />}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.md, paddingHorizontal: 14, backgroundColor: c.surface }}>
+        <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
+        <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম খুঁজুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম খুঁজুন"
+          style={{ flex: 1, fontFamily: fonts.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
+      </View>
+      {cats.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+          <Chip label="সব" selected={!cat} onPress={() => setCat(null)} />
+          {cats.map(x => <Chip key={x} label={catName(x)} selected={cat === x} onPress={() => setCat(x)} />)}
+        </ScrollView>
+      ) : null}
+
+      {last ? (
+        <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginTop: 18, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: radius.md }}>
+          <BookCover title={last.title} width={64} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <T v="bodyMedium">{last.title}</T>
+            <T v="meta" tone="muted">শেষবার পড়েছেন</T>
+            <Button label="পড়া চালিয়ে যান" icon={<BookOpen color={c.onPrimary} size={fs(1.2)} strokeWidth={1.75} />}
+              onPress={() => router.push({ pathname: '/kitab/[slug]', params: { slug: last.slug } })} />
+          </View>
+        </View>
+      ) : null}
+
+      <SectionTitle>সব কিতাব</SectionTitle>
+      {!loading && !shown.length ? <Empty title="কোনো কিতাব মেলেনি" body="অন্য নাম লিখে খুঁজে দেখুন।" /> : null}
+      {rows.map((row, r) => (
+        <View key={r}>
+          <View style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
+            {row.map(b => (
+              <Link key={b.slug} href={{ pathname: '/kitab/[slug]', params: { slug: b.slug } }} asChild>
+                <Pressable accessibilityRole="link" accessibilityLabel={`${b.title}, পড়ুন`} style={{ flex: 1, alignItems: 'center' }}>
+                  <BookCover title={b.title} width={Math.min(150, (Math.min(width, 1100) - 40 - 14 * (cols - 1)) / cols)} />
+                </Pressable>
+              </Link>
+            ))}
+            {Array.from({ length: cols - row.length }, (_, i) => <View key={'x' + i} style={{ flex: 1 }} />)}
+          </View>
+          <View style={{ flexDirection: 'row', gap: 14, marginTop: 6, marginBottom: 18 }}>
+            {row.map(b => (
+              <View key={b.slug} style={{ flex: 1 }}>
+                <T v="meta" numberOfLines={3}>{b.title}</T>
+                <T v="label" tone="muted">{mb(b.sizeBytes)}</T>
+              </View>
+            ))}
+            {Array.from({ length: cols - row.length }, (_, i) => <View key={'y' + i} style={{ flex: 1 }} />)}
+          </View>
+        </View>
+      ))}
+    </Screen>
+  );
+}

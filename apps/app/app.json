@@ -23,13 +23,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "output": "static",
+      "output": "single",
       "bundler": "metro",
       "lang": "bn"
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-web-browser",
+      "expo-splash-screen"
     ],
     "experiments": {
       "typedRoutes": true
