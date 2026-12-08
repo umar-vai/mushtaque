@@ -102,8 +102,11 @@ const tax = table('wp_term_taxonomy');
 const taxById = new Map(tax.map(t => [t.term_taxonomy_id, t]));
 const rel = table('wp_term_relationships');
 
+// WordPress category names were English slugs; Bangla names taken from the matching category pages.
+const PAGE_TITLE_BN = {"home": "হোম", "recommended-books": "পরামর্শকৃত কিতাব", "fatwa-and-qa": "ফতোয়া ও প্রশ্নোত্তর", "daily-amal": "দৈনিক আমল", "demra-paiti-madrasa": "ডেমরা পাইটি মাদ্রাসা", "about": "হযরতের পরিচিতি"};
+const CATEGORY_BN = {"fatwa": "ফতোয়া", "kurbani": "কুরবানি", "attoshuddhi": "আত্মশুদ্ধি", "shariat-marifat": "শরীঅত ও মারিফত", "deoband": "দেওবন্দ", "haq-batil": "হক ও বাতিল", "madrasa-khanqah": "মাদ্রাসা ও খানকা", "navi-sahaba": "নবী ও সাহাবী", "mashayekh-akabir": "মাশায়েখ ও আকাবির", "mawt-akhirat": "মওত ও আখিরাত", "jannat-jahannam": "জান্নাত ও জাহান্নাম", "dampatya-jibon": "দাম্পত্য জীবন", "adarsho-poribar": "আদর্শ পরিবার", "mamulat": "মামূলাত ও আসবাক", "zikr-morakaba": "যিকির ও মোরাকাবা", "akhlaq-adab": "আখলাক ও আদাব", "islahe-nafs": "ইসলাহে নফস", "allah-muhabbat": "আল্লাহর মুহাব্বত", "zat-sifat": "যাত ও সিফাত", "iman-aqeeda": "ঈমান ও আকীদা", "peer-muridi": "পীর-মুরীদী", "tariqah-silsila": "তরীকতের সিলসিলা", "namaz": "নামায", "ibadat": "ইবাদত", "masla-masail": "মাসআলা-মাসায়েল"};
 const categories = tax.filter(t => t.taxonomy === 'category' && t.term_id !== '1').map((t, k) => ({
-  slug: terms.get(t.term_id).slug, name: decodeHtml(terms.get(t.term_id).name), sortOrder: k,
+  slug: terms.get(t.term_id).slug, name: CATEGORY_BN[terms.get(t.term_id).slug] ?? decodeHtml(terms.get(t.term_id).name), sortOrder: k,
 }));
 function decodeHtml(s) { return s.replace(/&amp;/g, '&').replace(/&#8217;/g, '’').replace(/&#039;/g, "'").replace(/&quot;/g, '"'); }
 const catOf = id => { for (const r of rel) if (r.object_id === id) { const t = taxById.get(r.term_taxonomy_id); if (t?.taxonomy === 'category' && t.term_id !== '1') return terms.get(t.term_id).slug; } return null; };
@@ -124,7 +127,7 @@ for (const p of published) {
   }
   const body = sanitize(raw, `${p.post_type} ${p.ID}`);
   const legacyPath = p.post_type === 'page' ? '/' + slug : '/' + slug; // WP permalinks here are /%postname%/
-  if (p.post_type === 'page') pages.push({ legacyWpId: +p.ID, slug, title: decodeHtml(p.post_title), body, legacyPath, updatedAt: p.post_modified_gmt });
+  if (p.post_type === 'page') pages.push({ legacyWpId: +p.ID, slug, title: PAGE_TITLE_BN[slug] ?? decodeHtml(p.post_title), body, legacyPath, updatedAt: p.post_modified_gmt });
   else articles.push({ legacyWpId: +p.ID, slug, title: decodeHtml(p.post_title).replace(/_/g, ' '), excerpt: text(body).slice(0, 200) || null, body, categorySlug: catOf(p.ID), publishedAt: p.post_date_gmt, legacyPath });
 }
 
