@@ -35,3 +35,6 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 apps/api/public/
+
+# Schema migrations are source code, not dumps
+!apps/api/migrations/*.sql

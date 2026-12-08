@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { BookOpen, Search } from 'lucide-react-native';
@@ -21,6 +21,16 @@ import { OfflineNote } from '@/components/OfflineNote';
 
 const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ? 0 : 1))} এমবি` : '');
 
+/** A mouse can't swipe a hidden-scrollbar row, so wide screens wrap the chips instead. */
+function ChipRow({ wrap, children }: { wrap: boolean; children: ReactNode }) {
+  if (wrap) return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>{children}</View>;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+      {children}
+    </ScrollView>
+  );
+}
+
 export default function Library() {
   const { c, fs } = useTheme();
   const { width } = useWindowDimensions();
@@ -34,8 +44,13 @@ export default function Library() {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const books = data?.items ?? [];
-  const cats = useMemo(() => [...new Set(books.map(b => b.category).filter(Boolean) as string[])], [books]);
-  const shown = books.filter(b => (!onPhone || !!offline.saved[b.slug]) && (!cat || b.category === cat) && (!q.trim() || b.title.toLowerCase().includes(q.trim().toLowerCase())));
+  // Chips follow the category order set in the admin panel, not the order books happen to arrive in.
+  const cats = useMemo(() => {
+    const order = catList.data?.items.map(x => x.slug) ?? [];
+    return [...new Set(books.map(b => b.category).filter(Boolean) as string[])].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  }, [books, catList.data]);
+  const savedCount = offlineSupported ? Object.keys(offline.saved).length : 0;
+  const shown = books.filter(b => (!onPhone || !!offline.saved[b.slug]) && (!cat || b.category === cat) && (!q.trim() || `${b.title} ${b.author ?? ''}`.toLowerCase().includes(q.trim().toLowerCase())));
   const rows: (typeof shown)[] = [];
   for (let i = 0; i < shown.length; i += cols) rows.push(shown.slice(i, i + cols));
 
@@ -46,13 +61,11 @@ export default function Library() {
         <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম খুঁজুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম খুঁজুন"
           style={{ flex: 1, fontFamily: fonts.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
       </View>
-      {cats.length ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
-          <Chip label="সব" selected={!cat && !onPhone} onPress={() => { setCat(null); setOnPhone(false); }} />
-          {offlineSupported && Object.keys(offline.saved).length ? <Chip label={`ফোনে রাখা (${bn(Object.keys(offline.saved).length)})`} selected={onPhone} onPress={() => { setOnPhone(!onPhone); setCat(null); }} /> : null}
-          {cats.map(x => <Chip key={x} label={catName(x)} selected={cat === x} onPress={() => setCat(x)} />)}
-        </ScrollView>
-      ) : null}
+      {cats.length || savedCount ? <ChipRow wrap={width >= desktopBreakpoint}>
+        <Chip label="সব" selected={!cat && !onPhone} onPress={() => { setCat(null); setOnPhone(false); }} />
+        {savedCount ? <Chip label={`ফোনে রাখা (${bn(savedCount)})`} selected={onPhone} onPress={() => { setOnPhone(!onPhone); setCat(null); }} /> : null}
+        {cats.map(x => <Chip key={x} label={catName(x)} selected={cat === x} onPress={() => { setCat(x); setOnPhone(false); }} />)}
+      </ChipRow> : null}
 
       {last ? (
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginTop: 18, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: radius.md }}>
