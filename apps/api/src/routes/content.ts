@@ -1,0 +1,71 @@
+import { Hono } from 'hono';
+import { drizzle } from 'drizzle-orm/d1';
+import { and, desc, eq, gte, asc } from 'drizzle-orm';
+import * as s from '../db/schema';
+import type { AppEnv } from '../index';
+
+export const content = new Hono<AppEnv>();
+const cache = (seconds: number) => `public, max-age=${seconds}, s-maxage=${seconds * 5}`;
+
+content.get('/pages/:slug', async c => {
+  const db = drizzle(c.env.DB);
+  const [page] = await db.select().from(s.pages)
+    .where(and(eq(s.pages.slug, c.req.param('slug')), eq(s.pages.status, 'published'))).limit(1);
+  if (!page) return c.json({ error: 'not_found' }, 404);
+  c.header('cache-control', cache(60));
+  return c.json(page);
+});
+
+content.get('/articles', async c => {
+  const db = drizzle(c.env.DB);
+  const rows = await db.select({ id: s.articles.id, slug: s.articles.slug, title: s.articles.title, excerpt: s.articles.excerpt, publishedAt: s.articles.publishedAt, categoryId: s.articles.categoryId })
+    .from(s.articles).where(eq(s.articles.status, 'published')).orderBy(desc(s.articles.publishedAt)).limit(100);
+  c.header('cache-control', cache(60));
+  return c.json({ items: rows, nextCursor: null });
+});
+
+content.get('/articles/:slug', async c => {
+  const db = drizzle(c.env.DB);
+  const [row] = await db.select().from(s.articles)
+    .where(and(eq(s.articles.slug, c.req.param('slug')), eq(s.articles.status, 'published'))).limit(1);
+  if (!row) return c.json({ error: 'not_found' }, 404);
+  c.header('cache-control', cache(60));
+  return c.json(row);
+});
+
+content.get('/categories', async c => {
+  const db = drizzle(c.env.DB);
+  c.header('cache-control', cache(300));
+  return c.json({ items: await db.select().from(s.categories).orderBy(asc(s.categories.sortOrder)) });
+});
+
+content.get('/books', async c => {
+  const db = drizzle(c.env.DB);
+  const rows = await db.select().from(s.books).where(eq(s.books.status, 'published')).orderBy(asc(s.books.sortOrder), asc(s.books.title));
+  c.header('cache-control', cache(300));
+  return c.json({ items: rows, filesBaseUrl: c.env.FILES_BASE_URL });
+});
+
+content.get('/bayans', async c => {
+  const db = drizzle(c.env.DB);
+  const kind = c.req.query('kind');
+  const where = kind === 'video' || kind === 'audio'
+    ? and(eq(s.bayans.status, 'published'), eq(s.bayans.kind, kind)) : eq(s.bayans.status, 'published');
+  const rows = await db.select().from(s.bayans).where(where).orderBy(desc(s.bayans.publishedAt)).limit(60);
+  c.header('cache-control', cache(60));
+  return c.json({ items: rows, nextCursor: null });
+});
+
+content.get('/duas', async c => {
+  const db = drizzle(c.env.DB);
+  c.header('cache-control', cache(300));
+  return c.json({ items: await db.select().from(s.duas).orderBy(asc(s.duas.sortOrder)) });
+});
+
+content.get('/schedule', async c => {
+  const db = drizzle(c.env.DB);
+  const from = new Date(Date.now() - 6 * 3600_000).toISOString();
+  const rows = await db.select().from(s.scheduleEvents).where(gte(s.scheduleEvents.startsAt, from)).orderBy(asc(s.scheduleEvents.startsAt)).limit(50);
+  c.header('cache-control', cache(60));
+  return c.json({ items: rows });
+});

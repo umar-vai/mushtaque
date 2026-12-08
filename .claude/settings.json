@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)", "Bash(npm ci)", "Bash(npm run *)", "Bash(npx tsc *)",
+      "Bash(npx expo install *)", "Bash(git status)", "Bash(git diff *)", "Bash(git log *)"
+    ]
+  }
+}

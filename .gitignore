@@ -1,0 +1,37 @@
+# Private / never commit (repo is PUBLIC)
+_private/
+*.sql
+*.sql.gz
+migration-data/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+
+# deps & builds
+node_modules/
+dist/
+build/
+.expo/
+.wrangler/
+web-build/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+.claude/settings.local.json
+apps/api/public/

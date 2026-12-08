@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drmushtaque",
+  "account_id": "1fdb3252722874771d6dc733d7cd6cb4",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Web build of apps/app is exported into ./public (npm run build:web at repo root)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/files/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "drmushtaque-prod", "database_id": "026f5f4c-09c0-41ef-834c-3dbe8693c847", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "drmushtaque-media" }
+  ],
+  "vars": {
+    "FILES_BASE_URL": "https://files.drmushtaque.com",
+    "YOUTUBE_CHANNEL_ID": ""
+  },
+  // YouTube RSS poll for new bayan videos
+  "triggers": { "crons": ["*/15 * * * *"] }
+}

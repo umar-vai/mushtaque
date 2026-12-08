@@ -1,0 +1,127 @@
+[
+  {
+    "slug": "fatwa",
+    "name": "fatwa",
+    "sortOrder": 0
+  },
+  {
+    "slug": "kurbani",
+    "name": "kurbani",
+    "sortOrder": 1
+  },
+  {
+    "slug": "attoshuddhi",
+    "name": "attoshuddhi",
+    "sortOrder": 2
+  },
+  {
+    "slug": "shariat-marifat",
+    "name": "shariat-marifat",
+    "sortOrder": 3
+  },
+  {
+    "slug": "deoband",
+    "name": "deoband",
+    "sortOrder": 4
+  },
+  {
+    "slug": "haq-batil",
+    "name": "haq-batil",
+    "sortOrder": 5
+  },
+  {
+    "slug": "madrasa-khanqah",
+    "name": "madrasa-khanqah",
+    "sortOrder": 6
+  },
+  {
+    "slug": "navi-sahaba",
+    "name": "navi-sahaba",
+    "sortOrder": 7
+  },
+  {
+    "slug": "mashayekh-akabir",
+    "name": "mashayekh-akabir",
+    "sortOrder": 8
+  },
+  {
+    "slug": "mawt-akhirat",
+    "name": "mawt-akhirat",
+    "sortOrder": 9
+  },
+  {
+    "slug": "jannat-jahannam",
+    "name": "jannat-jahannam",
+    "sortOrder": 10
+  },
+  {
+    "slug": "dampatya-jibon",
+    "name": "dampatya-jibon",
+    "sortOrder": 11
+  },
+  {
+    "slug": "adarsho-poribar",
+    "name": "adarsho-poribar",
+    "sortOrder": 12
+  },
+  {
+    "slug": "mamulat",
+    "name": "mamulat",
+    "sortOrder": 13
+  },
+  {
+    "slug": "zikr-morakaba",
+    "name": "zikr-morakaba",
+    "sortOrder": 14
+  },
+  {
+    "slug": "akhlaq-adab",
+    "name": "akhlaq-adab",
+    "sortOrder": 15
+  },
+  {
+    "slug": "islahe-nafs",
+    "name": "islahe-nafs",
+    "sortOrder": 16
+  },
+  {
+    "slug": "allah-muhabbat",
+    "name": "allah-muhabbat",
+    "sortOrder": 17
+  },
+  {
+    "slug": "zat-sifat",
+    "name": "zat-sifat",
+    "sortOrder": 18
+  },
+  {
+    "slug": "iman-aqeeda",
+    "name": "iman-aqeeda",
+    "sortOrder": 19
+  },
+  {
+    "slug": "peer-muridi",
+    "name": "peer-muridi",
+    "sortOrder": 20
+  },
+  {
+    "slug": "tariqah-silsila",
+    "name": "tariqah-silsila",
+    "sortOrder": 21
+  },
+  {
+    "slug": "namaz",
+    "name": "namaz",
+    "sortOrder": 22
+  },
+  {
+    "slug": "ibadat",
+    "name": "ibadat",
+    "sortOrder": 23
+  },
+  {
+    "slug": "masla-masail",
+    "name": "masla-masail",
+    "sortOrder": 24
+  }
+]
