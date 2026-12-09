@@ -1,6 +1,6 @@
 import Svg, { Path } from 'react-native-svg';
 
-/** Google "G" mark, as Google's sign-in branding guidelines require next to "Google দিয়ে প্রবেশ করুন". */
+/** Google "G" mark, as Google's sign-in branding guidelines require next to "Google দিয়ে লগইন করুন". */
 export function GoogleMark({ size = 20 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityElementsHidden importantForAccessibility="no">

@@ -4,14 +4,19 @@
 - **Better Auth** runs inside the Worker at `/api/auth/*`, storing users and sessions in D1 (`user`, `session`, `account`, `verification`).
   Only Google sign-in is enabled. Web uses an httpOnly cookie; the Android/iOS app opens the system browser and returns via
   the `drmushtaque://` scheme, keeping the session in the phone's secure keystore (`expo-secure-store`).
-- **Roles** (`user.role`): `user` (default), `editor` (all content), `admin` (content + users + audit log).
-  Emails in the `ADMIN_EMAILS` secret are always admins (use it for the first admin; give everyone else roles in the panel).
-- **Checks are on the server**: every `/api/admin/*` route runs `requireRole` (`apps/api/src/session.ts`). The app's `/admin`
-  guard only hides screens. Writes from a browser must come from our own origin (CSRF check in `routes/admin.ts`).
+- **Roles**: `user` (default), `editor` (shown as ম্যানেজার), `admin` (everything, including the team and audit log).
+  Emails in the `ADMIN_EMAILS` secret are always admins and cannot be changed in the panel.
+- **Team** (`/admin/team`, table `team_members`, keyed by lower-case e-mail so a person can be added before their first
+  sign-in): a manager gets chosen sections plus add / edit / delete rights. Admins cannot change their own entry.
+  The rules are in `apps/api/src/access.ts` (`grantFor`, `can`); older `user.role` values still work.
+- **Checks are on the server**: every `/api/admin/*` route runs a role or section check (`apps/api/src/session.ts`,
+  `allow()` in `routes/admin.ts`). The app only hides buttons. Writes from a browser must come from our own origin
+  (CSRF check in `routes/admin.ts`).
 - **Audit log**: every create/update/delete/upload/role change writes a row to `audit_log`; deletes keep the full old row.
   Visible to admins at `/admin/audit`.
 - **Rich text** (pages, articles) is sanitized on the server with the allow-list in `packages/shared/src/sanitize.ts`.
 - **Uploads**: PDFs/audio/images go straight to R2 in 20 MB parts (`/api/admin/upload/*`), from the website on a computer.
+- **Last read** (`/api/me/last-read`): the book opened most recently on any device.
 - **Progress sync** (`/api/me/progress`): zikr counts merge by max, so taps on two devices are never lost; undo/reset overwrite.
 - **Saved list** (`/api/me/bookmarks`): newest change wins per item; removal is stored as a flag so it reaches other devices.
 

@@ -49,9 +49,3 @@ export function isDevOrigin(env: { BETTER_AUTH_URL: string }, origin: string) {
 export function adminEmails(env: Env) {
   return new Set((env.ADMIN_EMAILS ?? '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean));
 }
-
-/** Bootstrap admins (ADMIN_EMAILS) are admins even if their row says otherwise. */
-export function effectiveRole(env: Env, u: { email: string; role?: string | null }): Role {
-  if (adminEmails(env).has(u.email.toLowerCase())) return 'admin';
-  return u.role === 'admin' || u.role === 'editor' ? u.role : 'user';
-}

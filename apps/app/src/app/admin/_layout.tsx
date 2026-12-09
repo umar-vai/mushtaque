@@ -14,13 +14,13 @@ import { AdminMeContext } from '@/lib/adminMe';
 export default function AdminLayout() {
   const { c } = useTheme();
   const { me, loading } = useMe();
-  if (loading) return <Screen header={<AppBar title="পরিচালনা" />}><T tone="muted">লোড হচ্ছে…</T></Screen>;
+  if (loading) return <Screen header={<AppBar title="অ্যাডমিন" />}><T tone="muted">লোড হচ্ছে…</T></Screen>;
   if (!me || me.role === 'user') {
     return (
-      <Screen header={<AppBar title="পরিচালনা" back />}>
+      <Screen header={<AppBar title="অ্যাডমিন" back />}>
         <View style={{ gap: 16 }}>
-          <T>{me ? 'এই অংশ শুধু সম্পাদক ও পরিচালকদের জন্য। অনুমতি পেতে পরিচালকের সাথে যোগাযোগ করুন।' : 'পরিচালনা প্যানেলে যেতে আগে প্রবেশ করুন।'}</T>
-          <Button label={me ? 'হোমে ফিরে যান' : 'প্রবেশ করুন'} onPress={() => router.replace(me ? '/' : '/account')} />
+          <T>{me ? 'এই অংশ শুধু অ্যাডমিন ও ম্যানেজারদের জন্য। পারমিশন পেতে অ্যাডমিনের সাথে যোগাঅ্যাড করুন।' : 'অ্যাডমিন প্যানেলে যেতে আগে লগইন করুন।'}</T>
+          <Button label={me ? 'হোমে ফিরে যান' : 'লগইন করুন'} onPress={() => router.replace(me ? '/' : '/account')} />
         </View>
       </Screen>
     );

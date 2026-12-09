@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Image, View } from 'react-native';
-import { parseYouTubeId, type YouTubeMeta } from '@drmushtaque/shared';
+import { parseYouTubeId } from '@drmushtaque/shared/pure';
+import type { YouTubeMeta } from '@drmushtaque/shared';
 import { radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { ApiError, privateApi } from '@/lib/session';
@@ -9,8 +10,8 @@ import { Enter } from '@/components/Motion';
 import { Input } from './Fields';
 
 const ERRORS: Record<string, string> = {
-  bad_link: 'এটি YouTube ভিডিওর লিংক মনে হচ্ছে না। ভিডিওর পাতার ঠিকানাটি পুরোটা দিন।',
-  not_found: 'ভিডিওটি পাওয়া যায়নি। এটি মুছে ফেলা বা প্রাইভেট হতে পারে।',
+  bad_link: 'এটি YouTube ভিডিওর লিংক মনে হচ্ছে না। ভিডিওর পুরো লিংকটি দিন।',
+  not_found: 'ভিডিওটি পাওয়া যায়নি। এটি ডিলিট করা বা প্রাইভেট হতে পারে।',
   not_embeddable: 'এই ভিডিওটি অন্য ওয়েবসাইটে চালানো বন্ধ রাখা আছে (YouTube সেটিং)। তাই আমাদের অ্যাপে চলবে না।',
 };
 
@@ -46,7 +47,7 @@ export function YouTubeField({ value, onChange, title, setTitle }: {
           const cur = titleRef.current?.trim() ?? '';
           if (!cur || cur === autoTitle.current) { setTitle(m.title); autoTitle.current = m.title; }
         })
-        .catch((e: ApiError) => { if (live) { setMeta(null); setError(ERRORS[e.body?.error] ?? 'YouTube থেকে তথ্য আনা যায়নি। একটু পরে আবার চেষ্টা করুন।'); } })
+        .catch((e: ApiError) => { if (live) { setMeta(null); setError(ERRORS[e.body?.error] ?? 'YouTube থেকে লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।'); } })
         .finally(() => { if (live) setBusy(false); });
     }, 350);
     return () => { live = false; clearTimeout(t); };

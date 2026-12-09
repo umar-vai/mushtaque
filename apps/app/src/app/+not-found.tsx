@@ -29,9 +29,9 @@ export default function NotFound() {
   }, [path]);
   return (
     <Screen header={<AppBar title="ড. মুশতাক আহমদ" back />}>
-      {searching ? <T tone="muted">পাতাটি খোঁজা হচ্ছে…</T> : (
+      {searching ? <T tone="muted">পেজটি খোঁজা হচ্ছে…</T> : (
         <View style={{ gap: 16 }}>
-          <Empty title="পাতাটি পাওয়া যায়নি" body="হয়তো ঠিকানাটি বদলে গেছে।" />
+          <Empty title="পেজটি পাওয়া যায়নি" body="হয়তো লিংকটি বদলে গেছে।" />
           <Button label="হোমে যান" onPress={() => router.replace('/')} />
         </View>
       )}

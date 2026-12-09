@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { router, type Href } from 'expo-router';
-import { BookOpen, ChevronRight, PlayCircle, ScrollText } from 'lucide-react-native';
+import { BookOpen, ChevronRight, PlayCircle, ScrollText } from '@/components/icons';
 import type { BookmarkItem } from '@drmushtaque/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useBookmarks } from '@/lib/bookmarks';
@@ -21,8 +21,8 @@ export default function Saved() {
   const { c, fs } = useTheme();
   const { items, signedIn } = useBookmarks();
   return (
-    <Screen header={<AppBar title="সংরক্ষিত তালিকা" back />}>
-      {!items.length ? <Empty title="এখনো কিছু রাখা হয়নি" body="কোনো কিতাব, বয়ান বা প্রবন্ধ খুলে “সংরক্ষণ করে রাখুন” চাপুন।" /> : null}
+    <Screen header={<AppBar title="সেভ করা লিস্ট" back />}>
+      {!items.length ? <Empty title="এখনো কিছু রাখা হয়নি" body="কোনো কিতাব, বয়ান বা প্রবন্ধ খুলে “সেভ করে রাখুন” চাপুন।" /> : null}
       {items.map(i => {
         const k = KINDS[i.kind];
         return (
@@ -38,8 +38,8 @@ export default function Saved() {
       })}
       {!signedIn ? (
         <View style={{ gap: 12, marginTop: 24 }}>
-          <T tone="muted">এই তালিকা এখন শুধু এই ডিভাইসে আছে। Google দিয়ে প্রবেশ করলে ফোন বদলালেও থাকবে।</T>
-          <Button label="প্রবেশ করুন" onPress={() => router.push('/account')} />
+          <T tone="muted">এই লিস্ট এখন শুধু এই ডিভাইসে আছে। Google দিয়ে লগইন করলে ফোন বদলালেও থাকবে।</T>
+          <Button label="লগইন করুন" onPress={() => router.push('/account')} />
         </View>
       ) : null}
     </Screen>

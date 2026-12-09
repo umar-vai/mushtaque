@@ -6,6 +6,7 @@ import { files } from './routes/files';
 import { pollYouTube } from './youtube';
 import { createAuth, isDevOrigin } from './auth';
 import { seo } from './routes/seo';
+import { previewFor, withPreview } from './preview';
 import { me } from './routes/me';
 import { admin } from './routes/admin';
 
@@ -42,11 +43,14 @@ app.route('/', seo);
 app.get('/_expo/*', async c => {
   const res = await c.env.ASSETS.fetch(c.req.raw);
   if (res.headers.get('content-type')?.includes('text/html')) return c.text('Not found', 404);
-  return new Response(res.body, res); // asset responses have immutable headers
+  const out = new Response(res.body, res); // asset responses have immutable headers
+  // File names carry a content hash, so a phone never needs to ask about the same file twice.
+  if (res.ok) out.headers.set('cache-control', 'public, max-age=31536000, immutable');
+  return out;
 });
 
 // Paths the app itself owns: never look these up in the legacy redirect table.
-const APP_ROUTE = /^\/(?:$|bayan|kitab|amal|more|page\/|articles|duas|schedule|settings|saved|account|admin)/;
+const APP_ROUTE = /^\/(?:$|bayan|kitab|amal|more|page\/|articles|duas|schedule|settings|saved|search|account|admin)/;
 
 // Legacy WordPress URL → new URL (301), falls back to the app (static assets / SPA shell).
 app.all('*', async c => {
@@ -63,6 +67,15 @@ app.all('*', async c => {
     if (row) return c.redirect(encodeURI(row.to_path), 301);
   }
   const res = await c.env.ASSETS.fetch(c.req.raw);
+  if (c.req.method === 'GET' && res.ok && res.headers.get('content-type')?.includes('text/html')) {
+    // A failed lookup must never break the page: fall back to the plain shell.
+    const preview = await previewFor(c.env, path).catch(() => null);
+    if (preview) {
+      const out = withPreview(new Response(res.body, res), preview, url.toString());
+      out.headers.delete('etag'); // the shell's ETag no longer describes the rewritten page
+      return out;
+    }
+  }
   return new Response(res.body, res);
 });
 

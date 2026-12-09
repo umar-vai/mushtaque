@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { Megaphone, X } from 'lucide-react-native';
+import { Megaphone, X } from '@/components/icons';
 import { minTapTarget, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi } from '@/lib/api';
@@ -12,7 +12,7 @@ import { T } from './T';
 type Notice = { id: number; title: string; body: string; createdAt: string };
 const KEY = 'notices.dismissed';
 
-/** Latest notice from the office (admin → ঘোষণা) at the top of home. "বন্ধ করুন" hides it on this device. */
+/** Latest notice from the office (admin → নোটিশ) at the top of home. "বন্ধ করুন" hides it on this device. */
 export function NoticeBanner() {
   const { c, fs } = useTheme();
   const { data } = useApi<{ items: Notice[] }>('/notices');
@@ -28,9 +28,9 @@ export function NoticeBanner() {
         <View style={{ flex: 1, gap: 2 }}>
           <T v="bodyMedium" tone="primary">{n.title}</T>
           <T tone="ink2">{n.body}</T>
-          <T v="label" tone="muted">ঘোষণা · {bnDate(new Date(n.createdAt), { weekday: false })}</T>
+          <T v="label" tone="muted">নোটিশ · {bnDate(new Date(n.createdAt), { weekday: false })}</T>
         </View>
-        <Tap accessibilityRole="button" accessibilityLabel="ঘোষণাটি বন্ধ করুন" onPress={close}
+        <Tap accessibilityRole="button" accessibilityLabel="নোটিশটি বন্ধ করুন" onPress={close}
           style={{ width: minTapTarget, height: minTapTarget, alignItems: 'center', justifyContent: 'center' }}>
           <X color={c.ink2} size={fs(1.2)} strokeWidth={1.75} />
         </Tap>

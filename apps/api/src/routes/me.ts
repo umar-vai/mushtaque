@@ -65,3 +65,23 @@ me.put('/bookmarks', async c => {
   if (stmts.length) await db.batch(stmts as [typeof stmts[0], ...typeof stmts]);
   return c.json({ ok: true, saved: stmts.length });
 });
+
+/** The last book the user opened, so another device can offer "continue reading". */
+const LastRead = z.object({ slug: z.string().min(1).max(200), title: z.string().min(1).max(300), at: z.number().int().nonnegative() });
+const lastReadKey = { day: '0000-00-00', kind: 'reading' as const, refId: 'last-book' };
+
+me.get('/last-read', async c => {
+  const row = await drizzle(c.env.DB).select({ meta: s.userProgress.meta }).from(s.userProgress)
+    .where(and(eq(s.userProgress.userId, c.get('user').id), eq(s.userProgress.day, lastReadKey.day), eq(s.userProgress.kind, 'reading'), eq(s.userProgress.refId, lastReadKey.refId))).get();
+  const parsed = LastRead.safeParse(row?.meta ? JSON.parse(row.meta) : null);
+  return c.json({ item: parsed.success ? parsed.data : null });
+});
+
+me.put('/last-read', async c => {
+  const parsed = LastRead.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ error: 'invalid' }, 400);
+  const meta = JSON.stringify(parsed.data);
+  await drizzle(c.env.DB).insert(s.userProgress).values({ userId: c.get('user').id, ...lastReadKey, value: 0, meta })
+    .onConflictDoUpdate({ target: [s.userProgress.userId, s.userProgress.day, s.userProgress.kind, s.userProgress.refId], set: { meta } });
+  return c.json({ ok: true });
+});

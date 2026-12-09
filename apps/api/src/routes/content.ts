@@ -56,6 +56,14 @@ content.get('/bayans', async c => {
   return c.json({ items: rows, nextCursor: null });
 });
 
+content.get('/bayans/:id', async c => {
+  const id = Number(c.req.param('id'));
+  const row = Number.isInteger(id) ? await drizzle(c.env.DB).select().from(s.bayans).where(and(eq(s.bayans.id, id), eq(s.bayans.status, 'published'))).get() : undefined;
+  if (!row) return c.json({ error: 'not_found' }, 404);
+  c.header('cache-control', cache(60));
+  return c.json(row);
+});
+
 content.get('/duas', async c => {
   const db = drizzle(c.env.DB);
   c.header('cache-control', cache(300));

@@ -1,38 +1,68 @@
-import { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Platform, View } from 'react-native';
+import { DefaultTheme, Stack, ThemeProvider as NavigationTheme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
-import { TiroBangla_400Regular } from '@expo-google-fonts/tiro-bangla';
-import { HindSiliguri_400Regular, HindSiliguri_500Medium, HindSiliguri_600SemiBold } from '@expo-google-fonts/hind-siliguri';
-import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
-import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
+import { Amiri_400Regular } from '@expo-google-fonts/amiri/400Regular';
+import { Amiri_700Bold } from '@expo-google-fonts/amiri/700Bold';
+import { FONT_CHOICES } from '@/theme/fontChoices';
+import { loadPrefs, ThemeProvider, useTheme, type Prefs } from '@/theme/ThemeProvider';
+import { Effects } from '@/components/Effects';
+import { hydrateApiCache, prefetch } from '@/lib/api';
 import { syncPrayerReminders } from '@/lib/prayerReminders';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+/** Lists behind the tabs, fetched quietly after start-up. */
+const MAIN_LISTS = ['/schedule', '/bayans', '/books', '/categories', '/notices', '/zikr', '/articles', '/duas'];
+
 function Shell() {
-  const { scheme, c } = useTheme();
+  const { c, isDark } = useTheme();
+  // The navigator and the window behind it use the theme colour, so nothing white shows between pages.
+  const navigation = useMemo(() => ({
+    ...DefaultTheme,
+    dark: isDark,
+    colors: { ...DefaultTheme.colors, background: c.bg, card: c.surface, text: c.ink, border: c.line, primary: c.primary },
+  }), [c, isDark]);
+  useEffect(() => {
+    if (Platform.OS !== 'web') { SystemUI.setBackgroundColorAsync(c.bg).catch(() => {}); return; }
+    document.documentElement.style.backgroundColor = c.bg;
+    document.body.style.backgroundColor = c.bg;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c.bg);
+  }, [c]);
   return (
-    <>
-      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }} />
-    </>
+    <NavigationTheme value={navigation}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <View style={{ flex: 1, backgroundColor: c.bg }}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }} />
+        <Effects />
+      </View>
+    </NavigationTheme>
   );
 }
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    TiroBangla_400Regular, HindSiliguri_400Regular, HindSiliguri_500Medium, HindSiliguri_600SemiBold, Amiri_400Regular, Amiri_700Bold,
-  });
-  useEffect(() => { if (loaded || error) SplashScreen.hideAsync().catch(() => {}); }, [loaded, error]);
+  // The default Bangla font and Arabic; a different chosen font is loaded with the preferences.
+  const [loaded, error] = useFonts({ ...FONT_CHOICES[0].files, Amiri_400Regular, Amiri_700Bold });
+  const [prefs, setPrefs] = useState<Prefs | null>(null);
+  useEffect(() => { Promise.all([loadPrefs(), hydrateApiCache()]).then(([p]) => setPrefs(p)); }, []);
+  const ready = (loaded || !!error) && !!prefs;
+  useEffect(() => {
+    if (!ready) return;
+    SplashScreen.hideAsync().catch(() => {});
+    if (Platform.OS === 'web') document.getElementById('boot')?.remove();
+    const t = setTimeout(() => prefetch(MAIN_LISTS), 600);
+    return () => clearTimeout(t);
+  }, [ready]);
   // Keep the next 3 days of prayer reminders scheduled (no-op when off or on web).
   useEffect(() => { syncPrayerReminders(); }, []);
-  if (!loaded && !error) return null;
+  if (!ready) return null;
   return (
     <SafeAreaProvider>
-      <ThemeProvider>
+      <ThemeProvider initial={prefs}>
         <Shell />
       </ThemeProvider>
     </SafeAreaProvider>

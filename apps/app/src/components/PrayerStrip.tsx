@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { Clock } from 'lucide-react-native';
+import { Clock } from '@/components/icons';
 import { useTheme } from '@/theme/ThemeProvider';
 import { prayerDay } from '@/lib/prayer';
+import { usePlace } from '@/lib/places';
 import { bn, bnTime } from '@/lib/bn';
 import { T } from './T';
 import { Enter } from './Motion';
@@ -12,7 +13,8 @@ export function PrayerStrip() {
   const { c, fs } = useTheme();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 60_000); return () => clearInterval(t); }, []);
-  const { list, next, minutesLeft, progress } = prayerDay(now);
+  const place = usePlace();
+  const { list, next, minutesLeft, progress } = prayerDay(now, place);
   const h = Math.floor(minutesLeft / 60), m = minutesLeft % 60;
   const left = h ? `আর ${bn(h)} ঘণ্টা ${bn(m)} মিনিট` : `আর ${bn(m)} মিনিট`;
   return (

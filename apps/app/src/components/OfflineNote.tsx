@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { WifiOff } from 'lucide-react-native';
+import { WifiOff } from '@/components/icons';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Enter } from './Motion';
 import { T } from './T';
@@ -12,7 +12,7 @@ export function OfflineNote({ show }: { show: boolean }) {
     <Enter variant="fade">
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingVertical: 8 }}>
         <WifiOff color={c.muted} size={fs(1)} strokeWidth={1.75} />
-        <T v="meta" tone="muted" style={{ flex: 1 }}>ইন্টারনেট নেই · আগে নামানো লেখা দেখানো হচ্ছে</T>
+        <T v="meta" tone="muted" style={{ flex: 1 }}>অফলাইন · আগে ডাউনলোড করা লেখা দেখানো হচ্ছে</T>
       </View>
     </Enter>
   );

@@ -20,7 +20,28 @@ const decode = (s: string) => s
   .replace(/&rarr;/g, '→').replace(/&larr;/g, '←').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&hellip;/g, '…')
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
+const textOf = (nodes: Node[]): string => nodes.map(n => (typeof n === 'string' ? n : textOf(n.children))).join('');
+/** Mostly Arabic letters: set in the Arabic font, right to left. */
+const isArabic = (s: string) => (s.match(/[؀-ۿ]/g)?.length ?? 0) > (s.match(/[A-Za-zঀ-৿]/g)?.length ?? 0);
+
+/** Old WordPress pages have text outside any tag where each line matters (verses, translations). */
+function lines(run: Node[]): Node[][] {
+  const out: Node[][] = [[]];
+  for (const n of run) {
+    if (typeof n !== 'string') { out[out.length - 1].push(n); continue; }
+    n.split('\n').forEach((part, i) => { if (i) out.push([]); out[out.length - 1].push(part); });
+  }
+  // Indentation in the source is not meant to show.
+  for (const l of out) {
+    while (l.length && typeof l[0] === 'string' && !l[0].trim()) l.shift();
+    if (typeof l[0] === 'string') l[0] = l[0].trimStart();
+  }
+  // "রিসেট" is a leftover button label of the old site's counter widget.
+  return out.filter(l => textOf(l).trim() !== 'রিসেট');
+}
+
 function parse(html: string): Node[] {
+  html = html.replace(/<![^>]*>/g, '');
   const root: Node = { tag: 'root', attrs: {}, children: [] };
   const stack = [root] as Exclude<Node, string>[];
   const re = /<(\/?)([a-z0-9]+)([^>]*)>|([^<]+)/gi;
@@ -52,13 +73,13 @@ function openLink(href: string) {
 }
 
 export function Html({ html }: { html: string }) {
-  const { c, fs } = useTheme();
+  const { c, fs, f } = useTheme();
 
   const inline = (nodes: Node[], k = ''): ReactNode[] => nodes.map((n, i) => {
     const key = k + i;
     if (typeof n === 'string') return n.replace(/\s+/g, ' ');
     switch (n.tag) {
-      case 'strong': case 'b': return <T key={key} v="bodyMedium" style={{ fontFamily: fonts.bodySemibold }}>{inline(n.children, key)}</T>;
+      case 'strong': case 'b': return <T key={key} v="bodyMedium" style={{ fontFamily: f.bodySemibold }}>{inline(n.children, key)}</T>;
       case 'em': case 'i': return <T key={key} style={{ fontStyle: 'italic' }}>{inline(n.children, key)}</T>;
       case 'br': return '\n';
       case 'a': return <T key={key} tone="primary" style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => n.attrs.href && openLink(n.attrs.href)}>{inline(n.children, key)}</T>;
@@ -72,8 +93,11 @@ export function Html({ html }: { html: string }) {
     const out: ReactNode[] = [];
     let run: Node[] = [];
     let li = 0;
+    const para = (key: string, children: Node[], gap = 12) => (isArabic(textOf(children))
+      ? <T key={key} v="arabic" style={{ marginBottom: gap }}>{inline(children, key)}</T>
+      : <T key={key} style={{ marginBottom: gap, lineHeight: Math.round(fs(1) * 1.75) }}>{inline(children, key)}</T>);
     const flush = () => {
-      if (hasText(run)) out.push(<T key={k + 'r' + out.length} style={{ marginBottom: 12, lineHeight: Math.round(fs(1) * 1.75) }}>{inline(run, k + 'r')}</T>);
+      lines(run).forEach(line => { if (hasText(line)) out.push(para(k + 'r' + out.length, line, 8)); });
       run = [];
     };
     nodes.forEach((n, i) => {
@@ -82,10 +106,10 @@ export function Html({ html }: { html: string }) {
       flush();
       switch (n.tag) {
         case 'p': case 'figcaption':
-          if (hasText(n.children)) out.push(<T key={key} style={{ marginBottom: 12, lineHeight: Math.round(fs(1) * 1.75) }}>{inline(n.children, key)}</T>);
+          if (hasText(n.children)) out.push(para(key, n.children));
           break;
         case 'h2': case 'h3': case 'h4':
-          out.push(<T key={key} v={n.tag === 'h4' ? 'cardTitle' : 'section'} accessibilityRole="header" style={{ marginTop: 16, marginBottom: 8 }}>{inline(n.children, key)}</T>);
+          out.push(<T key={key} v={isArabic(textOf(n.children)) ? 'arabic' : n.tag === 'h4' ? 'cardTitle' : 'section'} accessibilityRole="header" style={{ marginTop: 16, marginBottom: 8 }}>{inline(n.children, key)}</T>);
           break;
         case 'ul': case 'ol':
           out.push(<View key={key} style={{ marginBottom: 12, gap: 6 }}>{blocks(n.children, key, n.tag)}</View>);

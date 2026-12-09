@@ -1,7 +1,8 @@
 import { CalculationMethod, Coordinates, Madhab, PrayerTimes } from 'adhan';
 
+import { DHAKA } from './places';
+
 /** Default: Dhaka. Hanafi Asr, University of Islamic Sciences Karachi (standard in Bangladesh). */
-export const DHAKA = { lat: 23.8103, lng: 90.4125, name: 'ঢাকা' };
 
 export const PRAYER_NAMES = { fajr: 'ফজর', dhuhr: 'যোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'ইশা' } as const;
 export type PrayerKey = keyof typeof PRAYER_NAMES;

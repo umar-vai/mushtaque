@@ -8,7 +8,7 @@ import { FileField } from './FileField';
 import { YouTubeField } from './YouTubeField';
 
 export function Input({ multiline, arabic, style, ...rest }: TextInputProps & { arabic?: boolean }) {
-  const { c, fs } = useTheme();
+  const { c, fs, f } = useTheme();
   return (
     <TextInput
       placeholderTextColor={c.muted}
@@ -18,7 +18,7 @@ export function Input({ multiline, arabic, style, ...rest }: TextInputProps & { 
       style={[{
         minHeight: multiline ? 140 : minTapTarget + 4, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.md,
         borderWidth: 1, borderColor: c.line2, backgroundColor: c.paper, color: c.ink,
-        fontFamily: arabic ? fonts.arabic : fonts.body, fontSize: fs(arabic ? 1.4 : 1), lineHeight: fs(arabic ? 2.2 : 1.6),
+        fontFamily: arabic ? fonts.arabic : f.body, fontSize: fs(arabic ? 1.4 : 1), lineHeight: fs(arabic ? 2.2 : 1.6),
         writingDirection: arabic ? 'rtl' : 'ltr', textAlign: arabic ? 'right' : 'left',
       }, style]}
     />
@@ -73,7 +73,7 @@ export function FieldRow({ field, value, onChange, setOther, error, values }: {
     <View style={{ gap: 8 }}>
       {label}
       {control}
-      {field.type === 'richtext' ? <T v="meta" tone="muted">সাধারণভাবে লিখুন; খালি লাইন দিলে নতুন অনুচ্ছেদ হবে। পুরনো পাতার ফরম্যাট (HTML) থাকলে তা-ই রাখা হবে।</T> : null}
+      {field.type === 'richtext' ? <T v="meta" tone="muted">সাধারণভাবে লিখুন; খালি লাইন দিলে নতুন অনুচ্ছেদ হবে। পুরনো পেজের ফরম্যাট (HTML) থাকলে তা-ই রাখা হবে।</T> : null}
       {field.hint ? <T v="meta" tone="muted">{field.hint}</T> : null}
       {error ? <T v="meta" style={{ color: c.danger }}>{error}</T> : null}
     </View>
