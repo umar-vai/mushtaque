@@ -57,7 +57,7 @@ export default function Home() {
   const bayanBlock = (
     <View>
       <SectionTitle>সর্বশেষ বয়ান</SectionTitle>
-      {latest ? <BayanCard b={latest} /> : <Empty title="বয়ান যুক্ত হচ্ছে" body="ইউটিউবে নতুন বয়ান এলে এখানে নিজে থেকেই চলে আসবে।" />}
+      {latest ? <BayanCard b={latest} /> : <Empty title="বয়ান যুক্ত হচ্ছে" body="হযরতের বাছাই করা বয়ান শিগগিরই এখানে দেখা যাবে।" />}
       <MoreLink href="/bayan" label="সব বয়ান" />
     </View>
   );

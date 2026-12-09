@@ -13,6 +13,7 @@
 - **Rich text** (pages, articles) is sanitized on the server with the allow-list in `packages/shared/src/sanitize.ts`.
 - **Uploads**: PDFs/audio/images go straight to R2 in 20 MB parts (`/api/admin/upload/*`), from the website on a computer.
 - **Progress sync** (`/api/me/progress`): zikr counts merge by max, so taps on two devices are never lost; undo/reset overwrite.
+- **Saved list** (`/api/me/bookmarks`): newest change wins per item; removal is stored as a flag so it reaches other devices.
 
 ## One-time setup (owner)
 1. Google Cloud Console → APIs & Services → Credentials → **Create OAuth client ID**, type *Web application*:
@@ -28,6 +29,8 @@
    `BETTER_AUTH_SECRET` is already set. Never rotate it casually: it signs every session (all users get signed out).
 
 ## Local development
-`apps/api/.dev.vars` (copy `.dev.vars.example`). Without real Google keys you can still test the admin panel by creating a
+`apps/api/.dev.vars` (git-ignored) needs `BETTER_AUTH_URL=http://localhost:8787`, `BETTER_AUTH_SECRET` and `ADMIN_EMAILS`.
+Run `npx wrangler dev --local-upstream localhost:8787` from `apps/api`: without that flag wrangler rewrites the
+`Origin` header to drmushtaque.com and admin writes fail with `bad_origin`. Without real Google keys you can still test the admin panel by creating a
 session row in local D1 and setting the signed `better-auth.session_token` cookie (HMAC-SHA256 of the token with
 `BETTER_AUTH_SECRET`, base64, `token.signature`, URL-encoded).

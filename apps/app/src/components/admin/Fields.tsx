@@ -37,7 +37,7 @@ export function FieldRow({ field, value, onChange, setOther, error, values }: {
     case 'select':
       control = (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {field.options!.map(o => <Chip key={o.value} label={o.label} selected={value === o.value} onPress={() => onChange(o.value)} />)}
+          {field.options!.map(o => <Chip key={String(o.value)} label={o.label} selected={(value ?? null) === o.value} onPress={() => onChange(o.value)} />)}
         </View>
       );
       break;

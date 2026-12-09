@@ -36,9 +36,14 @@ export function createAuth(env: Env) {
       },
     },
     session: { expiresIn: 60 * 60 * 24 * 60, updateAge: 60 * 60 * 24 }, // 60 days, refreshed daily
-    trustedOrigins: [env.BETTER_AUTH_URL, 'drmushtaque://', 'http://localhost:8081'],
+    trustedOrigins: [env.BETTER_AUTH_URL, 'drmushtaque://', ...(isDevOrigin(env, 'http://localhost:8081') ? ['http://localhost:8081'] : [])],
     plugins: [expo()],
   });
+}
+
+/** localhost origins are trusted only while the Worker itself runs locally, never in production. */
+export function isDevOrigin(env: { BETTER_AUTH_URL: string }, origin: string) {
+  return /^http:\/\/localhost:\d+$/.test(origin) && new URL(env.BETTER_AUTH_URL).hostname === 'localhost';
 }
 
 export function adminEmails(env: Env) {

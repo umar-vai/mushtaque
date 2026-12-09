@@ -62,6 +62,20 @@ content.get('/duas', async c => {
   return c.json({ items: await db.select().from(s.duas).orderBy(asc(s.duas.sortOrder)) });
 });
 
+content.get('/zikr', async c => {
+  const db = drizzle(c.env.DB);
+  c.header('cache-control', cache(60));
+  return c.json({ items: await db.select().from(s.zikrDefinitions).orderBy(asc(s.zikrDefinitions.sortOrder), asc(s.zikrDefinitions.id)) });
+});
+
+/** Old WordPress path → new path, for links inside migrated content that the app opens itself. */
+content.get('/resolve', async c => {
+  const path = (c.req.query('path') ?? '').replace(/\/+$/, '');
+  const row = path ? await drizzle(c.env.DB).select({ to: s.redirects.toPath }).from(s.redirects).where(eq(s.redirects.fromPath, path)).get() : undefined;
+  c.header('cache-control', cache(300));
+  return c.json({ to: row?.to ?? null });
+});
+
 /** Notices from the last 30 days, newest first (home banner). */
 content.get('/notices', async c => {
   const db = drizzle(c.env.DB);

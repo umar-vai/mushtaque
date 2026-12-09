@@ -31,7 +31,7 @@ export default function Account() {
       {loading ? <T tone="muted">লোড হচ্ছে…</T> : !me ? (
         <View style={{ gap: 16 }}>
           <SectionTitle first>প্রবেশ করুন</SectionTitle>
-          <T>Google (Gmail) দিয়ে প্রবেশ করলে আপনার যিকির ও আমলের হিসাব সংরক্ষিত থাকবে। ফোন বদলালেও হারাবে না।</T>
+          <T>Google (Gmail) দিয়ে প্রবেশ করলে আপনার যিকিরের হিসাব ও সংরক্ষিত তালিকা থেকে যাবে। ফোন বদলালেও হারাবে না।</T>
           <T tone="muted">প্রবেশ না করেও সব পড়া, শোনা ও দেখা যায়।</T>
           <Button label={busy ? 'অপেক্ষা করুন…' : 'Google দিয়ে প্রবেশ করুন'} icon={<GoogleMark size={fs(1.2)} />} onPress={signIn} disabled={busy} />
           {error ? <T style={{ color: c.danger }}>{error}</T> : null}
@@ -46,7 +46,7 @@ export default function Account() {
               <T v="meta" tone="gold">{ROLE_BN[me.role]}</T>
             </View>
           </View>
-          <T tone="muted">আপনার আমলের হিসাব এই হিসাবে সংরক্ষিত হচ্ছে।</T>
+          <T tone="muted">আপনার আমলের হিসাব ও সংরক্ষিত তালিকা এই হিসাবে রাখা হচ্ছে।</T>
           {me.role !== 'user' ? (
             <Button label="পরিচালনা প্যানেল" icon={<LayoutDashboard color={c.onPrimary} size={fs(1.2)} strokeWidth={1.75} />} onPress={() => router.push('/admin')} />
           ) : null}

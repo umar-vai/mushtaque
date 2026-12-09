@@ -45,6 +45,12 @@ export default function AdminEdit() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [categories, setCategories] = useState<{ id: number; slug: string; name: string }[]>([]);
+  const needsCategories = !!cfg?.fields.some(f => f.fromCategories);
+
+  useEffect(() => {
+    if (needsCategories) privateApi<{ items: typeof categories }>('/admin/categories?limit=200').then(r => setCategories(r.items)).catch(() => setMessage('বিভাগের তালিকা আনা যায়নি।'));
+  }, [needsCategories]);
 
   useEffect(() => {
     if (isNew || !cfg) return;
@@ -93,7 +99,7 @@ export default function AdminEdit() {
       {!values ? <T tone="muted">{message ?? 'লোড হচ্ছে…'}</T> : (
         <View style={{ gap: 20 }}>
           {cfg.fields.filter(f => visible(f, values)).map(f => (
-            <FieldRow key={f.name} field={f} value={values[f.name]} onChange={v => set(f.name, v)} setOther={set} error={errors[f.name]} values={values} />
+            <FieldRow key={f.name} field={f.fromCategories ? { ...f, options: [{ value: null, label: 'বিভাগ ছাড়া' }, ...categories.map(x => ({ value: f.fromCategories === 'id' ? x.id : x.slug, label: x.name }))] } : f} value={values[f.name]} onChange={v => set(f.name, v)} setOther={set} error={errors[f.name]} values={values} />
           ))}
           {message ? <T style={{ color: c.danger }}>{message}</T> : null}
           <Button label={saving ? 'সংরক্ষণ হচ্ছে…' : 'সংরক্ষণ করুন'} onPress={save} disabled={saving} />

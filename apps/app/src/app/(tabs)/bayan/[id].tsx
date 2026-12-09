@@ -16,6 +16,7 @@ import { T } from '@/components/T';
 import { YouTubePlayer } from '@/components/YouTubePlayer';
 import type { YTHandle } from '@/components/YouTubePlayer.types';
 import { PressLink } from '@/components/PressLink';
+import { SaveButton } from '@/components/SaveButton';
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
@@ -97,6 +98,7 @@ export default function BayanPlayer() {
         <Button kind="secondary" label="শেয়ার" icon={<Share2 color={c.ink} size={fs(1.2)} strokeWidth={1.75} />}
           onPress={() => Share.share({ message: `${b.title}\nhttps://drmushtaque.com/bayan/${b.id}` })} />
       </View>
+      <View style={{ marginTop: 10 }}><SaveButton kind="bayan" refId={String(b.id)} title={b.title} /></View>
 
       {list.length > 1 ? (
         <>

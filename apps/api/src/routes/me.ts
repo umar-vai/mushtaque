@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, gte, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { ProgressItem } from '@drmushtaque/shared';
+import { BookmarkItem, ProgressItem } from '@drmushtaque/shared';
 import * as s from '../db/schema';
 import { requireRole, type AuthedEnv } from '../session';
 
@@ -36,6 +36,32 @@ me.put('/progress', async c => {
         ? { value: i.value, meta: i.meta ?? null, updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))` }
         : { value: sql`max(${s.userProgress.value}, ${i.value})`, updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))` },
     }));
+  if (stmts.length) await db.batch(stmts as [typeof stmts[0], ...typeof stmts]);
+  return c.json({ ok: true, saved: stmts.length });
+});
+
+me.get('/bookmarks', async c => {
+  const rows = await drizzle(c.env.DB)
+    .select({ kind: s.bookmarks.kind, refId: s.bookmarks.refId, title: s.bookmarks.title, removed: s.bookmarks.removed, changedAt: s.bookmarks.changedAt })
+    .from(s.bookmarks).where(eq(s.bookmarks.userId, c.get('user').id)).limit(1000);
+  return c.json({ items: rows });
+});
+
+/** Upsert a batch; for each item the newest change wins, so a removal on one device is not undone by another. */
+me.put('/bookmarks', async c => {
+  const parsed = z.object({ items: z.array(BookmarkItem).max(500) }).safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ error: 'invalid', issues: parsed.error.issues }, 400);
+  const userId = c.get('user').id;
+  const db = drizzle(c.env.DB);
+  const now = Date.now();
+  const stmts = parsed.data.items.map(i => {
+    const changedAt = Math.min(i.changedAt, now); // a phone with a fast clock must not win forever
+    return db.insert(s.bookmarks).values({ ...i, userId, changedAt }).onConflictDoUpdate({
+      target: [s.bookmarks.userId, s.bookmarks.kind, s.bookmarks.refId],
+      set: { title: i.title, removed: i.removed, changedAt },
+      setWhere: sql`${s.bookmarks.changedAt} <= ${changedAt}`,
+    });
+  });
   if (stmts.length) await db.batch(stmts as [typeof stmts[0], ...typeof stmts]);
   return c.json({ ok: true, saved: stmts.length });
 });
