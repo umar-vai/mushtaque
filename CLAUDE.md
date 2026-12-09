@@ -5,6 +5,7 @@ Rebuild of drmushtaque.com (old WordPress on Hostinger, compromised by malware) 
 Audience includes elderly, non-technical people: clarity and large readable Bangla text beat decoration.
 
 ## Read first
+- `CHATGPT.md` — cross-agent handover and ChatGPT change log (review before continuing another agent's work)
 - `docs/roadmap.md` — phases, what is done, what is next (keep it updated when you finish work)
 - `docs/architecture.md` — stack, data model, request flow, costs
 - `docs/design-system.md` — tokens and UI rules (anti "AI slop" rules are mandatory)
