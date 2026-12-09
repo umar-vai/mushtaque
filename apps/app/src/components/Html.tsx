@@ -1,6 +1,8 @@
 import { Image, Linking, View } from 'react-native';
 import { router } from 'expo-router';
 import { Fragment, type ReactNode } from 'react';
+import { ChevronRight, Download, ExternalLink, Mail, MapPin, Phone } from './icons';
+import { Tap } from './Motion';
 import { fonts } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { API_BASE } from '@/lib/api';
@@ -72,8 +74,37 @@ function openLink(href: string) {
   else Linking.openURL(resolve(href));
 }
 
+/** A link that is the only thing in its paragraph / list item becomes a big tappable row (like the rows in "আরও"). */
+function soleLink(nodes: Node[]): Exclude<Node, string> | null {
+  const real = nodes.filter(n => typeof n !== 'string' || n.trim() !== '');
+  const a = real.length === 1 ? real[0] : null;
+  return a && typeof a !== 'string' && a.tag === 'a' && a.attrs.href ? a : null;
+}
+
+function linkIcon(href: string) {
+  if (/^tel:/i.test(href)) return Phone;
+  if (/^mailto:/i.test(href)) return Mail;
+  if (/maps\.|goo\.gl\/maps/i.test(href)) return MapPin;
+  if (/\.pdf($|\?)/i.test(href)) return Download;
+  if (/^https?:/i.test(href) && !/^https?:\/\/(www\.)?drmushtaque\.com/i.test(href)) return ExternalLink;
+  return ChevronRight;
+}
+
 export function Html({ html }: { html: string }) {
   const { c, fs, f } = useTheme();
+
+  const linkRow = (key: string, a: Exclude<Node, string>) => {
+    const href = a.attrs.href;
+    const Icon = linkIcon(href);
+    const label = textOf(a.children).replace(/\s+/g, ' ').trim();
+    return (
+      <Tap key={key} accessibilityRole="link" accessibilityLabel={label} onPress={() => openLink(href)}
+        style={({ pressed }: { pressed: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 10, borderRadius: 10, borderWidth: 1, borderColor: c.line2, backgroundColor: pressed ? c.surface2 : c.surface })}>
+        <View style={{ flex: 1 }}><T v="bodyMedium" tone="primary">{label}</T></View>
+        <Icon color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} />
+      </Tap>
+    );
+  };
 
   const inline = (nodes: Node[], k = ''): ReactNode[] => nodes.map((n, i) => {
     const key = k + i;
@@ -82,7 +113,10 @@ export function Html({ html }: { html: string }) {
       case 'strong': case 'b': return <T key={key} v="bodyMedium" style={{ fontFamily: f.bodySemibold }}>{inline(n.children, key)}</T>;
       case 'em': case 'i': return <T key={key} style={{ fontStyle: 'italic' }}>{inline(n.children, key)}</T>;
       case 'br': return '\n';
-      case 'a': return <T key={key} tone="primary" style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => n.attrs.href && openLink(n.attrs.href)}>{inline(n.children, key)}</T>;
+      case 'a':
+        // An anchor without a destination (the old site's tabs and buttons) must not look tappable.
+        if (!n.attrs.href) return <Fragment key={key}>{inline(n.children, key)}</Fragment>;
+        return <T key={key} v="bodyMedium" tone="primary" style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => openLink(n.attrs.href)}>{inline(n.children, key)}</T>;
       default: return <Fragment key={key}>{inline(n.children, key)}</Fragment>;
     }
   });
@@ -97,7 +131,11 @@ export function Html({ html }: { html: string }) {
       ? <T key={key} v="arabic" style={{ marginBottom: gap }}>{inline(children, key)}</T>
       : <T key={key} style={{ marginBottom: gap, lineHeight: Math.round(fs(1) * 1.75) }}>{inline(children, key)}</T>);
     const flush = () => {
-      lines(run).forEach(line => { if (hasText(line)) out.push(para(k + 'r' + out.length, line, 8)); });
+      lines(run).forEach(line => {
+        if (!hasText(line)) return;
+        const a = soleLink(line);
+        out.push(a ? linkRow(k + 'r' + out.length, a) : para(k + 'r' + out.length, line, 8));
+      });
       run = [];
     };
     nodes.forEach((n, i) => {
@@ -105,17 +143,22 @@ export function Html({ html }: { html: string }) {
       if (typeof n === 'string' || !BLOCK.has(n.tag)) { run.push(n); return; }
       flush();
       switch (n.tag) {
-        case 'p': case 'figcaption':
-          if (hasText(n.children)) out.push(para(key, n.children));
+        case 'p': case 'figcaption': {
+          const a = n.tag === 'p' ? soleLink(n.children) : null;
+          if (a) out.push(linkRow(key, a));
+          else if (hasText(n.children)) out.push(para(key, n.children));
           break;
+        }
         case 'h2': case 'h3': case 'h4':
           out.push(<T key={key} v={isArabic(textOf(n.children)) ? 'arabic' : n.tag === 'h4' ? 'cardTitle' : 'section'} accessibilityRole="header" style={{ marginTop: 16, marginBottom: 8 }}>{inline(n.children, key)}</T>);
           break;
         case 'ul': case 'ol':
           out.push(<View key={key} style={{ marginBottom: 12, gap: 6 }}>{blocks(n.children, key, n.tag)}</View>);
           break;
-        case 'li':
+        case 'li': {
           li++;
+          const a = soleLink(n.children);
+          if (a) { out.push(linkRow(key, a)); break; }
           out.push(
             <View key={key} style={{ flexDirection: 'row', gap: 10 }}>
               <T tone="gold" style={{ minWidth: 20 }}>{listType === 'ol' ? `${li}.` : '◆'}</T>
@@ -123,6 +166,7 @@ export function Html({ html }: { html: string }) {
             </View>,
           );
           break;
+        }
         case 'blockquote':
           out.push(<View key={key} style={{ borderLeftWidth: 2, borderLeftColor: c.gold, paddingLeft: 14, marginBottom: 12 }}>{blocks(n.children, key)}</View>);
           break;

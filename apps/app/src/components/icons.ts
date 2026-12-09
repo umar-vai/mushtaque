@@ -49,3 +49,6 @@ export { default as Users } from 'lucide-react-native/icons/users';
 export { default as WifiOff } from 'lucide-react-native/icons/wifi-off';
 export { default as X } from 'lucide-react-native/icons/x';
 export { default as Download } from 'lucide-react-native/icons/download';
+export { default as Phone } from 'lucide-react-native/icons/phone';
+export { default as ExternalLink } from 'lucide-react-native/icons/external-link';
+export { default as Mail } from 'lucide-react-native/icons/mail';
