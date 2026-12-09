@@ -24,7 +24,7 @@ export default function BayanList() {
         <Chip label="অডিও" selected={kind === 'audio'} onPress={() => setKind('audio')} />
       </View>
       <SectionTitle>সাম্প্রতিক বয়ান</SectionTitle>
-      {!loading && !items.length ? <Empty title="বয়ান যুক্ত হচ্ছে" body="হযরতের ইউটিউব চ্যানেলে নতুন বয়ান এলে এখানে নিজে থেকেই দেখা যাবে।" /> : null}
+      {!loading && !items.length ? <Empty title="বয়ান যুক্ত হচ্ছে" body="হযরতের বাছাই করা বয়ান শিগগিরই এখানে দেখা যাবে।" /> : null}
       {loading && !items.length ? (
         <View style={{ gap: 20 }}>{[0, 1].map(i => <Placeholder key={i} style={{ aspectRatio: 16 / 11, borderRadius: 10, backgroundColor: c.surface2 }} />)}</View>
       ) : null}

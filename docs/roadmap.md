@@ -1,6 +1,7 @@
 # Roadmap
 
 Status legend: [x] done · [~] in progress · [ ] todo. Update this file whenever a step finishes.
+Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`.
 
 ## Phase 0 — Foundations
 - [x] Monorepo (npm workspaces): `apps/app`, `apps/api`, `packages/shared`, `packages/ui`
@@ -42,9 +43,16 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [x] Progress sync for zikr counts (merge by max across devices)
 - [x] Admin panel `/admin`: pages, articles, categories, books (PDF upload to R2), bayans, duas, schedule, notices;
       users & roles; audit log. Server-side role checks, CSRF origin check, HTML sanitized on write
-- [ ] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
+- [x] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
+- [ ] Second admin to sign in once (only one user row on 2026-12-09)
 - [ ] Sign-in tested on a real Android build (needs EAS build; Expo Go can't use the custom scheme)
-- [ ] Reading position + bookmarks sync; admin-managed zikr list (zikr_definitions)
+- [x] Saved list (books, bayans, articles): on the device, synced when signed in; newest change wins
+- [x] Admin-managed zikr list (Admin → যিকির; the six built-in ones seeded by migration 0002)
+- [ ] Sync "last read" book across devices (page position is not available from the PDF viewers)
+- [x] Article categories: chips in the list, topic pages list their articles, category picker in admin
+- [x] Links inside migrated pages resolve through the redirect table (were "Unmatched Route")
+- [x] robots.txt + sitemap.xml; unknown /api paths 404; localhost origins only in local dev
+- [ ] Admin: publish a draft bayan in one tap
 - [x] Notices shown in the app: home banner (last 30 days, dismissible per device), `GET /api/notices`
 - [ ] Push on notice publish (Phase 4)
 
@@ -69,7 +77,8 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 ## Phase 5 — Cutover
 - [x] No staging by decision; production only (merge to `main` deploys)
 - [x] `drmushtaque.com` + `www` → Worker custom domain; files served at `drmushtaque.com/files` (no separate subdomain)
-- [ ] Content parity check against the old site
+- [ ] Content parity check against the old site (daily-amal, কুরআন and audio-lectures pages lost their layout)
+- [ ] Office: publish bayans, add schedule, duas, notices (all empty on 2026-12-09)
 - [ ] Keep WP read-only 1–2 weeks → final backup → remove WP from Hostinger (needs owner approval) → rotate passwords
 
 ## Phase 6 — Mobile release
@@ -78,4 +87,4 @@ Status legend: [x] done · [~] in progress · [ ] todo. Update this file wheneve
 - [ ] OTA channels `preview` / `production`
 
 ## Needed from the owner
-- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · who gets admin access · Google OAuth client · Expo account · Play developer account
+- ~~YouTube channel URL~~ (done: @DrMushtaque) · logo/photos · ~~who gets admin access~~ · ~~Google OAuth client~~ · Expo account · Play developer account

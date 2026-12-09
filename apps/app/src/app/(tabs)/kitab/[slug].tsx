@@ -16,6 +16,7 @@ import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
 import { PdfView, pdfInline } from '@/components/PdfView';
 import { Enter } from '@/components/Motion';
+import { SaveButton } from '@/components/SaveButton';
 import { cancelDownload, openBook, removeBook, useOfflineBooks } from '@/lib/offlineBooks';
 
 export default function Reader() {
@@ -35,7 +36,8 @@ export default function Reader() {
   if (pdfInline) {
     return (
       <Screen maxWidth={1100} scroll={false} header={<AppBar title={book.title} subtitle={['পিডিএফ', size].filter(Boolean).join(' · ')} back />}>
-        <View style={{ flex: 1, paddingBottom: 16 }}>
+        <View style={{ flex: 1, paddingBottom: 16, gap: 12 }}>
+          <SaveButton kind="book" refId={book.slug} title={book.title} />
           <Frame style={{ flex: 1, overflow: 'hidden' }}><PdfView url={url} title={book.title} /></Frame>
         </View>
       </Screen>
@@ -52,6 +54,7 @@ export default function Reader() {
       <T v="section" style={{ textAlign: 'center' }}>{book.title}</T>
       {book.author ? <T tone="muted" style={{ textAlign: 'center' }}>{book.author}</T> : null}
       <View style={{ gap: 12, marginTop: 24 }}>
+        <SaveButton kind="book" refId={book.slug} title={book.title} />
         {downloading ? (
           <Enter variant="fade" style={{ gap: 10 }}>
             <T v="bodyMedium">কিতাবটি ফোনে নামানো হচ্ছে… {bn(Math.round(progress * 100))}%</T>

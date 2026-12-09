@@ -3,7 +3,9 @@ import { parseYouTubeId, type AdminEntity } from '@drmushtaque/shared';
 export type FieldType = 'text' | 'textarea' | 'richtext' | 'arabic' | 'number' | 'select' | 'datetime' | 'bool' | 'file' | 'youtube';
 export type Field = {
   name: string; label: string; type: FieldType; required?: boolean; hint?: string;
-  options?: { value: string; label: string }[];
+  options?: { value: string | number | null; label: string }[];
+  /** select fields whose options are the article categories (value = category id or slug). */
+  fromCategories?: 'id' | 'slug';
   /** file fields: R2 folder and allowed extensions; sets `sizeField` too. */
   folder?: 'books' | 'audio' | 'images' | 'covers'; accept?: string; sizeField?: string;
   /** Show only when another field has a value. */
@@ -44,7 +46,7 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
     fields: [
       { name: 'title', label: 'নাম', type: 'text', required: true },
       { name: 'author', label: 'লেখক', type: 'text' },
-      { name: 'category', label: 'বিভাগ', type: 'text' },
+      { name: 'category', label: 'বিভাগ', type: 'select', fromCategories: 'slug' },
       { name: 'fileKey', label: 'PDF ফাইল', type: 'file', required: true, folder: 'books', accept: '.pdf', sizeField: 'sizeBytes' },
       slug,
       { name: 'sortOrder', label: 'ক্রম (ছোট সংখ্যা আগে)', type: 'number' },
@@ -75,6 +77,7 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
     fields: [
       { name: 'title', label: 'শিরোনাম', type: 'text', required: true },
       slug,
+      { name: 'categoryId', label: 'বিভাগ', type: 'select', fromCategories: 'id' },
       { name: 'excerpt', label: 'সংক্ষেপ', type: 'textarea' },
       { name: 'body', label: 'লেখা', type: 'richtext', required: true },
       { name: 'publishedAt', label: 'প্রকাশের তারিখ', type: 'datetime' },
@@ -85,13 +88,23 @@ export const ENTITIES: Record<AdminEntity, EntityConfig> = {
     title: 'পাতা', singular: 'পাতা', listTitle: r => r.title, listMeta: r => `/page/${r.slug}`,
     fields: [{ name: 'title', label: 'শিরোনাম', type: 'text', required: true }, slug, { name: 'body', label: 'লেখা', type: 'richtext', required: true }, status],
   },
+  zikr: {
+    title: 'যিকির (দৈনিক আমল)', singular: 'যিকির', listTitle: r => r.title, listMeta: r => `দিনে ${r.dailyTarget} বার`,
+    fields: [
+      { name: 'title', label: 'নাম', type: 'text', required: true },
+      { name: 'arabic', label: 'আরবি', type: 'arabic' },
+      { name: 'meaning', label: 'অর্থ', type: 'textarea' },
+      { name: 'dailyTarget', label: 'দিনে কত বার', type: 'number', required: true },
+      { name: 'sortOrder', label: 'ক্রম (ছোট সংখ্যা আগে)', type: 'number' },
+    ],
+  },
   categories: {
     title: 'প্রবন্ধের বিভাগ', singular: 'বিভাগ', listTitle: r => r.name, listMeta: r => r.slug,
     fields: [{ name: 'name', label: 'নাম', type: 'text', required: true }, slug, { name: 'sortOrder', label: 'ক্রম', type: 'number' }],
   },
 };
 
-export const ENTITY_ORDER: AdminEntity[] = ['schedule', 'bayans', 'books', 'duas', 'notices', 'articles', 'pages', 'categories'];
+export const ENTITY_ORDER: AdminEntity[] = ['schedule', 'bayans', 'books', 'duas', 'zikr', 'notices', 'articles', 'pages', 'categories'];
 
 /** Accepts a full YouTube URL or a bare 11-character id (unparseable input is sent as-is and rejected). */
 export function youtubeId(input: string): string {

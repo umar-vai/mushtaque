@@ -92,6 +92,7 @@ export const AdminInput = {
   duas: z.object({ title: str(200), arabic: str(5000), transliteration: opt(5000), meaning: str(5000), source: opt(300), audioKey: opt(500), category: opt(100), sortOrder: z.number().int().default(0) }),
   schedule: z.object({ title: str(200), kind: z.enum(['bayan', 'mahfil', 'travel', 'other']).default('bayan'), place: str(300), startsAt: isoDate, endsAt: isoDate.nullish(), note: opt(1000) }),
   notices: z.object({ title: str(200), body: str(5000) }),
+  zikr: z.object({ title: str(100), arabic: opt(500), meaning: opt(500), dailyTarget: z.number().int().min(1).max(100_000), sortOrder: z.number().int().default(0) }),
 } as const;
 export type AdminEntity = keyof typeof AdminInput;
 
@@ -103,6 +104,17 @@ export const ProgressItem = z.object({
   meta: z.string().max(2000).nullish(),
 });
 export type ProgressItem = z.infer<typeof ProgressItem>;
+
+export type ZikrDefinition = { id: number; refKey: string | null; title: string; arabic: string | null; meaning: string | null; dailyTarget: number; sortOrder: number };
+
+export const BookmarkItem = z.object({
+  kind: z.enum(['book', 'bayan', 'article']),
+  refId: z.string().min(1).max(200),
+  title: z.string().min(1).max(300),
+  removed: z.boolean(),
+  changedAt: z.number().int().nonnegative(),
+});
+export type BookmarkItem = z.infer<typeof BookmarkItem>;
 
 /** YouTube video id from a pasted link (watch, youtu.be, shorts, live, embed, m.) or a bare 11-character id. */
 export function parseYouTubeId(input: string | null | undefined): string | null {

@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { load, save } from './storage';
 import { privateApi, useSession } from './session';
+import { useApi } from './api';
+import type { ZikrDefinition } from '@drmushtaque/shared';
 
 /**
  * Daily amal / zikr list. Stored on the device per day; when signed in, also synced to the account
  * (merged by max, so taps on two devices are never lost).
- * Default list mirrors the old site's daily amal tracker; admins will manage it from zikr_definitions.
+ * The list is managed in the admin panel (zikr_definitions); DEFAULT_AMAL is only shown before the first
+ * successful load on a device that has never been online.
  */
 export type AmalItem = { id: string; title: string; arabic?: string; meaning?: string; target: number; unit?: string };
 
@@ -72,6 +75,10 @@ export function useAmal() {
       return next;
     });
   }, [key, day, signedIn]);
-  const items = DEFAULT_AMAL.map(a => ({ ...a, count: counts[a.id] ?? 0, done: (counts[a.id] ?? 0) >= a.target }));
+  const defs = useApi<{ items: ZikrDefinition[] }>('/zikr').data?.items;
+  const list: AmalItem[] = defs?.length
+    ? defs.map(z => ({ id: z.refKey ?? `zikr-${z.id}`, title: z.title, arabic: z.arabic ?? undefined, meaning: z.meaning ?? undefined, target: z.dailyTarget }))
+    : DEFAULT_AMAL;
+  const items = list.map(a => ({ ...a, count: counts[a.id] ?? 0, done: (counts[a.id] ?? 0) >= a.target }));
   return { items, ready, doneCount: items.filter(i => i.done).length, update };
 }

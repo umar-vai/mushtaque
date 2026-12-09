@@ -109,7 +109,20 @@ export const zikrDefinitions = sqliteTable('zikr_definitions', {
   meaning: text('meaning'),
   dailyTarget: integer('daily_target').notNull().default(100),
   sortOrder: integer('sort_order').notNull().default(0),
+  /** Stable id used in progress rows for the six built-in zikr; null for ones the office adds. */
+  refKey: text('ref_key').unique(),
 });
+
+/** A signed-in user's saved books, bayans and articles. Removal is kept as a flag so it reaches other devices. */
+export const bookmarks = sqliteTable('bookmarks', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  kind: text('kind', { enum: ['book', 'bayan', 'article'] }).notNull(),
+  refId: text('ref_id').notNull(), // book/article slug, bayan id
+  title: text('title').notNull(),
+  removed: integer('removed', { mode: 'boolean' }).notNull().default(false),
+  changedAt: integer('changed_at').notNull(), // ms, set by the device; newest wins
+}, t => [uniqueIndex('bookmarks_unique').on(t.userId, t.kind, t.refId)]);
 
 /** Users are owned by the auth library (Better Auth) — added in Phase 3 migration. */
 export const userProgress = sqliteTable('user_progress', {

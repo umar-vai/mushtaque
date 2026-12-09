@@ -27,7 +27,7 @@ Admins edit content in `/admin` → API writes D1/R2 → web and apps read the A
 
 ## Data model (apps/api/src/db/schema.ts)
 pages · categories · articles · books · bayans · duas · schedule_events · notices · zikr_definitions ·
-user_progress · push_tokens · redirects · audit_log (+ Better Auth tables in Phase 3).
+user_progress · bookmarks · push_tokens · redirects · audit_log (+ Better Auth tables in Phase 3).
 
 ## Files
 R2 keys: `legacy/<yyyy>/<mm>/<name>` for migrated WordPress media (keeps old URLs mappable),

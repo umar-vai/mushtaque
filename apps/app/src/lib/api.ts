@@ -62,3 +62,4 @@ export type ScheduleResponse = { items: ScheduleEvent[] };
 export type PageResponse = { slug: string; title: string; body: string; updatedAt: string };
 export type ArticleListItem = { id: number; slug: string; title: string; excerpt: string | null; publishedAt: string; categoryId: number | null };
 export type ArticleResponse = ArticleListItem & { body: string };
+export type Category = { id: number; slug: string; name: string };

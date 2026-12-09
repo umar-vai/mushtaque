@@ -13,7 +13,7 @@ export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: s
   { href: '/bayan', label: 'বয়ান', Icon: PlayCircle, match: p => p.startsWith('/bayan') },
   { href: '/kitab', label: 'কিতাব', Icon: BookOpen, match: p => p.startsWith('/kitab') },
   { href: '/amal', label: 'আমল', Icon: Sparkles, match: p => p.startsWith('/amal') },
-  { href: '/more', label: 'আরও', Icon: Ellipsis, match: p => ['/more', '/page', '/articles', '/schedule', '/settings', '/duas'].some(x => p.startsWith(x)) },
+  { href: '/more', label: 'আরও', Icon: Ellipsis, match: p => ['/more', '/page', '/articles', '/schedule', '/settings', '/duas', '/saved'].some(x => p.startsWith(x)) },
 ];
 
 /** Bottom tab bar (phone). Labeled icons, pill on the active tab (grows in when selected), 60px tall targets. */

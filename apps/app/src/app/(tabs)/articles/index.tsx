@@ -1,26 +1,32 @@
+import { useState } from 'react';
 import { View } from 'react-native';
-import { useTheme } from '@/theme/ThemeProvider';
-import { useApi, type ArticleListItem } from '@/lib/api';
-import { bnDate } from '@/lib/bn';
+import { useApi, type ArticleListItem, type Category } from '@/lib/api';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
+import { ArticleRows } from '@/components/ArticleRows';
+import { Chip } from '@/components/Button';
+import { Empty } from '@/components/Empty';
+import { OfflineNote } from '@/components/OfflineNote';
 import { T } from '@/components/T';
-import { PressLink } from '@/components/PressLink';
-import { Enter } from '@/components/Motion';
 
 export default function Articles() {
-  const { c } = useTheme();
-  const { data } = useApi<{ items: ArticleListItem[] }>('/articles');
+  const { data, loading, offline } = useApi<{ items: ArticleListItem[] }>('/articles');
+  const cats = useApi<{ items: Category[] }>('/categories').data?.items ?? [];
+  const [cat, setCat] = useState<number | null>(null);
+  const items = data?.items ?? [];
+  const used = cats.filter(x => items.some(a => a.categoryId === x.id)); // never offer an empty category
   return (
     <Screen header={<AppBar title="প্রবন্ধ" back />}>
-      {(data?.items ?? []).map((a, i) => (
-        <Enter key={a.slug} index={i}>
-        <PressLink href={{ pathname: '/articles/[slug]', params: { slug: a.slug } }} style={{ paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: c.line, gap: 4 }}>
-            <T v="cardTitle">{a.title}</T>
-            <T v="meta" tone="muted">{bnDate(new Date(a.publishedAt), { weekday: false, year: true })}</T>
-          </PressLink>
-        </Enter>
-      ))}
+      <OfflineNote show={offline && !!items.length} />
+      {used.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+          <Chip label="সব" selected={cat === null} onPress={() => setCat(null)} />
+          {used.map(x => <Chip key={x.id} label={x.name} selected={cat === x.id} onPress={() => setCat(x.id)} />)}
+        </View>
+      ) : null}
+      {loading && !data ? <T tone="muted">লোড হচ্ছে…</T> : null}
+      {!loading && !items.length ? <Empty title="প্রবন্ধ আনা যায়নি" body="ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।" /> : null}
+      <ArticleRows key={cat ?? 'all'} items={cat === null ? items : items.filter(a => a.categoryId === cat)} />
       <View style={{ height: 8 }} />
     </Screen>
   );

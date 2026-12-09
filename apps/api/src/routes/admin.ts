@@ -7,6 +7,7 @@ import { AdminInput, parseYouTubeId, sanitizeHtml, type AdminEntity } from '@drm
 import { youtubeMeta } from '../youtube';
 import * as s from '../db/schema';
 import { requireRole, type AuthedEnv } from '../session';
+import { isDevOrigin } from '../auth';
 
 /**
  * Admin API. Every route needs editor or admin (checked server-side); every successful write is
@@ -17,7 +18,7 @@ admin.use('*', requireRole('editor'));
 admin.use('*', async (c, next) => {
   // Cookie-authenticated writes must come from our own origin (CSRF). Native clients send no Origin.
   const origin = c.req.header('origin');
-  if (c.req.method !== 'GET' && origin && origin !== new URL(c.env.BETTER_AUTH_URL).origin && !origin.startsWith('http://localhost:'))
+  if (c.req.method !== 'GET' && origin && origin !== new URL(c.env.BETTER_AUTH_URL).origin && !isDevOrigin(c.env, origin))
     return c.json({ error: 'bad_origin' }, 403);
   await next();
 });
@@ -55,6 +56,7 @@ const entities: Record<AdminEntity, Entity> = {
   duas: { table: s.duas, search: [s.duas.title, s.duas.meaning], order: s.duas.sortOrder },
   schedule: { table: s.scheduleEvents, search: [s.scheduleEvents.title, s.scheduleEvents.place], order: desc(s.scheduleEvents.startsAt) },
   notices: { table: s.notices, search: [s.notices.title], order: desc(s.notices.createdAt) },
+  zikr: { table: s.zikrDefinitions, search: [s.zikrDefinitions.title, s.zikrDefinitions.meaning], order: s.zikrDefinitions.sortOrder },
 };
 
 const audit = (c: Context<AuthedEnv>, action: string, entity: string, entityId: string | number | null, diff: unknown) =>

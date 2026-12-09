@@ -4,6 +4,7 @@ import Svg, { Circle, G, Rect } from 'react-native-svg';
 import { CheckCircle2, RotateCcw, Undo2 } from 'lucide-react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';
+import { useSession } from '@/lib/session';
 import { bn, bnDate } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
@@ -50,7 +51,8 @@ function Ring({ value, target }: { value: number; target: number }) {
 export default function Amal() {
   const { c, fs } = useTheme();
   const { items, doneCount, update, ready } = useAmal();
-  const [activeId, setActiveId] = useState(items[0].id);
+  const [activeId, setActiveId] = useState<string | null>(null); // null = first in the list
+  const signedIn = !!useSession().data?.user?.id;
   const a = items.find(i => i.id === activeId) ?? items[0];
   const nextUndone = () => items.find(i => !i.done && i.id !== a.id);
   const count = () => {
@@ -95,7 +97,7 @@ export default function Amal() {
       {a.done && nextUndone() ? <View style={{ marginTop: 10 }}><Button label={`পরের আমল: ${nextUndone()!.title}`} onPress={() => setActiveId(nextUndone()!.id)} /></View> : null}
       <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center', alignItems: 'center', marginTop: 10 }} accessibilityLiveRegion="polite">
         <CheckCircle2 color={c.muted} size={fs(1)} strokeWidth={1.75} />
-        <T v="meta" tone="muted">এই ফোনে সংরক্ষিত হচ্ছে · লগ ইন করলে সব ডিভাইসে মিলবে</T>
+        <T v="meta" tone="muted" style={{ flexShrink: 1 }}>{signedIn ? 'আপনার হিসাবে সংরক্ষিত হচ্ছে · সব ডিভাইসে মিলবে' : 'এই ফোনে সংরক্ষিত হচ্ছে · প্রবেশ করলে সব ডিভাইসে মিলবে'}</T>
       </View>
 
       <SectionTitle>আজকের তালিকা</SectionTitle>
