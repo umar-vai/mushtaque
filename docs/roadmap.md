@@ -38,6 +38,9 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
       Kitab library + reader (inline PDF on web, system viewer on native), Amal zikr counter, Duas, Schedule,
       Articles, generic pages (About, Madrasa, Fatwa, Donate…), Settings
 - [x] Deployed to the workers.dev preview; deep links verified (missing `/_expo/*` chunks now 404 instead of index.html)
+- [x] "আরও" pages cleaned (about, madrasa, Demra Paiti, fatwa, recommended books, donate): migration `0004_clean_more_pages.sql`;
+      page renderer turns link-only lines into big tappable rows (call / map / PDF / in-app) and dead anchors into plain text
+- [ ] Office: add the real Demra departments and Q&A/fatwa entries (placeholder English sections were removed)
 - [ ] Native check on an Android phone (Expo Go)
 - [x] Bayan audio player (expo-audio; background playback and lock-screen controls on phones; not yet tried on a device)
 - [ ] Accessibility + design critique pass on every screen
