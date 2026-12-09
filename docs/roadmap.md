@@ -26,14 +26,20 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 
 ## Phase 2 — Design system & core screens
 - [x] Design direction chosen: **A · Manuscript** (`design/directions.md`) → tokens locked in `packages/ui`
-- [x] Fonts (Tiro Bangla headings, Hind Siliguri body, Amiri Arabic), text-size control (5 steps), real dark mode
+- [x] Fonts (Tiro Bangla headings, Hind Siliguri body, Amiri Arabic), text-size control, real dark mode
+- [x] Settings: five Bangla fonts, text-size slider, six themes (incl. pure black-and-white), optional moving backgrounds
+- [x] Brand mark, app icons and website home-screen icons (until the office provides a logo)
+- [x] Plain wording: common English words stay English in Bangla script (সেটিংস, লগইন, সেভ…)
+- [x] Speed: one 1.6 MB bundle (was 4.4 MB in lazy chunks that showed a blank screen), data cache read before first draw,
+      lists prefetched, instant tab switches, themed boot screen
+- [x] Site-wide search (books, bayans, articles, duas)
 - [x] Navigation: bottom tabs হোম · বয়ান · কিতাব · আমল · আরও on phones, top nav on desktop (≥1024px)
 - [x] Home (prayer strip, next schedule, latest bayan, today's amal, kitab shelf), Bayan list + branded player,
       Kitab library + reader (inline PDF on web, system viewer on native), Amal zikr counter, Duas, Schedule,
       Articles, generic pages (About, Madrasa, Fatwa, Donate…), Settings
 - [x] Deployed to the workers.dev preview; deep links verified (missing `/_expo/*` chunks now 404 instead of index.html)
 - [ ] Native check on an Android phone (Expo Go)
-- [ ] Bayan audio player (expo-audio, background playback) once audio files exist in R2
+- [x] Bayan audio player (expo-audio; background playback and lock-screen controls on phones; not yet tried on a device)
 - [ ] Accessibility + design critique pass on every screen
 - [x] Motion system (`components/Motion.tsx`): entrance stagger, press feedback, tab pill, section hairlines,
       prayer progress thread, zikr ring glide + haptics, loading placeholders; reduced-motion aware, CSS on web
@@ -42,17 +48,18 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 - [x] Better Auth (Google) on Workers + D1, roles user/editor/admin, ADMIN_EMAILS bootstrap
 - [x] Progress sync for zikr counts (merge by max across devices)
 - [x] Admin panel `/admin`: pages, articles, categories, books (PDF upload to R2), bayans, duas, schedule, notices;
-      users & roles; audit log. Server-side role checks, CSRF origin check, HTML sanitized on write
+      team members & permissions; audit log. Server-side role checks, CSRF origin check, HTML sanitized on write
 - [x] Owner: Google OAuth client + `wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ADMIN_EMAILS`
 - [ ] Second admin to sign in once (only one user row on 2026-12-09)
 - [ ] Sign-in tested on a real Android build (needs EAS build; Expo Go can't use the custom scheme)
 - [x] Saved list (books, bayans, articles): on the device, synced when signed in; newest change wins
 - [x] Admin-managed zikr list (Admin → যিকির; the six built-in ones seeded by migration 0002)
-- [ ] Sync "last read" book across devices (page position is not available from the PDF viewers)
+- [x] Sync "last read" book across devices (page position is not available from the PDF viewers)
 - [x] Article categories: chips in the list, topic pages list their articles, category picker in admin
 - [x] Links inside migrated pages resolve through the redirect table (were "Unmatched Route")
 - [x] robots.txt + sitemap.xml; unknown /api paths 404; localhost origins only in local dev
-- [ ] Admin: publish a draft bayan in one tap
+- [x] Admin: publish a draft bayan in one tap
+- [x] Admin: add managers by Gmail, choose their sections and add / edit / delete rights
 - [x] Notices shown in the app: home banner (last 30 days, dismissible per device), `GET /api/notices`
 - [ ] Push on notice publish (Phase 4)
 
@@ -66,23 +73,23 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 - [x] Prayer times (adhan, Hanafi, Dhaka) on home with progress thread
 - [x] Prayer reminders on phones: Settings → off / at time / 10 min before; local notifications (expo-notifications),
       3 days scheduled and rolled forward on every launch, no server; web hides the option
-- [ ] Reminder location other than Dhaka (city picker)
+- [x] Prayer times and reminders for any of the 64 districts (Settings)
 - [x] Offline content: every API response (≤300 KB) is also kept on the device (AsyncStorage / localStorage);
       screens show the saved copy with an "ইন্টারনেট নেই" note when the network fails (duas, books list, home…)
 - [x] Offline books on phones: "কিতাবটি পড়ুন" downloads the PDF once with progress (expo-file-system), then opens
       it in the phone's PDF viewer (`File.preview`); "ফোনে রাখা" filter in the library, remove to free space
-- [ ] Web offline (service worker) — not planned unless asked
+- [x] Web offline and "add to home screen" (service worker + manifest); shared links show the page's own title
 - [ ] In-app native PDF reader (react-native-pdf, needs a dev build) instead of the phone's PDF app
 
 ## Phase 5 — Cutover
 - [x] No staging by decision; production only (merge to `main` deploys)
 - [x] `drmushtaque.com` + `www` → Worker custom domain; files served at `drmushtaque.com/files` (no separate subdomain)
-- [ ] Content parity check against the old site (daily-amal, কুরআন and audio-lectures pages lost their layout)
+- [~] Content parity check against the old site (renderer now keeps lines and Arabic on daily-amal; office to review)
 - [ ] Office: publish bayans, add schedule, duas, notices (all empty on 2026-12-09)
 - [ ] Keep WP read-only 1–2 weeks → final backup → remove WP from Hostinger (needs owner approval) → rotate passwords
 
 ## Phase 6 — Mobile release
-- [ ] EAS project, icons/splash, Android package `com.drmushtaque.app`
+- [ ] EAS project, splash check, Android package `com.drmushtaque.app`
 - [ ] Play Console listing (owner creates developer account), internal → production
 - [ ] OTA channels `preview` / `production`
 

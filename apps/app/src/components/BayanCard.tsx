@@ -1,5 +1,5 @@
 import { Image, Pressable, View } from 'react-native';
-import { Play } from 'lucide-react-native';
+import { Play } from '@/components/icons';
 import type { Bayan } from '@drmushtaque/shared';
 import { radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -14,7 +14,7 @@ export function BayanCard({ b }: { b: Bayan }) {
   const { c } = useTheme();
   const meta = [b.recordedAt || b.publishedAt ? bnDate(new Date(b.recordedAt ?? b.publishedAt), { weekday: false }) : null, b.place].filter(Boolean).join(' · ');
   return (
-    <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`বয়ান চালান: ${b.title}`}
+    <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`বয়ান প্লে করুন: ${b.title}`}
         style={({ pressed }) => ({ borderRadius: radius.md, overflow: 'hidden', backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, opacity: pressed ? 0.92 : 1 })}>
         <Poster>
           {b.youtubeId ? <Image source={{ uri: ytThumb(b.youtubeId) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}

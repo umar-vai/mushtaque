@@ -1,10 +1,12 @@
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, usePathname } from 'expo-router';
-import { BookOpen, Ellipsis, House, PlayCircle, Sparkles, type LucideIcon } from 'lucide-react-native';
+import { BookOpen, Ellipsis, House, PlayCircle, Sparkles, Search } from '@/components/icons';
+import type { LucideIcon } from 'lucide-react-native';
 import { desktopBreakpoint, minTapTarget } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { T } from './T';
+import { BrandMark } from './BrandMark';
 import { Tap, Toggle } from './Motion';
 import { TextSizeControl } from './TextSizeControl';
 
@@ -13,7 +15,7 @@ export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: s
   { href: '/bayan', label: 'বয়ান', Icon: PlayCircle, match: p => p.startsWith('/bayan') },
   { href: '/kitab', label: 'কিতাব', Icon: BookOpen, match: p => p.startsWith('/kitab') },
   { href: '/amal', label: 'আমল', Icon: Sparkles, match: p => p.startsWith('/amal') },
-  { href: '/more', label: 'আরও', Icon: Ellipsis, match: p => ['/more', '/page', '/articles', '/schedule', '/settings', '/duas', '/saved'].some(x => p.startsWith(x)) },
+  { href: '/more', label: 'আরও', Icon: Ellipsis, match: p => ['/more', '/page', '/articles', '/schedule', '/settings', '/duas', '/saved', '/search', '/account'].some(x => p.startsWith(x)) },
 ];
 
 /** Bottom tab bar (phone). Labeled icons, pill on the active tab (grows in when selected), 60px tall targets. */
@@ -54,7 +56,7 @@ export function TopNav() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingVertical: 12, paddingHorizontal: 48, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.surface }}>
       <Pressable accessibilityRole="link" onPress={() => router.navigate('/')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.muted }} accessibilityLabel="লোগো" />
+        <BrandMark size={38} />
         <T v="appTitle">ড. মুশতাক আহমদ</T>
       </Pressable>
       <View accessibilityRole="menubar" style={{ flexDirection: 'row', gap: 4, flex: 1, flexWrap: 'wrap' }}>
@@ -68,6 +70,10 @@ export function TopNav() {
           );
         })}
       </View>
+      <Pressable accessibilityRole="link" accessibilityLabel="সার্চ করুন" onPress={() => router.navigate('/search' as never)}
+        style={{ width: minTapTarget, height: minTapTarget, alignItems: 'center', justifyContent: 'center' }}>
+        <Search color={c.ink2} size={24} strokeWidth={1.75} />
+      </Pressable>
       <TextSizeControl />
     </View>
   );

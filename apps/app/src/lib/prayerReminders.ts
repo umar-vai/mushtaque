@@ -1,7 +1,8 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { load, save } from './storage';
-import { planPrayerReminders, DHAKA, type ReminderMode } from './prayer';
+import { planPrayerReminders, type ReminderMode } from './prayer';
+import { getPlace } from './places';
 import { bnTime } from './bn';
 
 /**
@@ -51,11 +52,12 @@ export async function syncPrayerReminders(mode?: ReminderMode) {
     await clearPrayer();
     if (m === 'off') return;
     if (!(await Notifications.getPermissionsAsync()).granted) return;
-    for (const r of planPrayerReminders(new Date(), m)) {
+    const place = await getPlace();
+    for (const r of planPrayerReminders(new Date(), m, 3, place)) {
       await Notifications.scheduleNotificationAsync({
         content: {
           title: m === 'before10' ? `১০ মিনিট পর ${r.name}` : `${possessive(r.name)} সময় হয়েছে`,
-          body: `${r.name} ${bnTime(r.prayerAt)} · ${DHAKA.name}`,
+          body: `${r.name} ${bnTime(r.prayerAt)} · ${place.name}`,
           data: { kind: 'prayer', url: '/' },
         },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL },

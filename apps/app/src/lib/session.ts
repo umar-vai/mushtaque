@@ -1,8 +1,9 @@
+import type { Access } from '@drmushtaque/shared';
 import { API_BASE } from './api';
 import { authClient, authCredentials, authHeaders } from './auth';
 
 export type Role = 'user' | 'editor' | 'admin';
-export type Me = { id: string; email: string; name: string; image: string | null; role: Role };
+export type Me = Access & { id: string; email: string; name: string; image: string | null; role: Role };
 
 export class ApiError extends Error {
   constructor(public status: number, public body: any) { super(body?.error ?? `HTTP ${status}`); }

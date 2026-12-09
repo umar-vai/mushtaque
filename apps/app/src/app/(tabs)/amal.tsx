@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import Svg, { Circle, G, Rect } from 'react-native-svg';
-import { CheckCircle2, RotateCcw, Undo2 } from 'lucide-react-native';
+import { CheckCircle2, RotateCcw, Undo2 } from '@/components/icons';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';
 import { useSession } from '@/lib/session';
@@ -97,10 +97,10 @@ export default function Amal() {
       {a.done && nextUndone() ? <View style={{ marginTop: 10 }}><Button label={`পরের আমল: ${nextUndone()!.title}`} onPress={() => setActiveId(nextUndone()!.id)} /></View> : null}
       <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center', alignItems: 'center', marginTop: 10 }} accessibilityLiveRegion="polite">
         <CheckCircle2 color={c.muted} size={fs(1)} strokeWidth={1.75} />
-        <T v="meta" tone="muted" style={{ flexShrink: 1 }}>{signedIn ? 'আপনার হিসাবে সংরক্ষিত হচ্ছে · সব ডিভাইসে মিলবে' : 'এই ফোনে সংরক্ষিত হচ্ছে · প্রবেশ করলে সব ডিভাইসে মিলবে'}</T>
+        <T v="meta" tone="muted" style={{ flexShrink: 1 }}>{signedIn ? 'আপনার অ্যাকাউন্টে সেভ হচ্ছে · সব ডিভাইসে মিলবে' : 'এই ফোনে সেভ হচ্ছে · লগইন করলে সব ডিভাইসে মিলবে'}</T>
       </View>
 
-      <SectionTitle>আজকের তালিকা</SectionTitle>
+      <SectionTitle>আজকের লিস্ট</SectionTitle>
       {items.map((i, idx) => {
         const on = i.id === a.id;
         return (

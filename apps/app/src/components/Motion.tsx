@@ -71,7 +71,14 @@ type EnterProps = {
   index?: number; delay?: number; variant?: Variant; duration?: number;
 };
 
+// After the first screen has arrived, moving between pages must be instant: no re-entrance, no blank frame.
+let settled = false;
+let settling: ReturnType<typeof setTimeout> | undefined;
+
 export function Enter({ children, style, index = 0, delay = 0, variant = 'rise', duration }: EnterProps) {
+  const [still] = useState(() => settled);
+  useEffect(() => { settling ??= setTimeout(() => { settled = true; }, 1200); }, []);
+  if (still) return <View style={style}>{children}</View>;
   const ms = delay + Math.min(index, motion.maxStagger) * motion.stagger;
   const dur = duration ?? (variant === 'drawX' ? motion.slow : motion.base);
   return web

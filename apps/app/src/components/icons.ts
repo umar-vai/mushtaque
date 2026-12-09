@@ -1,0 +1,51 @@
+/**
+ * Every icon the app uses, one file each. Importing from 'lucide-react-native' itself bundles all
+ * ~1,600 icons (Metro does not tree-shake). Add new icons here.
+ */
+export { default as BellRing } from 'lucide-react-native/icons/bell-ring';
+export { default as BookOpen } from 'lucide-react-native/icons/book-open';
+export { default as BookText } from 'lucide-react-native/icons/book-text';
+export { default as Bookmark } from 'lucide-react-native/icons/bookmark';
+export { default as BookmarkCheck } from 'lucide-react-native/icons/bookmark-check';
+export { default as CalendarDays } from 'lucide-react-native/icons/calendar-days';
+export { default as Check } from 'lucide-react-native/icons/check';
+export { default as CheckCircle2 } from 'lucide-react-native/icons/circle-check';
+export { default as ChevronDown } from 'lucide-react-native/icons/chevron-down';
+export { default as ChevronLeft } from 'lucide-react-native/icons/chevron-left';
+export { default as ChevronRight } from 'lucide-react-native/icons/chevron-right';
+export { default as ChevronUp } from 'lucide-react-native/icons/chevron-up';
+export { default as CircleUserRound } from 'lucide-react-native/icons/circle-user-round';
+export { default as Clock } from 'lucide-react-native/icons/clock';
+export { default as Ellipsis } from 'lucide-react-native/icons/ellipsis';
+export { default as FileText } from 'lucide-react-native/icons/file-text';
+export { default as HandHeart } from 'lucide-react-native/icons/hand-heart';
+export { default as HeartHandshake } from 'lucide-react-native/icons/heart-handshake';
+export { default as History } from 'lucide-react-native/icons/rotate-ccw-clock';
+export { default as House } from 'lucide-react-native/icons/house';
+export { default as Landmark } from 'lucide-react-native/icons/landmark';
+export { default as LayoutDashboard } from 'lucide-react-native/icons/layout-dashboard';
+export { default as LogOut } from 'lucide-react-native/icons/log-out';
+export { default as MapPin } from 'lucide-react-native/icons/map-pin';
+export { default as Megaphone } from 'lucide-react-native/icons/megaphone';
+export { default as MessageCircleQuestion } from 'lucide-react-native/icons/message-circle-question-mark';
+export { default as Pause } from 'lucide-react-native/icons/pause';
+export { default as Pencil } from 'lucide-react-native/icons/pencil';
+export { default as Play } from 'lucide-react-native/icons/play';
+export { default as PlayCircle } from 'lucide-react-native/icons/circle-play';
+export { default as Plus } from 'lucide-react-native/icons/plus';
+export { default as RotateCcw } from 'lucide-react-native/icons/rotate-ccw';
+export { default as RotateCw } from 'lucide-react-native/icons/rotate-cw';
+export { default as ScrollText } from 'lucide-react-native/icons/scroll-text';
+export { default as Search } from 'lucide-react-native/icons/search';
+export { default as Settings } from 'lucide-react-native/icons/settings';
+export { default as Share2 } from 'lucide-react-native/icons/share-2';
+export { default as Sparkles } from 'lucide-react-native/icons/sparkles';
+export { default as Tags } from 'lucide-react-native/icons/tags';
+export { default as Trash2 } from 'lucide-react-native/icons/trash';
+export { default as Undo2 } from 'lucide-react-native/icons/undo-2';
+export { default as UserPlus } from 'lucide-react-native/icons/user-plus';
+export { default as UserRound } from 'lucide-react-native/icons/user-round';
+export { default as Users } from 'lucide-react-native/icons/users';
+export { default as WifiOff } from 'lucide-react-native/icons/wifi-off';
+export { default as X } from 'lucide-react-native/icons/x';
+export { default as Download } from 'lucide-react-native/icons/download';

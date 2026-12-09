@@ -6,12 +6,19 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
 import { Chip } from '@/components/Button';
+import { Card } from '@/components/Card';
 import { SectionTitle } from '@/components/Ornament';
-import { TextSizeControl } from '@/components/TextSizeControl';
+import { SizeSlider } from '@/components/SizeSlider';
+import { FontPicker } from '@/components/FontPicker';
+import { PlacePicker } from '@/components/PlacePicker';
+import { ThemePicker } from '@/components/ThemePicker';
+import { InstallApp } from '@/components/InstallApp';
+import { EFFECTS } from '@/lib/effects';
 import { T } from '@/components/T';
+import { bn } from '@/lib/bn';
 
 export default function Settings() {
-  const { schemePref, setSchemePref, c } = useTheme();
+  const { c, scale, effect, setEffect } = useTheme();
   const [mode, setMode] = useState<ReminderMode | null>(null);
   const [denied, setDenied] = useState(false);
   useEffect(() => { getReminderMode().then(setMode); }, []);
@@ -22,29 +29,47 @@ export default function Settings() {
   };
   return (
     <Screen header={<AppBar title="সেটিংস" back />}>
-      <SectionTitle first>লেখার আকার</SectionTitle>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-        <TextSizeControl />
-        <T tone="ink2" style={{ flex: 1 }}>নমুনা লেখা: সকল আমল নিয়তের উপর নির্ভরশীল।</T>
-      </View>
-      <SectionTitle>রং</SectionTitle>
+      <SectionTitle first>ফন্ট সাইজ</SectionTitle>
+      <Card>
+        <T>নমুনা লেখা: সকল আমল নিয়তের উপর নির্ভরশীল।</T>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <T v="label" tone="muted">ছোট</T>
+          <View style={{ flex: 1 }}><SizeSlider /></View>
+          <T v="cardTitle" tone="muted">বড়</T>
+        </View>
+        <T v="meta" tone="muted" style={{ textAlign: 'center' }}>{bn(Math.round(scale * 100))}%</T>
+      </Card>
+
+      <SectionTitle>বাংলা ফন্ট</SectionTitle>
+      <FontPicker />
+
+      <SectionTitle>থিম</SectionTitle>
+      <ThemePicker />
+
+      <SectionTitle>ব্যাকগ্রাউন্ড ইফেক্ট</SectionTitle>
       <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-        <Chip label="ফোনের মতো" selected={schemePref === 'system'} onPress={() => setSchemePref('system')} />
-        <Chip label="দিনের রং" selected={schemePref === 'light'} onPress={() => setSchemePref('light')} />
-        <Chip label="রাতের রং" selected={schemePref === 'dark'} onPress={() => setSchemePref('dark')} />
+        {EFFECTS.map(e => <Chip key={e.id} label={e.name} selected={effect === e.id} onPress={() => setEffect(e.id)} />)}
       </View>
-      {remindersSupported ? (
-        <>
-          <SectionTitle>নামাজের সময় মনে করানো</SectionTitle>
-          <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-            <Chip label="বন্ধ" selected={mode === 'off'} onPress={() => choose('off')} />
-            <Chip label="সময় হলে" selected={mode === 'atTime'} onPress={() => choose('atTime')} />
-            <Chip label="১০ মিনিট আগে" selected={mode === 'before10'} onPress={() => choose('before10')} />
-          </View>
-          <T v="meta" tone="muted" style={{ marginTop: 8 }}>ঢাকার সময় অনুযায়ী (হানাফি)। ইন্টারনেট ছাড়াও কাজ করে।</T>
-          {denied ? <T v="meta" style={{ color: c.danger, marginTop: 4 }}>ফোনে নোটিফিকেশনের অনুমতি বন্ধ আছে। ফোনের সেটিংস → অ্যাপ → ড. মুশতাক আহমদ → নোটিফিকেশন চালু করুন।</T> : null}
-        </>
-      ) : null}
+      <T v="meta" tone="muted" style={{ marginTop: 8 }}>পড়ার সময় মনোযোগে সমস্যা হলে বা ব্যাটারি বাঁচাতে অফ রাখুন।</T>
+
+      <InstallApp />
+
+      <SectionTitle>নামাজের সময়</SectionTitle>
+      <Card>
+        <PlacePicker />
+        {remindersSupported ? (
+          <>
+            <T v="bodyMedium">রিমাইন্ডার</T>
+            <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+              <Chip label="অফ" selected={mode === 'off'} onPress={() => choose('off')} />
+              <Chip label="সময় হলে" selected={mode === 'atTime'} onPress={() => choose('atTime')} />
+              <Chip label="১০ মিনিট আগে" selected={mode === 'before10'} onPress={() => choose('before10')} />
+            </View>
+            {denied ? <T v="meta" style={{ color: c.danger }}>ফোনে নোটিফিকেশন পারমিশন বন্ধ আছে। ফোনের সেটিংস → অ্যাপ → ড. মুশতাক আহমদ → নোটিফিকেশন অন করুন।</T> : null}
+          </>
+        ) : null}
+        <T v="meta" tone="muted">হানাফি মাযহাব অনুযায়ী হিসাব করা।</T>
+      </Card>
     </Screen>
   );
 }

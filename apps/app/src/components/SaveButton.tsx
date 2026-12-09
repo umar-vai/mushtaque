@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Bookmark, BookmarkCheck } from 'lucide-react-native';
+import { Bookmark, BookmarkCheck } from '@/components/icons';
 import type { BookmarkItem } from '@drmushtaque/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useBookmarks } from '@/lib/bookmarks';
@@ -12,7 +12,7 @@ export function SaveButton({ kind, refId, title }: { kind: BookmarkItem['kind'];
   const Icon = saved ? BookmarkCheck : Bookmark;
   return (
     <View style={{ flexDirection: 'row' }}>
-      <Button kind="secondary" label={saved ? 'সংরক্ষিত আছে' : 'সংরক্ষণ করে রাখুন'} accessibilityState={{ selected: saved }}
+      <Button kind="secondary" label={saved ? 'সেভ করা আছে' : 'সেভ করে রাখুন'} accessibilityState={{ selected: saved }}
         icon={<Icon color={saved ? c.primaryText : c.ink} size={fs(1.2)} strokeWidth={1.75} />} onPress={() => toggle(kind, refId, title)} />
     </View>
   );

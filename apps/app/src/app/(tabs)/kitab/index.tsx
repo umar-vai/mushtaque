@@ -1,8 +1,8 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { BookOpen, Search } from 'lucide-react-native';
-import { desktopBreakpoint, fonts, radius } from '@drmushtaque/ui';
+import { BookOpen, Search } from '@/components/icons';
+import { desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BooksResponse } from '@/lib/api';
 import { useLastRead } from '@/lib/reading';
@@ -32,7 +32,7 @@ function ChipRow({ wrap, children }: { wrap: boolean; children: ReactNode }) {
 }
 
 export default function Library() {
-  const { c, fs } = useTheme();
+  const { c, fs, f } = useTheme();
   const { width } = useWindowDimensions();
   const cols = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
   const { data, loading, offline: noNet } = useApi<BooksResponse>('/books');
@@ -43,6 +43,8 @@ export default function Library() {
   const [onPhone, setOnPhone] = useState(false);
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setAll(true), 120); return () => clearTimeout(t); }, []);
   const books = data?.items ?? [];
   // Chips follow the category order set in the admin panel, not the order books happen to arrive in.
   const cats = useMemo(() => {
@@ -58,8 +60,8 @@ export default function Library() {
     <Screen maxWidth={1100} header={<AppBar title="কিতাব" subtitle={books.length ? `${bn(books.length)}টি কিতাব · পিডিএফ` : 'পিডিএফ কিতাব'} />}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.md, paddingHorizontal: 14, backgroundColor: c.surface }}>
         <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
-        <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম খুঁজুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম খুঁজুন"
-          style={{ flex: 1, fontFamily: fonts.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
+        <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম দিয়ে সার্চ করুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম দিয়ে সার্চ করুন"
+          style={{ flex: 1, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
       </View>
       {cats.length || savedCount ? <ChipRow wrap={width >= desktopBreakpoint}>
         <Chip label="সব" selected={!cat && !onPhone} onPress={() => { setCat(null); setOnPhone(false); }} />
@@ -81,13 +83,13 @@ export default function Library() {
 
       <OfflineNote show={noNet && !!books.length} />
       <SectionTitle>সব কিতাব</SectionTitle>
-      {!loading && !shown.length ? <Empty title="কোনো কিতাব মেলেনি" body="অন্য নাম লিখে খুঁজে দেখুন।" /> : null}
+      {!loading && !shown.length ? <Empty title="কোনো কিতাব মেলেনি" body="অন্য নাম লিখে সার্চ করুন।" /> : null}
       {loading && !books.length ? (
         <View style={{ flexDirection: 'row', gap: 14, paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
           {Array.from({ length: cols }, (_, i) => <Placeholder key={i} style={{ flex: 1, aspectRatio: 0.7, borderRadius: 3, backgroundColor: c.surface2 }} />)}
         </View>
       ) : null}
-      {rows.map((row, r) => (
+      {(all ? rows : rows.slice(0, 5)).map((row, r) => (
         <Enter key={`${cat ?? ''}-${r}`} index={r}>
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-end', paddingBottom: 10, borderBottomWidth: 3, borderBottomColor: c.gold }}>
             {row.map(b => (

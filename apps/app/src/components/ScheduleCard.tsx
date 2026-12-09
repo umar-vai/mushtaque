@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Clock, MapPin } from 'lucide-react-native';
+import { Clock, MapPin } from '@/components/icons';
 import type { ScheduleEvent } from '@drmushtaque/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BN_MONTHS, BN_WEEKDAYS, bn, bnTime } from '@/lib/bn';

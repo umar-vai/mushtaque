@@ -124,6 +124,18 @@ export const bookmarks = sqliteTable('bookmarks', {
   changedAt: integer('changed_at').notNull(), // ms, set by the device; newest wins
 }, t => [uniqueIndex('bookmarks_unique').on(t.userId, t.kind, t.refId)]);
 
+/** Who may use the admin panel, keyed by Google e-mail so a person can be added before their first sign-in. */
+export const teamMembers = sqliteTable('team_members', {
+  email: text('email').primaryKey(), // lower case
+  role: text('role', { enum: ['editor', 'admin'] }).notNull(),
+  sections: text('sections', { mode: 'json' }).$type<string[]>().notNull(),
+  canAdd: integer('can_add', { mode: 'boolean' }).notNull().default(true),
+  canEdit: integer('can_edit', { mode: 'boolean' }).notNull().default(true),
+  canRemove: integer('can_remove', { mode: 'boolean' }).notNull().default(false),
+  addedBy: text('added_by'),
+  ...timestamps,
+});
+
 /** Users are owned by the auth library (Better Auth) — added in Phase 3 migration. */
 export const userProgress = sqliteTable('user_progress', {
   id: integer('id').primaryKey({ autoIncrement: true }),

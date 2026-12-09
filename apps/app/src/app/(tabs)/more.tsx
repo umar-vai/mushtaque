@@ -1,5 +1,6 @@
 import { View } from 'react-native';
-import { Bookmark, BookText, CalendarDays, CircleUserRound, ChevronRight, HandHeart, HeartHandshake, Landmark, MessageCircleQuestion, ScrollText, Settings, UserRound, type LucideIcon } from 'lucide-react-native';
+import { Bookmark, BookText, CalendarDays, CircleUserRound, ChevronRight, HandHeart, HeartHandshake, Landmark, MessageCircleQuestion, ScrollText, Settings, UserRound, Search } from '@/components/icons';
+import type { LucideIcon } from 'lucide-react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
@@ -17,7 +18,8 @@ const GROUPS: { title: string; items: Item[] }[] = [
     { href: '/page/demra-paiti-madrasa', label: 'ডেমরা পাইটি মাদ্রাসা', Icon: Landmark },
   ] },
   { title: 'পড়াশোনা', items: [
-    { href: '/saved', label: 'সংরক্ষিত তালিকা', hint: 'আপনার রাখা কিতাব, বয়ান ও প্রবন্ধ', Icon: Bookmark },
+    { href: '/search', label: 'সার্চ', hint: 'কিতাব, বয়ান, প্রবন্ধ ও দোয়া একসাথে', Icon: Search },
+    { href: '/saved', label: 'সেভ করা লিস্ট', hint: 'আপনার রাখা কিতাব, বয়ান ও প্রবন্ধ', Icon: Bookmark },
     { href: '/duas', label: 'দোয়া-দূরূদ', Icon: HandHeart },
     { href: '/articles', label: 'প্রবন্ধ', hint: 'হযরতের লেখা ও কিতাব-পরিচিতি', Icon: ScrollText },
     { href: '/page/fatwa-and-qa', label: 'ফতোয়া ও প্রশ্নোত্তর', Icon: MessageCircleQuestion },
@@ -25,8 +27,8 @@ const GROUPS: { title: string; items: Item[] }[] = [
   ] },
   { title: 'অন্যান্য', items: [
     { href: '/page/অনুদান', label: 'দান ও অনুদান', Icon: HeartHandshake },
-    { href: '/account', label: 'আমার হিসাব', hint: 'Google দিয়ে প্রবেশ, আমল ও সংরক্ষিত তালিকা', Icon: CircleUserRound },
-    { href: '/settings', label: 'সেটিংস', hint: 'লেখার আকার, রাতের রং', Icon: Settings },
+    { href: '/account', label: 'আমার অ্যাকাউন্ট', hint: 'Google দিয়ে লগইন, আমল ও সেভ করা লিস্ট', Icon: CircleUserRound },
+    { href: '/settings', label: 'সেটিংস', hint: 'ফন্ট সাইজ, ফন্ট ও থিম', Icon: Settings },
   ] },
 ];
 

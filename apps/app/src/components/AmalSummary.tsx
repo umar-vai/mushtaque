@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
-import { Sparkles } from 'lucide-react-native';
+import { Sparkles } from '@/components/icons';
 import { radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';

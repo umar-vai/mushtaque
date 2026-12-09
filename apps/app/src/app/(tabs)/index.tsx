@@ -1,12 +1,13 @@
 import { View, useWindowDimensions } from 'react-native';
-import { ChevronRight } from 'lucide-react-native';
-import { desktopBreakpoint } from '@drmushtaque/ui';
+import { ChevronRight, Search } from '@/components/icons';
+import { desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BayansResponse, type BooksResponse, type ScheduleResponse } from '@/lib/api';
 import { banglaDate, bnDate, hijriDate } from '@/lib/bn';
-import { DHAKA } from '@/lib/prayer';
+import { usePlace } from '@/lib/places';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
+import { BrandMark } from '@/components/BrandMark';
 import { SectionTitle } from '@/components/Ornament';
 import { PrayerStrip } from '@/components/PrayerStrip';
 import { ScheduleCard } from '@/components/ScheduleCard';
@@ -19,6 +20,17 @@ import { PressLink } from '@/components/PressLink';
 import { Enter } from '@/components/Motion';
 import { NoticeBanner } from '@/components/NoticeBanner';
 import { OfflineNote } from '@/components/OfflineNote';
+
+/** Looks like a search box; opens the search page. */
+function SearchBar() {
+  const { c, fs } = useTheme();
+  return (
+    <PressLink href={'/search' as never} accessibilityLabel="সার্চ করুন" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, marginTop: 6, marginBottom: 8, paddingHorizontal: 14, borderRadius: radius.md, borderWidth: 1, borderColor: c.line, backgroundColor: c.surface }}>
+      <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
+      <T tone="muted" style={{ flex: 1 }}>কিতাব, বয়ান, দোয়া সার্চ করুন</T>
+    </PressLink>
+  );
+}
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   const { c, fs } = useTheme();
@@ -35,6 +47,7 @@ export default function Home() {
   const { width } = useWindowDimensions();
   const wide = width >= desktopBreakpoint;
   const today = new Date();
+  const place = usePlace();
   const schedule = useApi<ScheduleResponse>('/schedule');
   const bayans = useApi<BayansResponse>('/bayans');
   const books = useApi<BooksResponse>('/books');
@@ -43,7 +56,7 @@ export default function Home() {
 
   const prayer = (
     <View>
-      {wide ? <T tone="muted" style={{ marginBottom: 8 }}>{bnDate(today)} · {banglaDate(today)} · {hijriDate(today)} · {DHAKA.name}</T> : null}
+      {wide ? <T tone="muted" style={{ marginBottom: 8 }}>{bnDate(today)} · {banglaDate(today)} · {hijriDate(today)} · {place.name}</T> : null}
       <PrayerStrip />
     </View>
   );
@@ -103,12 +116,13 @@ export default function Home() {
       header={
         <AppBar
           title="ড. মুশতাক আহমদ"
-          subtitle={`${bnDate(today)} · ${DHAKA.name}`}
-          leading={<View style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.muted }} accessibilityLabel="লোগো" />}
+          subtitle={`${bnDate(today)} · ${place.name}`}
+          leading={<BrandMark />}
         />
       }
     >
       <Enter variant="fade"><T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T></Enter>
+      <SearchBar />
       <OfflineNote show={books.offline && !!books.data} />
       <NoticeBanner />
       <Enter index={1}>{prayer}</Enter>
