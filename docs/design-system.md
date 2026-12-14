@@ -19,16 +19,16 @@ Calm and respectful; it should feel printed, not "app-like".
 2. Obvious navigation: labeled bottom tabs (প্রচ্ছদ · বয়ান · সফরসূচি · লাইব্রেরি · আরও) on phones, top nav ≥1024px.
    Main pages use the compact `GlobalHeader` (mark, name, search, menu → আরও); inner pages keep `AppBar` with back + অ−/অ+.
    Tap targets ≥48px (`minTapTarget`). No hidden gestures; every screen has a visible back button.
-3. Six themes in Settings (`palettes`): সবুজ (default), পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone when explicitly selected. New visitors start in সবুজ even if the OS uses dark mode.
+3. Six themes in Settings (`palettes`): সাদা–সবুজ (default), পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone when explicitly selected. New visitors start in সাদা–সবুজ even if the OS uses dark mode.
    The two black-and-white themes use no colour at all (`mono`), including book covers.
 4. WCAG AA contrast minimum. Gold is decoration only — gold text uses `goldText`.
 
 ## Colour (light)
 | token | value | use |
 |---|---|---|
-| bg | #F7F6EB | page |
-| surface / paper | #FAFAF0 / #FDFDF6 | inputs, reading surface |
-| sage / sageSoft | #DCE8CE / #E9EEDC | title cards / normal cards and rows |
+| bg | #FFFFFF | page |
+| surface / paper | #FCFFFC / #FFFFFF | inputs, reading surface |
+| sage / sageSoft | #DEEEDB / #F0F7ED | title cards / normal cards and rows |
 | cream | #F4E7C7 | books card, secondary date blocks |
 | hero / heroDeep / onHero | #205F32 / #0D4121 / #F7F8EE | deep green cards (বয়ান, যিকির, next majlis) |
 | ink / ink2 / muted | #102719 / #2F4434 / #52634F | text |
@@ -38,7 +38,7 @@ Calm and respectful; it should feel printed, not "app-like".
 Book covers use generated cloth colours (`clothColors`), not stock images.
 
 ## Type
-Default: Tiro Bangla for display, page, section and card titles; Hind Siliguri for body, metadata and controls.
+Default: Noto Sans Bengali for headings, body, metadata, controls and Bengali numerals. The Hind Siliguri setting pairs it with Tiro Bangla headings.
 The reader may pick Noto Sans, Noto Serif, Anek or Baloo (`theme/fontChoices.ts`); use `useTheme().f`, never a hard-coded
 Bangla family. Arabic is always Amiri (RTL). Preserve generous Bengali line-height and avoid clipping vowel marks.
 Numbers, dates and times are shown in Bangla numerals (`lib/bn.ts`); dates show Gregorian + Bangla + Hijri.

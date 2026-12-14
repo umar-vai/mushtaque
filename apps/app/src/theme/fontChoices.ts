@@ -32,12 +32,14 @@ const choice = (id: string, name: string, files: Record<string, number>, heading
 };
 
 export const FONT_CHOICES: Choice[] = [
-  choice('hind', 'হিন্দ শিলিগুড়ি', { HindSiliguri_400Regular, HindSiliguri_500Medium, HindSiliguri_600SemiBold }, { name: fonts.heading, file: TiroBangla_400Regular }),
   choice('noto-sans', 'নোটো সান্স', { NotoSansBengali_400Regular, NotoSansBengali_500Medium, NotoSansBengali_600SemiBold }),
+  choice('hind', 'হিন্দ শিলিগুড়ি', { HindSiliguri_400Regular, HindSiliguri_500Medium, HindSiliguri_600SemiBold }, { name: fonts.heading, file: TiroBangla_400Regular }),
   choice('noto-serif', 'নোটো সেরিফ', { NotoSerifBengali_400Regular, NotoSerifBengali_500Medium, NotoSerifBengali_600SemiBold }),
   choice('anek', 'অনেক বাংলা', { AnekBangla_400Regular, AnekBangla_500Medium, AnekBangla_600SemiBold }),
   choice('baloo', 'বালু দা', { BalooDa2_400Regular, BalooDa2_500Medium, BalooDa2_600SemiBold }),
 ];
 
-export const fontChoice = (id: string | undefined) => FONT_CHOICES.find(f => f.id === id) ?? FONT_CHOICES[0];
+export const DEFAULT_FONT = FONT_CHOICES[0];
+
+export const fontChoice = (id: string | undefined) => FONT_CHOICES.find(f => f.id === id) ?? DEFAULT_FONT;
 export const loadFontChoice = (id: string) => Font.loadAsync(fontChoice(id).files);
