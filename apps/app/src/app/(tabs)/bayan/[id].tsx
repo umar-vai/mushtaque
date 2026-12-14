@@ -22,7 +22,7 @@ import type { YTHandle } from '@/components/YouTubePlayer.types';
 import { PressLink } from '@/components/PressLink';
 import { SaveButton } from '@/components/SaveButton';
 import { LectureRow } from '@/components/BayanCard';
-import { Domes, Pattern, Pill } from '@/components/Bento';
+import { Atmosphere, Domes, Pattern, Pill } from '@/components/Bento';
 
 /** Square cover for an audio bayan (no thumbnail exists): deep green with the dome outline. */
 function AudioCover() {
@@ -93,8 +93,9 @@ export default function BayanPlayer() {
 
   return (
     <Screen header={<AppBar title="বয়ান" subtitle={meta} back />}>
-      <View style={[{ padding: 14, gap: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
-        <Pattern size={130} corner="tr" opacity={0.2} />
+      <View style={[{ padding: 16, gap: 14, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="sage" />
+        <Pattern size={154} corner="tr" opacity={0.16} />
         {b.kind === 'audio' ? (
           <>
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><AudioCover />{title}</View>

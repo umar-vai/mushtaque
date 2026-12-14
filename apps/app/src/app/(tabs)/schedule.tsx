@@ -6,7 +6,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type ScheduleResponse } from '@/lib/api';
 import { BN_MONTHS, BN_WEEKDAYS, bn, bnDate, bnTime } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
-import { Domes, GlobalHeader, PageHero, Pill } from '@/components/Bento';
+import { Atmosphere, Domes, GlobalHeader, PageHero, Pattern, Pill } from '@/components/Bento';
 import { ScheduleCard } from '@/components/ScheduleCard';
 import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
@@ -30,7 +30,9 @@ function WeekStrip({ days, selected, onSelect }: { days: Set<string>; selected: 
     </Tap>
   );
   return (
-    <View style={[{ padding: 12, borderRadius: radius.xl, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, gap: 10 }, cardShadow]}>
+    <View style={[{ padding: 12, borderRadius: radius.xl, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, gap: 10, overflow: 'hidden' }, cardShadow]}>
+      <Atmosphere variant="sage" opacity={0.78} />
+      <Pattern size={100} corner="tr" opacity={0.08} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <CalendarDays color={c.primaryText} size={fs(1.4)} strokeWidth={1.75} />
         <T v="cardTitle" style={{ flex: 1 }}>{BN_MONTHS[week[3].getMonth()]} {bn(week[3].getFullYear())}</T>
@@ -75,6 +77,8 @@ export default function Schedule() {
       <PageHero title="সফরসূচি ও মজলিস" subtitle="হযরতের আগামী মজলিস ও সফর" Icon={CalendarDays} />
       {/* Next majlis, deep green. */}
       <View style={[{ padding: 18, gap: 8, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="hero" />
+        <Pattern size={136} corner="tr" opacity={0.09} />
         <Domes color={c.onHero} height={60} />
         <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.cream, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 4 }}>
           <CalendarDays color={c.primaryText} size={fs(1.1)} strokeWidth={1.75} />

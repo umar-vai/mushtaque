@@ -48,6 +48,7 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 - [x] Bayan audio player (expo-audio; background playback and lock-screen controls on phones; not yet tried on a device)
 - [x] Redesign "Islamic Bento" (2026-12-14, `docs/redesign-2026-12.md`): bento home dashboard, new bottom bar
       প্রচ্ছদ · বয়ান · সফরসূচি · লাইব্রেরি · আরও, বয়ান library + player, সফরসূচি week strip, আমল progress card
+- [x] Visual finishing pass on the approved Islamic Bento screens: layered theme-aware SVG surfaces, girih and mosque line art, refined Bengali title typography, and softer card elevation; no content/API changes
 - [ ] Redesign follow-ups needing data/backend: bayan summary/notes field, popular/topic filters, event detail page,
       persistent mini player (see the redesign doc)
 - [ ] Accessibility + design critique pass on every screen

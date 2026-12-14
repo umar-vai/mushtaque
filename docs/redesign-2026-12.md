@@ -27,6 +27,20 @@ or content change. All routes and URLs are the same.
 - **আরও**: every page grouped, plus the text-size control (also still in every inner page header and Settings).
 - Section headings are left-aligned (green star, title, hairline); chips, buttons, cards and empty states use the sage style.
 
+## Visual finishing pass (2026-12-14)
+
+A second, presentation-only pass refines the first implementation to better match the approved visual direction.
+
+- Added theme-aware SVG atmosphere layers: soft ivory-to-sage and cream-to-paper fades on light surfaces, and restrained forest-green depth on featured cards. Monochrome and alternate themes continue to use their own palette tokens.
+- Refined the eight-point-star lattice into a lighter girih-style corner ornament with a softer falloff.
+- Reworked the mosque silhouette with a central dome, flanking arches and slim minarets; it remains decorative and non-interactive.
+- Applied the surface treatment to the global page background, header, Bento cards, page heroes, notices, bayan rows/player, schedule cards and daily amal surfaces.
+- Refined the global type scale and use Tiro Bangla for card titles while retaining Hind Siliguri for body and controls.
+- Softened card elevation, adjusted radii and standardized Bento spacing.
+- No new dependency, API, database, route, content, admin, authentication or media behaviour was introduced.
+
+The gradients are intentionally quiet and broad, not glossy. The original anti-clutter rules still apply: no glassmorphism, neon, glows or decorative elements behind dense text.
+
 ## Reference cards that have no section of their own (owner's decisions, 2026-12-14)
 | Reference card | Opens | Shown label |
 |---|---|---|

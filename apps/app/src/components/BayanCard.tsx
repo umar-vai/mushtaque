@@ -7,7 +7,7 @@ import { bnDate, durationBn } from '@/lib/bn';
 import { Poster } from './Poster';
 import { T } from './T';
 import { PressLink } from './PressLink';
-import { Domes, Pill } from './Bento';
+import { Atmosphere, Domes, Pattern, Pill } from './Bento';
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
@@ -46,7 +46,9 @@ export function LectureRow({ b, active }: { b: Bayan; active?: boolean }) {
   const KindIcon = b.kind === 'audio' ? Headphones : Video;
   return (
     <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`${b.kind === 'audio' ? 'অডিও' : 'ভিডিও'} বয়ান প্লে করুন: ${b.title}`} scaleTo={0.98}
-      style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, paddingRight: 12, borderRadius: radius.lg, backgroundColor: active ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: active ? c.primary : c.line }, cardShadow]}>
+      style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, paddingRight: 12, borderRadius: radius.lg, backgroundColor: active ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: active ? c.primary : c.line, overflow: 'hidden' }, cardShadow]}>
+      <Atmosphere variant="sage" opacity={0.74} />
+      <Pattern size={92} corner="br" opacity={0.07} />
       <View style={{ width: fs(5.2), borderRadius: radius.md, overflow: 'hidden' }}>
         <Poster>
           {b.youtubeId ? <Image source={{ uri: ytThumb(b.youtubeId) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
@@ -74,6 +76,8 @@ export function FeaturedBayan({ b, label }: { b: Bayan; label: string }) {
   return (
     <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`${label}: ${b.title}`} scaleTo={0.98}
       style={[{ flexDirection: 'row', alignItems: 'center', gap: 16, padding: 18, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
+      <Atmosphere variant="hero" />
+      <Pattern size={128} corner="tr" opacity={0.09} />
       <Domes color={c.onHero} height={48} />
       <View aria-hidden style={{ paddingRight: 16, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.35)' }}>
         <Play color={c.onHero} fill={c.onHero} size={fs(2.4)} />

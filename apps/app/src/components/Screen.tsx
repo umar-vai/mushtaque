@@ -2,6 +2,7 @@ import { ScrollView, View, useWindowDimensions, type ScrollViewProps } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { desktopBreakpoint } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Atmosphere } from './Bento';
 
 /** Page container: theme background, safe-area top, readable max width on wide screens. */
 export function Screen({ header, children, maxWidth = 760, scroll = true, contentStyle, footer }: {
@@ -14,6 +15,7 @@ export function Screen({ header, children, maxWidth = 760, scroll = true, conten
   const inner = { width: '100%' as const, maxWidth, alignSelf: 'center' as const };
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: wide ? 0 : insets.top }}>
+      <Atmosphere variant="page" opacity={0.48} />
       {header ? <View style={inner}>{header}</View> : null}
       {scroll ? (
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: 16, paddingBottom: 32 }, inner, contentStyle]}>

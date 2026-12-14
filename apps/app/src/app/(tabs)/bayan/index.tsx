@@ -6,7 +6,7 @@ import { cardShadow, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useApi, type BayansResponse } from '@/lib/api';
 import { bn } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
-import { GlobalHeader, PageHero } from '@/components/Bento';
+import { Atmosphere, GlobalHeader, PageHero } from '@/components/Bento';
 import { FeaturedBayan, LectureRow } from '@/components/BayanCard';
 import { Chip } from '@/components/Button';
 import { Empty } from '@/components/Empty';
@@ -37,7 +37,8 @@ export default function BayanList() {
     <Screen maxWidth={1100} header={<GlobalHeader />}>
       <PageHero title={kind === 'all' ? 'বয়ান' : `${KIND_NAME[kind]} বয়ান`} Icon={PlayCircle}
         subtitle={all.length ? `ড. মুশতাক আহমদের ${bn(all.length)}টি ${kind === 'all' ? '' : KIND_NAME[kind] + ' '}বয়ান` : 'ড. মুশতাক আহমদের বয়ান'} />
-      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.xl, paddingHorizontal: 16, backgroundColor: c.surface }, cardShadow]}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.xl, paddingHorizontal: 16, backgroundColor: c.surface, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="surface" opacity={0.84} />
         <Search color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} />
         <TextInput value={q} onChangeText={setQ} placeholder="বয়ান খুঁজুন (শিরোনাম, স্থান)" placeholderTextColor={c.muted} accessibilityLabel="বয়ান খুঁজুন"
           style={{ flex: 1, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />

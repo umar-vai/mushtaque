@@ -9,6 +9,7 @@ import { T } from './T';
 import { BrandMark } from './BrandMark';
 import { Tap, Toggle } from './Motion';
 import { TextSizeControl } from './TextSizeControl';
+import { Atmosphere, Pattern } from './Bento';
 
 export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: string) => boolean }[] = [
   { href: '/', label: 'প্রচ্ছদ', Icon: House, match: p => p === '/' },
@@ -26,14 +27,15 @@ export function BottomTabs() {
   const { width } = useWindowDimensions();
   if (width >= desktopBreakpoint) return null;
   return (
-    <View accessibilityRole="tablist" style={[{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: c.line, borderTopLeftRadius: 22, borderTopRightRadius: 22, backgroundColor: c.surface, paddingTop: 6, paddingHorizontal: 6, paddingBottom: Math.max(insets.bottom, 8) }, cardShadow]}>
+    <View accessibilityRole="tablist" style={[{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: c.line, borderTopLeftRadius: 22, borderTopRightRadius: 22, backgroundColor: c.surface, paddingTop: 6, paddingHorizontal: 6, paddingBottom: Math.max(insets.bottom, 8), overflow: 'hidden' }, cardShadow]}>
+      <Atmosphere variant="surface" opacity={0.84} />
       {TABS.map(({ href, label, Icon, match }) => {
         const on = match(path);
         return (
           <Tap key={href} scaleTo={0.92} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}
             onPress={() => router.navigate(href as never)}
             style={{ flex: 1, minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 16 }}>
-            <Toggle on={on} style={{ position: 'absolute', top: 0, left: 2, right: 2, bottom: 0, borderRadius: 16, backgroundColor: c.primarySoft }} />
+            <Toggle on={on} style={{ position: 'absolute', top: 0, left: 2, right: 2, bottom: 0, borderRadius: 16, backgroundColor: c.primarySoft, borderWidth: 1, borderColor: c.line }} />
             {/* position: relative keeps the icon and label painted above the (positioned) tile */}
             <View style={{ position: 'relative' }}><Icon color={on ? c.primaryText : c.ink2} size={26} strokeWidth={on ? 2.1 : 1.75} /></View>
             <T v="label" numberOfLines={1} style={{ position: 'relative', color: on ? c.primaryText : c.ink2 }}>{label}</T>
@@ -52,7 +54,9 @@ export function TopNav() {
   if (width < desktopBreakpoint) return null;
   const links = [...TABS.slice(0, 4), { href: '/amal', label: 'যিকির', match: (p: string) => p.startsWith('/amal') }, { href: '/duas', label: 'দোয়া-দূরূদ', match: (p: string) => p.startsWith('/duas') }, { href: '/page/মাদ্রাসা', label: 'মাদ্রাসা', match: (p: string) => decodeURIComponent(p) === '/page/মাদ্রাসা' }, { href: '/more', label: 'আরও', match: (p: string) => p === '/more' }];
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingVertical: 12, paddingHorizontal: 48, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.surface }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingVertical: 12, paddingHorizontal: 48, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.surface, overflow: 'hidden' }}>
+      <Atmosphere variant="surface" opacity={0.72} />
+      <Pattern size={92} corner="tr" opacity={0.08} />
       <Pressable accessibilityRole="link" onPress={() => router.navigate('/')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <BrandMark size={38} />
         <T v="appTitle">ড. মুশতাক আহমদ</T>

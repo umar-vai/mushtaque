@@ -8,10 +8,10 @@ import { Enter } from './Motion';
 export function SectionTitle({ children, first }: { children: string; first?: boolean }) {
   const { c } = useTheme();
   return (
-    <View accessibilityRole="header" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: first ? 12 : 24, marginBottom: 10 }}>
-      <Enter variant="scale"><Star color={c.primaryText} size={18} /></Enter>
+    <View accessibilityRole="header" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: first ? 14 : 26, marginBottom: 12 }}>
+      <Enter variant="scale"><Star color={c.goldText} size={19} /></Enter>
       <Enter variant="rise" delay={60} style={{ flexShrink: 1 }}><T v="section" tone="primary">{children}</T></Enter>
-      <Enter variant="drawX" style={{ flex: 1, height: 1, backgroundColor: c.gold, opacity: 0.7, transformOrigin: 'left' } as never} />
+      <Enter variant="drawX" style={{ flex: 1, height: 1, backgroundColor: c.gold, opacity: 0.82, transformOrigin: 'left' } as never} />
     </View>
   );
 }
