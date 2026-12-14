@@ -5,6 +5,7 @@ import { cardShadow, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BN_MONTHS, BN_WEEKDAYS, bn, bnTime } from '@/lib/bn';
 import { T } from './T';
+import { Atmosphere, Domes, Pattern } from './Bento';
 
 /**
  * One majlis / travel entry: a large date block on the left (deep green for the next one, muted cream for
@@ -18,6 +19,8 @@ export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: b
   return (
     <View accessible accessibilityLabel={`${BN_WEEKDAYS[d.getDay()]}, ${bn(d.getDate())} ${BN_MONTHS[d.getMonth()]}: ${e.title}, ${e.place}, ${e.note ?? bnTime(d)}`}
       style={[{ flexDirection: 'row', borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      <Atmosphere variant={highlight ? 'hero' : 'sage'} opacity={highlight ? 0.9 : 0.74} />
+      {highlight ? <Domes color={c.onHero} height={52} /> : <Pattern size={88} corner="br" opacity={0.08} />}
       <View style={{ width: fs(5.6), alignItems: 'center', justifyContent: 'center', paddingVertical: 14, paddingHorizontal: 6, backgroundColor: highlight ? c.hero : c.cream }}>
         <T v="label" style={{ color: blockFg }}>{BN_WEEKDAYS[d.getDay()].replace('বার', '')}</T>
         <T v="display" style={{ color: blockFg, fontSize: fs(2.2), lineHeight: fs(2.6) }}>{bn(d.getDate())}</T>
