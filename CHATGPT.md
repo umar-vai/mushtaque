@@ -47,5 +47,5 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Request: refine the Claude-built Islamic Bento implementation to match the approved visual direction more closely; keep the existing structure and preserve content and behaviour.
 - Changed: added theme-aware SVG paper-to-sage, cream-to-paper and forest-green atmosphere layers; refined the eight-point-star girih pattern and mosque/mihrab line art; applied the finish to page backgrounds, navigation, home cards, notices, bayan library/player, schedule and daily amal; refined Tiro Bangla card-title usage, type scale, spacing, radii and card elevation.
 - Preserved: routes, APIs, database, CMS/admin, authentication, content, schedules, audio/video playback and existing theme preferences. No new dependency.
-- Validation: pending pull-request CI (typecheck, tests and web build). No production deployment or main-branch merge performed.
+- Validation: GitHub Actions CI passed on PR #11 (dependency install, typecheck, test step and web build) at the checked commit. No production deployment or main-branch merge performed.
 - Delivery: [PR #11](https://github.com/umar-vai/mushtaque/pull/11), branch `chatgpt/islamic-bento-finish-2026-12-14`.
