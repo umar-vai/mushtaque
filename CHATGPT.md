@@ -48,4 +48,4 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Changed: added theme-aware SVG paper-to-sage, cream-to-paper and forest-green atmosphere layers; refined the eight-point-star girih pattern and mosque/mihrab line art; applied the finish to page backgrounds, navigation, home cards, notices, bayan library/player, schedule and daily amal; refined Tiro Bangla card-title usage, type scale, spacing, radii and card elevation.
 - Preserved: routes, APIs, database, CMS/admin, authentication, content, schedules, audio/video playback and existing theme preferences. No new dependency.
 - Validation: pending pull-request CI (typecheck, tests and web build). No production deployment or main-branch merge performed.
-- Delivery branch: `chatgpt/islamic-bento-finish-2026-12-14`.
+- Delivery: [PR #11](https://github.com/umar-vai/mushtaque/pull/11), branch `chatgpt/islamic-bento-finish-2026-12-14`.
