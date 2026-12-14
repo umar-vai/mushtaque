@@ -44,6 +44,10 @@ export const Bayan = z.object({
   durationSec: z.number().nullable(),
   place: z.string().nullable(),
   recordedAt: z.string().nullable(),
+  topic: z.string().nullable().optional(),
+  summary: z.string().nullable().optional(),
+  featured: z.boolean().optional(),
+  popular: z.boolean().optional(),
   publishedAt: z.string(),
 });
 export type Bayan = z.infer<typeof Bayan>;
@@ -83,7 +87,7 @@ const status = z.enum(['draft', 'published']).default('published');
 const slug = z.string().trim().min(1).max(120).regex(/^[\p{L}\p{M}\p{N}-]+$/u, 'slug: letters, digits and - only');
 const isoDate = z.string().trim().refine(v => !Number.isNaN(Date.parse(v)), 'invalid date');
 
-const bayanFields = z.object({ kind: z.enum(['video', 'audio']), title: str(300), youtubeId: z.string().trim().regex(/^[\w-]{11}$/).nullish(), audioKey: opt(500), durationSec: z.number().int().nonnegative().nullish(), place: opt(200), recordedAt: isoDate.nullish(), isLive: z.boolean().default(false), status });
+const bayanFields = z.object({ kind: z.enum(['video', 'audio']), title: str(300), youtubeId: z.string().trim().regex(/^[\w-]{11}$/).nullish(), audioKey: opt(500), durationSec: z.number().int().nonnegative().nullish(), place: opt(200), recordedAt: isoDate.nullish(), topic: opt(100).optional(), summary: opt(6000).optional(), featured: z.boolean().optional(), popular: z.boolean().optional(), isLive: z.boolean().default(false), status });
 
 export const AdminInput = {
   pages: z.object({ slug, title: str(200), body: z.string().max(400_000), status }),

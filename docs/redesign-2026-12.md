@@ -62,3 +62,14 @@ Extra home cards so every existing page is one tap away: প্রবন্ধ, 
 - **আজকের নসিহত** card on the amal page: no nasihat content type exists.
 - Persistent mini player across pages: audio still stops when leaving the bayan page (needs a player held in the root layout).
 - The reference's logo and sample names, dates and venues were not used; the site's own mark and real data are.
+
+## Reference reconstruction (2026-12-14)
+
+- Default to the approved ivory palette from startup, including when the operating system is dark.
+  Explicitly saved themes, including the automatic theme, remain available.
+- Match the compact mobile Bento proportions, with painted icons above the decoration, an editorial
+  book-and-mihrab mark, a clipped girih corner on banners, and layered forest-green featured cards.
+- Carry the same visual hierarchy into the bayan library and player, More, schedule and zikr. The
+  schedule week strip remains visible during an empty week. More and zikr use two columns on desktop.
+- Bayan titles, playing media, related entries and schedule details still come from existing records.
+  Empty states render when there are no published entries. No example entries were added.

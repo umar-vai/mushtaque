@@ -69,3 +69,6 @@ export { default as BookMarked } from 'lucide-react-native/icons/book-marked';
 export { default as School } from 'lucide-react-native/icons/school';
 export { default as NotebookText } from 'lucide-react-native/icons/notebook-text';
 export { default as Library } from 'lucide-react-native/icons/library';
+export { default as Flame } from 'lucide-react-native/icons/flame';
+export { default as SquarePlay } from 'lucide-react-native/icons/square-play';
+export { default as SlidersHorizontal } from 'lucide-react-native/icons/sliders-horizontal';

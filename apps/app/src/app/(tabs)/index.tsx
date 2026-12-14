@@ -1,16 +1,16 @@
 import { View, useWindowDimensions } from 'react-native';
 import {
-  BookMarked, BookText, CalendarCheck, CalendarDays, ChevronRight, Clock, HandHeart, HeartHandshake, Layers, ListChecks, Mail,
-  MapPin, MessageCircleQuestion, NotebookText, Play, Quote, School, ScrollText, Bookmark, UserRound, Video, Headphones, BookOpen,
+  BookMarked, BookText, CalendarDays, ChevronRight, Clock, HeartHandshake, Layers, ListChecks, Mail,
+  MapPin, MessageCircleQuestion, NotebookText, Play, Quote, ScrollText, Bookmark, UserRound, Video, Headphones,
 } from '@/components/icons';
 import { bento, cardShadow, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BooksResponse, type ScheduleResponse } from '@/lib/api';
-import { useAmal } from '@/lib/amal';
 import { banglaDate, bn, bnDate, bnTime, hijriDate } from '@/lib/bn';
 import { usePlace } from '@/lib/places';
 import { Screen } from '@/components/Screen';
-import { Atmosphere, BentoCard, BentoRow, BentoStack, GlobalHeader, Pattern } from '@/components/Bento';
+import { Atmosphere, BentoCard, BentoRow, BentoStack, DiamondRule, GlobalHeader, Pattern } from '@/components/Bento';
+import { DuaHands, MosqueIcon, OpenQuran, PrayerBeads } from '@/components/EditorialIcons';
 import { PrayerStrip } from '@/components/PrayerStrip';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
@@ -34,23 +34,19 @@ function NextMajlis() {
   return (
     <PressLink href="/schedule" scaleTo={0.98}
       accessibilityLabel={next && d ? `পরবর্তী মজলিস: ${next.title}, ${bnDate(d)}, ${next.place}` : 'পরবর্তী মজলিস: নতুন সফরসূচি শীঘ্রই'}
-      style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, minHeight: 106, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
       <Atmosphere variant="sage" />
-      <Pattern size={148} corner="tr" opacity={0.16} />
-      <CalendarDays color={c.primaryText} size={fs(2.1)} strokeWidth={1.75} />
+      <Pattern size={140} corner="tr" opacity={0.34} panel />
+      <View><CalendarDays color={c.primaryText} size={38} strokeWidth={2.1} /></View>
       <View style={{ flex: 1, gap: 4 }}>
         <T v="appTitle" style={{ fontSize: fs(1.3), lineHeight: fs(1.7) }}>পরবর্তী মজলিস</T>
-        <View aria-hidden style={{ flexDirection: 'row', alignItems: 'center', maxWidth: 220 }}>
-          <View style={{ flex: 1, height: 1, backgroundColor: c.primaryText, opacity: 0.45 }} />
-          <View style={{ width: 6, height: 6, transform: [{ rotate: '45deg' }], backgroundColor: c.primaryText, marginHorizontal: 4 }} />
-          <View style={{ flex: 1, height: 1, backgroundColor: c.primaryText, opacity: 0.45 }} />
-        </View>
+        <DiamondRule color={c.primaryText} />
         {next && d ? (
           <View style={{ gap: 2 }}>
             <T v="cardTitle" numberOfLines={2}>{next.title}</T>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Clock {...icon} />
-              <T tone="ink2" style={{ flexShrink: 1 }}>{bnDate(d)} · {next.note ?? bnTime(d)}</T>
+              <T tone="ink2" style={{ flexShrink: 1 }}>{bnDate(d)} · {bnTime(d)}</T>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <MapPin {...icon} />
@@ -58,10 +54,10 @@ function NextMajlis() {
             </View>
           </View>
         ) : (
-          <T v="cardTitle" style={{ fontSize: fs(1.2) }}>নতুন সফরসূচি শীঘ্রই</T>
+          <T v="cardTitle" style={{ fontSize: fs(1.37), lineHeight: fs(1.72) }}>নতুন সফরসূচি শীঘ্রই</T>
         )}
       </View>
-      <ChevronRight color={c.primaryText} size={fs(1.3)} strokeWidth={1.75} />
+      <View><ChevronRight color={c.primaryText} size={20} strokeWidth={1.75} /></View>
     </PressLink>
   );
 }
@@ -73,24 +69,23 @@ export default function Home() {
   const today = new Date();
   const place = usePlace();
   const books = useApi<BooksResponse>('/books');
-  const { items, doneCount } = useAmal();
   const bookCount = books.data?.items.length;
-  const H = tablet ? 104 : 88; // height of a normal card; the tall বয়ান card spans two
+  const H = wide ? 91 : tablet ? 82 : 63; // height of a normal card; the tall বয়ান card spans two
 
   // ── The cards (shared by phone and desktop arrangements) ──
   const bayan = <BentoCard href="/bayan" label="বয়ান" Icon={Play} tone="hero" layout="stack" minHeight={H * 2 + bento.gap} />;
   const video = <BentoCard href={{ pathname: '/bayan', params: { kind: 'video' } }} label="ভিডিও" a11y="ভিডিও বয়ান" Icon={Video} tone="sage" minHeight={H} />;
   const audio = <BentoCard href={{ pathname: '/bayan', params: { kind: 'audio' } }} label="অডিও" a11y="অডিও বয়ান" Icon={Headphones} tone="sage" minHeight={H} />;
-  const amal = <BentoCard href="/page/daily-amal" label="আজকের আমল" sub="দৈনিক আমল" Icon={ListChecks} minHeight={H} />;
-  const zikr = <BentoCard href="/amal" label="যিকির" sub={items.length ? `${bn(doneCount)}/${bn(items.length)} সম্পন্ন` : undefined} Icon={CalendarCheck} tone="green" minHeight={H} />;
+  const amal = <BentoCard href="/amal" label="আজকের আমল" sub="দৈনিক আমল" Icon={ListChecks} minHeight={H} />;
+  const zikr = <BentoCard href={{ pathname: '/amal', params: { section: 'zikr' } }} label="যিকির" Icon={PrayerBeads} tone="green" minHeight={H} />;
   const schedule = <BentoCard href="/schedule" label="সফরসূচি" sub="মজলিস ও সফর" Icon={CalendarDays} minHeight={H} />;
   const about = <BentoCard href="/page/about" label="পরিচিতি" a11y="হযরতের পরিচিতি" Icon={UserRound} minHeight={H} />;
   const kitab = <BentoCard href="/kitab" label="গ্রন্থাবলি" sub={bookCount ? `${bn(bookCount)}টি কিতাব` : 'কিতাব'} Icon={Layers} tone="cream" minHeight={H} />;
-  const sabak = <BentoCard href="/page/mamulat" label="সবক ও মামূলাত" a11y="মুরীদ মুতাআল্লিকীনের জন্য মামূলাত ও আসবাক" Icon={NotebookText} minHeight={H} />;
+  const sabak = <BentoCard href="/page/mamulat" label="সবকের কাজ" a11y="মুরীদ মুতাআল্লিকীনের জন্য মামূলাত ও আসবাক" Icon={NotebookText} minHeight={H} />;
   const nasihat = <BentoCard href="/page/blog" label="নসিহত" a11y="নসিহত: হযরতের লেখা" Icon={Quote} layout="stack" minHeight={H} />;
-  const duas = <BentoCard href="/duas" label="দোয়া-দূরূদ" Icon={HandHeart} layout="stack" minHeight={H} />;
-  const quran = <BentoCard href="/page/কুরআন" label="কুরআন" Icon={BookOpen} layout="stack" minHeight={H} />;
-  const madrasa = <BentoCard href="/page/মাদ্রাসা" label="মাদ্রাসা" Icon={School} tone="hero" minHeight={H} />;
+  const duas = <BentoCard href="/duas" label="দোয়া-দূরূদ" Icon={DuaHands} layout="stack" minHeight={H} />;
+  const quran = <BentoCard href="/page/কুরআন" label="কুরআন" Icon={OpenQuran} layout="stack" minHeight={H} />;
+  const madrasa = <BentoCard href="/page/মাদ্রাসা" label="ডেমরা পাইটি মাদ্রাসা" Icon={MosqueIcon} tone="hero" minHeight={H} />;
   const contact = <BentoCard href="/page/demra-paiti-madrasa" label="যোগাযোগ" a11y="যোগাযোগ: ডেমরা পাইটি মাদ্রাসা" Icon={Mail} minHeight={H} />;
   // Other existing sections, so every page is one tap from home.
   const articles = <BentoCard href="/articles" label="প্রবন্ধ" Icon={ScrollText} layout="stack" minHeight={H} />;
@@ -129,14 +124,14 @@ export default function Home() {
   }
 
   return (
-    <Screen header={<GlobalHeader />} contentStyle={{ gap: bento.gap, paddingTop: 4 }}>
+    <Screen header={<GlobalHeader />} contentStyle={{ gap: 8, paddingTop: 4 }}>
       <OfflineNote show={books.offline && !!books.data} />
       <NoticeBanner />
       <Enter><NextMajlis /></Enter>
-      <Enter index={1}><BentoRow><View style={{ flex: 1.1 }}>{bayan}</View><BentoStack>{video}{audio}</BentoStack></BentoRow></Enter>
-      <Enter index={2}><BentoRow>{amal}{zikr}</BentoRow></Enter>
-      <Enter index={3}><BentoRow>{schedule}{about}</BentoRow></Enter>
-      <Enter index={4}><BentoRow>{kitab}{sabak}</BentoRow></Enter>
+      <Enter index={1}><BentoRow><View style={{ flex: 1.1 }}>{bayan}</View><BentoStack style={{ flex: 0.92 }}>{video}{audio}</BentoStack></BentoRow></Enter>
+      <Enter index={2}><BentoRow><View style={{ flex: 1.1 }}>{amal}</View><View style={{ flex: 0.92 }}>{zikr}</View></BentoRow></Enter>
+      <Enter index={3}><BentoRow><View style={{ flex: 1.1 }}>{schedule}</View><View style={{ flex: 0.92 }}>{about}</View></BentoRow></Enter>
+      <Enter index={4}><BentoRow><View style={{ flex: 1.1 }}>{kitab}</View><View style={{ flex: 0.92 }}>{sabak}</View></BentoRow></Enter>
       <Enter index={5}><BentoRow>{nasihat}{duas}{quran}</BentoRow></Enter>
       <BentoRow><View style={{ flex: 1.25 }}>{madrasa}</View>{contact}</BentoRow>
       <BentoRow>{articles}{fatwa}{donate}</BentoRow>

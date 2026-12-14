@@ -29,6 +29,13 @@
       "when": 1796785302171,
       "tag": "0003_lumpy_mephistopheles",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797247623633,
+      "tag": "0006_bayan_editorial",
+      "breakpoints": true
     }
   ]
 }

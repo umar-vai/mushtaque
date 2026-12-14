@@ -27,7 +27,7 @@ export function NoticeBanner() {
       <View accessibilityRole="alert" style={{ flexDirection: 'row', gap: 12, padding: 14, paddingRight: 4, borderRadius: radius.md, backgroundColor: c.primarySoft, borderLeftWidth: 4, borderLeftColor: c.primary, overflow: 'hidden' }}>
         <Atmosphere variant="sage" opacity={0.72} />
         <Pattern size={90} corner="tr" opacity={0.08} />
-        <Megaphone color={c.primaryText} size={fs(1.3)} strokeWidth={1.75} style={{ marginTop: 3 }} />
+        <View style={{ marginTop: 3 }}><Megaphone color={c.primaryText} size={fs(1.3)} strokeWidth={1.75} /></View>
         <View style={{ flex: 1, gap: 2 }}>
           <T v="bodyMedium" tone="primary">{n.title}</T>
           <T tone="ink2">{n.body}</T>

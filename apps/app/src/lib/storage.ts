@@ -9,10 +9,11 @@ export async function load<T>(key: string, fallback: T): Promise<T> {
     return fallback;
   }
 }
-export async function save(key: string, value: unknown): Promise<void> {
+export async function save(key: string, value: unknown): Promise<boolean> {
   try {
     await AsyncStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    /* ignore */
+    return false;
   }
 }

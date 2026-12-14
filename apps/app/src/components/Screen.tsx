@@ -5,8 +5,8 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { Atmosphere } from './Bento';
 
 /** Page container: theme background, safe-area top, readable max width on wide screens. */
-export function Screen({ header, children, maxWidth = 760, scroll = true, contentStyle, footer }: {
-  header?: React.ReactNode; children: React.ReactNode; maxWidth?: number; scroll?: boolean; contentStyle?: ScrollViewProps['contentContainerStyle']; footer?: React.ReactNode;
+export function Screen({ header, children, maxWidth = 760, scroll = true, contentStyle, footer, scrollRef }: {
+  header?: React.ReactNode; children: React.ReactNode; maxWidth?: number; scroll?: boolean; contentStyle?: ScrollViewProps['contentContainerStyle']; footer?: React.ReactNode; scrollRef?: React.Ref<React.ComponentRef<typeof ScrollView>>;
 }) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -18,7 +18,7 @@ export function Screen({ header, children, maxWidth = 760, scroll = true, conten
       <Atmosphere variant="page" opacity={0.48} />
       {header ? <View style={inner}>{header}</View> : null}
       {scroll ? (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: 16, paddingBottom: 32 }, inner, contentStyle]}>
+        <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: wide ? 24 : 10, paddingBottom: 30 }, inner, contentStyle]}>
           {children}
         </ScrollView>
       ) : (

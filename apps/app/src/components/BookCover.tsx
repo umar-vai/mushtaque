@@ -19,7 +19,7 @@ export function BookCover({ title, width = 100 }: { title: string; width?: numbe
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: 'rgba(0,0,0,0.22)' }} />
       <View style={{ position: 'absolute', left: 8, right: 6, top: 6, bottom: 6, borderWidth: 1, borderColor: mono ? 'rgba(255,255,255,0.7)' : 'rgba(235,217,168,0.7)' }} />
       <View style={{ position: 'absolute', left: 11, right: 9, top: 9, bottom: 9, borderWidth: 1, borderColor: mono ? 'rgba(255,255,255,0.45)' : 'rgba(235,217,168,0.45)' }} />
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: '16%', paddingVertical: '14%', gap: 6 }}>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: '12%', paddingVertical: '14%', gap: 6 }}>
         <Star size={size + 4} color={c.coverInk} />
         <Text numberOfLines={4} style={{ fontFamily: fonts.heading, color: c.coverInk, fontSize: size, lineHeight: size * 1.3, textAlign: 'center' }}>{title}</Text>
       </View>
