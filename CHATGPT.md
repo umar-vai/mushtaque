@@ -41,3 +41,11 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Validation: typecheck, tests and web build pass locally; screens checked at phone, tablet and desktop sizes against a
   local Worker with the seeded content plus local-only sample rows (never sent to production).
 - Not merged: merging to `main` deploys to production, so the PR waits for the owner's review.
+
+### 2026-12-14 (ChatGPT): Islamic Bento visual finishing pass
+
+- Request: refine the Claude-built Islamic Bento implementation to match the approved visual direction more closely; keep the existing structure and preserve content and behaviour.
+- Changed: added theme-aware SVG paper-to-sage, cream-to-paper and forest-green atmosphere layers; refined the eight-point-star girih pattern and mosque/mihrab line art; applied the finish to page backgrounds, navigation, home cards, notices, bayan library/player, schedule and daily amal; refined Tiro Bangla card-title usage, type scale, spacing, radii and card elevation.
+- Preserved: routes, APIs, database, CMS/admin, authentication, content, schedules, audio/video playback and existing theme preferences. No new dependency.
+- Validation: pending pull-request CI (typecheck, tests and web build). No production deployment or main-branch merge performed.
+- Delivery branch: `chatgpt/islamic-bento-finish-2026-12-14`.
