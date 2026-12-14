@@ -18,7 +18,7 @@ export function Screen({ header, children, maxWidth = 760, scroll = true, conten
       <Atmosphere variant="page" opacity={0.48} />
       {header ? <View style={inner}>{header}</View> : null}
       {scroll ? (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: 16, paddingBottom: 32 }, inner, contentStyle]}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: wide ? 24 : 10, paddingBottom: 30 }, inner, contentStyle]}>
           {children}
         </ScrollView>
       ) : (

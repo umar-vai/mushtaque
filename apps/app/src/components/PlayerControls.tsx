@@ -5,6 +5,7 @@ import { cardShadow, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { bn, durationBn } from '@/lib/bn';
 import { T } from './T';
+import { Atmosphere } from './Bento';
 import { Tap } from './Motion';
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
@@ -15,7 +16,7 @@ export function SpeedButton({ rate, onRate }: { rate: number; onRate: (rate: num
   const next = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length] ?? 1;
   return (
     <Tap accessibilityRole="button" accessibilityLabel={`গতি ${bn(rate)} গুণ, বদলাতে চাপুন`} onPress={() => onRate(next)}
-      style={[{ flex: 1, minHeight: 52, borderRadius: radius.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 10, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line2 }, cardShadow]}>
+      style={[{ flex: 1, minHeight: 52, borderRadius: radius.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 7, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line2 }, cardShadow]}>
       <Gauge color={c.ink} size={fs(1.3)} strokeWidth={1.75} />
       <View>
         <T v="label" style={{ fontVariant: ['tabular-nums'] }}>{bn(Number.isInteger(rate) ? rate.toFixed(1) : String(rate))}×</T>
@@ -60,12 +61,13 @@ export function PlayerControls({ playing, position, duration, onToggle, onSeek, 
         <T v="meta" tone="ink2" style={{ fontVariant: ['tabular-nums'] }}>{durationBn(Math.floor(duration))}</T>
       </View>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginVertical: 12 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, marginVertical: 12, flexWrap: 'wrap' }}>
         {round('আগের বয়ান', onPrev, <SkipBack color={c.primaryText} fill={c.primaryText} size={22} />)}
         {round('১০ সেকেন্ড পিছনে', () => seek(position - 10), <RotateCcw color={c.ink2} size={20} strokeWidth={1.75} />, '১০')}
         <Tap accessibilityRole="button" accessibilityLabel={playing ? 'পজ' : 'প্লে'} onPress={onToggle}
-          style={[{ width: 76, height: 76, borderRadius: 38, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 4 }, cardShadow]}>
-          {playing ? <Pause color={c.onPrimary} fill={c.onPrimary} size={32} /> : <Play color={c.onPrimary} fill={c.onPrimary} size={32} style={{ marginLeft: 4 }} />}
+          style={[{ width: 76, height: 76, borderRadius: 38, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 2, overflow: 'hidden' }, cardShadow]}>
+          <Atmosphere variant="hero" />
+          <View>{playing ? <Pause color={c.onHero} fill={c.onHero} size={32} /> : <Play color={c.onHero} fill={c.onHero} size={32} style={{ marginLeft: 4 }} />}</View>
         </Tap>
         {round('১০ সেকেন্ড সামনে', () => seek(position + 10), <RotateCw color={c.ink2} size={20} strokeWidth={1.75} />, '১০')}
         {round('পরের বয়ান', onNext, <SkipForward color={c.primaryText} fill={c.primaryText} size={22} />)}

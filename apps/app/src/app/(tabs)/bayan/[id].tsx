@@ -10,6 +10,7 @@ import { bnDate } from '@/lib/bn';
 import { Loading } from '@/components/Loading';
 import { Screen } from '@/components/Screen';
 import { AppBar } from '@/components/AppBar';
+import { MosqueIcon } from '@/components/EditorialIcons';
 import { Poster } from '@/components/Poster';
 import { Button } from '@/components/Button';
 import { AudioBayan } from '@/components/AudioBayan';
@@ -27,18 +28,19 @@ import { Atmosphere, Domes, Pattern, Pill } from '@/components/Bento';
 /** Square cover for an audio bayan (no thumbnail exists): deep green with the dome outline. */
 function AudioCover() {
   const { c, fs } = useTheme();
-  const size = fs(5.4);
+  const size = Math.min(100, fs(5));
   return (
     <View aria-hidden style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: c.hero, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      <Atmosphere variant="hero" />
       <Domes color={c.onHero} height={size / 2.4} style={{ right: 0, left: 0, alignItems: 'center', opacity: 0.25 }} />
-      <Headphones color={c.onHero} size={size * 0.42} strokeWidth={1.5} />
+      <View><MosqueIcon color={c.onHero} size={size * 0.60} /></View>
     </View>
   );
 }
 
 export default function BayanPlayer() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { c, fs } = useTheme();
+  const { c, fs, isDark } = useTheme();
   const { data } = useApi<BayansResponse>('/bayans');
   const list = data?.items ?? [];
   const listed = list.find(x => String(x.id) === id);
@@ -93,9 +95,9 @@ export default function BayanPlayer() {
 
   return (
     <Screen header={<AppBar title="বয়ান" subtitle={meta} back />}>
-      <View style={[{ padding: 16, gap: 14, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      <View style={[{ padding: 16, gap: 14, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="sage" />
-        <Pattern size={154} corner="tr" opacity={0.16} />
+        <Pattern size={134} corner="tr" opacity={0.32} panel />
         {b.kind === 'audio' ? (
           <>
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><AudioCover />{title}</View>
@@ -131,7 +133,7 @@ export default function BayanPlayer() {
               <ChevronRight color={c.primaryText} size={fs(1.1)} strokeWidth={1.75} />
             </PressLink>
           </View>
-          <View style={{ gap: 10 }}>{related.map(x => <LectureRow key={x.id} b={x} />)}</View>
+          <View style={{ gap: 8 }}>{related.map(x => <LectureRow key={x.id} b={x} />)}</View>
         </>
       ) : null}
     </Screen>

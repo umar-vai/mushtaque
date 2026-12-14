@@ -14,7 +14,7 @@ import { T } from '@/components/T';
 import { Enter, Tap } from '@/components/Motion';
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-const startOfWeek = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return x; };
+const startOfWeek = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 
 /** Seven days with a dot under the days that have a majlis. Tapping such a day shows only that day. */
 function WeekStrip({ days, selected, onSelect }: { days: Set<string>; selected: string | null; onSelect: (k: string | null) => void }) {
@@ -46,12 +46,12 @@ function WeekStrip({ days, selected, onSelect }: { days: Set<string>; selected: 
           const on = selected === k;
           const fg = on ? c.onHero : c.ink;
           return (
-            <Tap key={k} accessibilityRole="button" accessibilityState={{ selected: on, disabled: !has }}
+            <Tap key={k} disabled={!has} accessibilityRole="button" aria-pressed={on}
               accessibilityLabel={`${BN_WEEKDAYS[d.getDay()]} ${bn(d.getDate())} ${BN_MONTHS[d.getMonth()]}${has ? ', মজলিস আছে' : ''}`}
               onPress={() => has && onSelect(on ? null : k)}
-              style={{ flex: 1, minHeight: 64, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingVertical: 6,
+              style={{ flex: 1, minWidth: 0, minHeight: 58, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingVertical: 6,
                 backgroundColor: on ? c.hero : c.surface, borderWidth: 1, borderColor: k === today && !on ? c.primary : c.line }}>
-              <T v="label" numberOfLines={1} style={{ color: fg, fontSize: fs(0.7) }}>{BN_WEEKDAYS[d.getDay()].replace('বার', '')}</T>
+              <T v="label" numberOfLines={1} style={{ color: fg, fontSize: Math.min(fs(0.72), 15) }}>{['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহস্পতি', 'শুক্র', 'শনি'][d.getDay()]}</T>
               <T v="cardTitle" style={{ color: fg }}>{bn(d.getDate())}</T>
               <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: has ? (on ? c.onHero : c.primary) : 'transparent' }} />
             </Tap>
@@ -73,13 +73,12 @@ export default function Schedule() {
   const shown = day ? items.filter(e => dayKey(new Date(e.startsAt)) === day) : items;
 
   return (
-    <Screen header={<GlobalHeader />} contentStyle={{ gap: 12 }}>
+    <Screen maxWidth={920} header={<GlobalHeader />} contentStyle={{ gap: 10 }}>
       <PageHero title="সফরসূচি ও মজলিস" subtitle="হযরতের আগামী মজলিস ও সফর" Icon={CalendarDays} />
       {/* Next majlis, deep green. */}
       <View style={[{ padding: 18, gap: 8, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="hero" />
-        <Pattern size={136} corner="tr" opacity={0.09} />
-        <Domes color={c.onHero} height={60} />
+        <Domes color={c.onHero} height={76} />
         <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.cream, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 4 }}>
           <CalendarDays color={c.primaryText} size={fs(1.1)} strokeWidth={1.75} />
           <T v="bodyMedium" style={{ color: c.ink }}>পরবর্তী মজলিস</T>
@@ -98,7 +97,7 @@ export default function Schedule() {
         )}
       </View>
 
-      {items.length ? <WeekStrip days={days} selected={day} onSelect={setDay} /> : null}
+      <WeekStrip days={days} selected={day} onSelect={setDay} />
 
       <SectionTitle>আসন্ন সফরসূচি ও মজলিস</SectionTitle>
       {day ? (

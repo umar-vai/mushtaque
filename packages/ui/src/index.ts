@@ -6,13 +6,13 @@
 export const palettes = {
   /** "Islamic Bento" (2026-12-14): ivory paper, forest green, soft sage cards, muted gold accents. */
   light: {
-    bg: '#F7F7ED', surface: '#FDFDF6', surface2: '#E6ECD7', paper: '#FDFDF6',
+    bg: '#F7F6EB', surface: '#FAFAF0', surface2: '#E1EACF', paper: '#FDFDF6',
     ink: '#102719', ink2: '#2F4434', muted: '#52634F',
     line: 'rgba(16,39,25,0.12)', line2: 'rgba(16,39,25,0.26)',
-    primary: '#1B5E20', primary2: '#2E6B33', primaryText: '#1B5E20', primarySoft: '#DCE7CC', onPrimary: '#FDFDF6', danger: '#9A2B1F',
-    gold: '#D4B66D', goldText: '#7A5B24',
-    posterBg: '#123D22', posterFg: '#D4B66D', coverInk: '#EBD9A8',
-    sage: '#E6ECD7', sageSoft: '#EDF1E2', cream: '#F5EACD', hero: '#1B5E20', heroDeep: '#123D22', onHero: '#FDFDF6', pattern: '#4F7942',
+    primary: '#155C2B', primary2: '#33743E', primaryText: '#15532A', primarySoft: '#D4E6C4', onPrimary: '#FDFDF6', danger: '#9A2B1F',
+    gold: '#C5A65A', goldText: '#7A5B24',
+    posterBg: '#104324', posterFg: '#D4B66D', coverInk: '#EBD9A8',
+    sage: '#DCE8CE', sageSoft: '#E9EEDC', cream: '#F4E7C7', hero: '#205F32', heroDeep: '#0D4121', onHero: '#F7F8EE', pattern: '#3D693D',
   },
   dark: {
     bg: '#111813', surface: '#18211B', surface2: '#26322A', paper: '#1C251F',
@@ -100,7 +100,7 @@ export const radius = { sm: 4, md: 16, lg: 20, xl: 24, pill: 18, full: 999 } as 
 /** Bento grid spacing (home dashboard and card lists). */
 export const bento = { gap: 12, pad: 16, padWide: 32, maxWidth: 1180 } as const;
 /** A soft paper lift: broad, low-opacity shadow rather than a hard floating-card edge. */
-export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.055, shadowRadius: 13, shadowOffset: { width: 0, height: 4 }, elevation: 2 } as const;
+export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.14, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, elevation: 2 } as const;
 export const minTapTarget = 48;
 /** Width at which the web layout switches from bottom tabs to a top navigation bar. */
 export const desktopBreakpoint = 1024;

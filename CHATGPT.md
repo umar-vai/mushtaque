@@ -49,3 +49,12 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Preserved: routes, APIs, database, CMS/admin, authentication, content, schedules, audio/video playback and existing theme preferences. No new dependency.
 - Validation: GitHub Actions CI passed on PR #11 (dependency install, typecheck, test step and web build) at the checked commit. No production deployment or main-branch merge performed.
 - Delivery: [PR #11](https://github.com/umar-vai/mushtaque/pull/11), branch `chatgpt/islamic-bento-finish-2026-12-14`.
+
+### 2026-12-14 — Islamic Bento reference reconstruction
+
+- Reworked the ivory and sage surfaces, forest-green features, girih and mosque vectors,
+  masthead, card proportions, and navigation using the five supplied references.
+  Fixed the boot theme and the web layering that hid card icons.
+- Revised the home, bayan list/player, schedule, amal, and More layouts. Shared tokens and headers
+  carry the style into the existing inner routes. Existing data, URLs, sign-in and admin code,
+  preferences, and playback handlers are preserved. Screenshots and QA results accompany the PR.

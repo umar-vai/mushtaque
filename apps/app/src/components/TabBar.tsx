@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, usePathname } from 'expo-router';
 import { CalendarDays, Ellipsis, House, Layers, Play, Search } from '@/components/icons';
 import type { LucideIcon } from 'lucide-react-native';
-import { cardShadow, desktopBreakpoint, minTapTarget } from '@drmushtaque/ui';
+import { cardShadow, desktopBreakpoint, minTapTarget, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { T } from './T';
 import { BrandMark } from './BrandMark';
@@ -27,18 +27,18 @@ export function BottomTabs() {
   const { width } = useWindowDimensions();
   if (width >= desktopBreakpoint) return null;
   return (
-    <View accessibilityRole="tablist" style={[{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: c.line, borderTopLeftRadius: 22, borderTopRightRadius: 22, backgroundColor: c.surface, paddingTop: 6, paddingHorizontal: 6, paddingBottom: Math.max(insets.bottom, 8), overflow: 'hidden' }, cardShadow]}>
+    <View accessibilityRole="tablist" style={[{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: c.line, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, backgroundColor: c.surface, paddingTop: 6, paddingHorizontal: 6, paddingBottom: Math.max(insets.bottom, 8), overflow: 'hidden' }, cardShadow]}>
       <Atmosphere variant="surface" opacity={0.84} />
       {TABS.map(({ href, label, Icon, match }) => {
         const on = match(path);
         return (
-          <Tap key={href} scaleTo={0.92} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}
+          <Tap key={href} scaleTo={0.92} accessibilityRole="tab" aria-selected={on} accessibilityLabel={label}
             onPress={() => router.navigate(href as never)}
-            style={{ flex: 1, minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 16 }}>
+            style={{ flex: 1, minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: radius.md }}>
             <Toggle on={on} style={{ position: 'absolute', top: 0, left: 2, right: 2, bottom: 0, borderRadius: 16, backgroundColor: c.primarySoft, borderWidth: 1, borderColor: c.line }} />
             {/* position: relative keeps the icon and label painted above the (positioned) tile */}
-            <View style={{ position: 'relative' }}><Icon color={on ? c.primaryText : c.ink2} size={26} strokeWidth={on ? 2.1 : 1.75} /></View>
-            <T v="label" numberOfLines={1} style={{ position: 'relative', color: on ? c.primaryText : c.ink2 }}>{label}</T>
+            <View style={{ position: 'relative' }}><Icon color={c.primaryText} size={27} strokeWidth={2} /></View>
+            <T v="label" numberOfLines={1} style={{ position: 'relative', color: on ? c.primaryText : c.ink }}>{label}</T>
           </Tap>
         );
       })}

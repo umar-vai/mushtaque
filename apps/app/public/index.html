@@ -5,7 +5,7 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>%WEB_TITLE%</title>
-    <meta name="theme-color" content="#F4EEDF" />
+    <meta name="theme-color" content="#F7F6EB" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="ড. মুশতাক" />
@@ -15,7 +15,7 @@
       #root { display: flex; height: 100%; flex: 1; }
     </style>
     <style>
-      html, body { background: #F4EEDF; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+      html, body { background: #F7F6EB; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
       /* Shown while the app is downloading, so nobody sees a white page. */
       #boot { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 600 20px/1.5 system-ui, sans-serif; color: #1D2621; }
       #boot .bar { width: 120px; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(128,128,128,0.25); }
@@ -38,10 +38,10 @@
     <script>
       // The reader's theme from the first frame (same background colours as packages/ui palettes).
       (function () {
-        var colors = { light: '#F4EEDF', dark: '#111813', white: '#FFFFFF', black: '#000000', sepia: '#EADBC0', navy: '#0C1424' };
-        var pref = 'system';
-        try { pref = JSON.parse(localStorage.getItem('prefs') || '{}').schemePref || 'system'; } catch (e) {}
-        var scheme = colors[pref] ? pref : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var colors = { light: '#F7F6EB', dark: '#111813', white: '#FFFFFF', black: '#000000', sepia: '#EADBC0', navy: '#0C1424' };
+        var pref = 'light';
+        try { pref = JSON.parse(localStorage.getItem('prefs') || '{}').schemePref || 'light'; } catch (e) {}
+        var scheme = pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : Object.hasOwn(colors, pref) ? pref : 'light';
         document.documentElement.style.background = document.body.style.background = colors[scheme];
         if (scheme === 'dark' || scheme === 'black' || scheme === 'navy') document.getElementById('boot').style.color = '#EEE7D4';
         document.querySelector('meta[name="theme-color"]').content = colors[scheme];

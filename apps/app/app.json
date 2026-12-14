@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F4EEDF",
+    "backgroundColor": "#F7F6EB",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.drmushtaque.app"

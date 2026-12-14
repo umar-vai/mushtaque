@@ -43,7 +43,7 @@ export async function loadPrefs(): Promise<Prefs> {
   if (font !== 'hind') await loadFontChoice(font).catch(() => {});
   // `step` is the old five-step setting.
   const scale = typeof p.scale === 'number' ? p.scale : [0.85, 1, 1.15, 1.3, 1.4][p.step ?? 1] ?? 1;
-  const schemePref = p.schemePref && p.schemePref in palettes ? p.schemePref : 'system';
+  const schemePref = p.schemePref === 'system' || (p.schemePref && Object.hasOwn(palettes, p.schemePref)) ? p.schemePref : 'light';
   return { schemePref, scale: clampScale(scale), font, effect: p.effect ?? 'none' };
 }
 

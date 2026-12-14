@@ -1,13 +1,13 @@
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import {
   Bookmark, BookOpen, BookText, CalendarCheck, CalendarDays, CircleUserRound, ChevronRight, Ellipsis, HandHeart, HeartHandshake, Layers,
   ListChecks, Mail, MessageCircleQuestion, NotebookText, PlayCircle, Quote, School, ScrollText, Search, Settings, UserRound,
 } from '@/components/icons';
 import type { LucideIcon } from 'lucide-react-native';
-import { cardShadow, radius } from '@drmushtaque/ui';
+import { cardShadow, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/components/Screen';
-import { Atmosphere, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
+import { Atmosphere, GlobalHeader, PageHero } from '@/components/Bento';
 import { SectionTitle } from '@/components/Ornament';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
@@ -48,37 +48,39 @@ const GROUPS: { title: string; items: Item[] }[] = [
 ];
 
 export default function More() {
-  const { c, fs } = useTheme();
+  const { c, fs, isDark } = useTheme();
+  const wide = useWindowDimensions().width >= desktopBreakpoint;
   return (
-    <Screen header={<GlobalHeader />}>
+    <Screen maxWidth={1080} header={<GlobalHeader />}>
       <PageHero title="আরও" subtitle="সাইটের সব পাতা এক জায়গায়" Icon={Ellipsis} />
-      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="sage" opacity={0.76} />
         <T v="bodyMedium" style={{ flex: 1 }}>লেখার আকার</T>
         <TextSizeControl />
       </View>
+      <View style={{ flexDirection: wide ? 'row' : 'column', flexWrap: wide ? 'wrap' : 'nowrap', columnGap: 16 }}>
       {GROUPS.map((g, gi) => (
-        <View key={g.title}>
+        <View key={g.title} style={wide ? { flexBasis: '48%', flexGrow: 1 } : undefined}>
           <SectionTitle>{g.title}</SectionTitle>
           <Enter index={gi} style={{ gap: 8 }}>
             {g.items.map(it => (
               <PressLink key={it.href} href={it.href as never} scaleTo={0.98}
-                style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, minHeight: 64, paddingVertical: 10, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+                style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, minHeight: 64, paddingVertical: 10, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
                 <Atmosphere variant="sage" opacity={0.74} />
-                <Pattern size={78} corner="br" opacity={0.08} />
-                <View style={{ width: fs(2.4), height: fs(2.4), borderRadius: radius.md, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: fs(2.4), height: fs(2.4), borderRadius: radius.md, backgroundColor: c.primarySoft, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
                   <it.Icon color={c.primaryText} size={fs(1.35)} strokeWidth={1.75} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <T v="cardTitle">{it.label}</T>
                   {it.hint ? <T v="meta" tone="muted">{it.hint}</T> : null}
                 </View>
-                <ChevronRight color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
+                <View><ChevronRight color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} /></View>
               </PressLink>
             ))}
           </Enter>
         </View>
       ))}
+      </View>
     </Screen>
   );
 }

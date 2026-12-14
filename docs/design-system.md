@@ -1,7 +1,7 @@
 # Design system — "Islamic Bento" (on the "Manuscript" base)
 
 Since 2026-12-14 the default look is **Islamic Bento** (`docs/redesign-2026-12.md`): warm ivory paper, forest green,
-soft sage cards, muted gold accents, a refined eight-point-star girih lattice, and delicate mosque/mihrab line art.
+soft sage cards, muted gold accents, a fading girih lattice, and mosque/mihrab silhouettes.
 The visual finish uses restrained paper-to-sage and forest-green gradients to create depth without looking glossy.
 Home is a navigation dashboard (bento grid); section pages start with a title card (`PageHero`). Shared surfaces and ornaments
 live in `components/Bento.tsx`. Keep the Manuscript principles: readable Bangla, token-driven styling and no visual clutter.
@@ -19,22 +19,22 @@ Calm and respectful; it should feel printed, not "app-like".
 2. Obvious navigation: labeled bottom tabs (প্রচ্ছদ · বয়ান · সফরসূচি · লাইব্রেরি · আরও) on phones, top nav ≥1024px.
    Main pages use the compact `GlobalHeader` (mark, name, search, menu → আরও); inner pages keep `AppBar` with back + অ−/অ+.
    Tap targets ≥48px (`minTapTarget`). No hidden gestures; every screen has a visible back button.
-3. Six themes in Settings (`palettes`): সবুজ (default), পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone.
+3. Six themes in Settings (`palettes`): সবুজ (default), পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone when explicitly selected. New visitors start in সবুজ even if the OS uses dark mode.
    The two black-and-white themes use no colour at all (`mono`), including book covers.
 4. WCAG AA contrast minimum. Gold is decoration only — gold text uses `goldText`.
 
 ## Colour (light)
 | token | value | use |
 |---|---|---|
-| bg | #F7F7ED | page |
-| surface / paper | #FDFDF6 | inputs, reading surface |
-| sage / sageSoft | #E6ECD7 / #EDF1E2 | title cards / normal cards and rows |
-| cream | #F5EACD | books card, secondary date blocks |
-| hero / heroDeep / onHero | #1B5E20 / #123D22 / #FDFDF6 | deep green cards (বয়ান, যিকির, next majlis) |
+| bg | #F7F6EB | page |
+| surface / paper | #FAFAF0 / #FDFDF6 | inputs, reading surface |
+| sage / sageSoft | #DCE8CE / #E9EEDC | title cards / normal cards and rows |
+| cream | #F4E7C7 | books card, secondary date blocks |
+| hero / heroDeep / onHero | #205F32 / #0D4121 / #F7F8EE | deep green cards (বয়ান, যিকির, next majlis) |
 | ink / ink2 / muted | #102719 / #2F4434 / #52634F | text |
-| primary / primarySoft | #1B5E20 / #DCE7CC | buttons, active tab, selected chips |
-| gold / goldText | #D4B66D / #7A5B24 | rules / small gold text |
-| posterBg / posterFg | #123D22 / #D4B66D | bayan poster (mihrab) |
+| primary / primarySoft | #155C2B / #D4E6C4 | buttons, active tab, selected chips |
+| gold / goldText | #C5A65A / #7A5B24 | rules / small gold text |
+| posterBg / posterFg | #104324 / #D4B66D | bayan poster (mihrab) |
 Book covers use generated cloth colours (`clothColors`), not stock images.
 
 ## Type

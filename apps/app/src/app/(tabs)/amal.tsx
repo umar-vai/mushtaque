@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, View } from 'react-native';
+import { Animated, Easing, Platform, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Rect } from 'react-native-svg';
 import { CalendarCheck, CheckCircle2, RotateCcw, Square, SquareCheck, Undo2 } from '@/components/icons';
-import { cardShadow, radius } from '@drmushtaque/ui';
+import { cardShadow, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { Atmosphere, Domes, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
+import { PrayerBeads } from '@/components/EditorialIcons';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';
 import { useSession } from '@/lib/session';
@@ -26,12 +27,12 @@ function useGlide(target: number) {
   return v;
 }
 
-function Ring({ value, target }: { value: number; target: number }) {
+function Ring({ value, target, size }: { value: number; target: number; size: number }) {
   const { c } = useTheme();
   const R = 118, L = 2 * Math.PI * R, p = Math.min(1, value / target);
   const offset = useGlide(L * (1 - p));
   return (
-    <Svg width={264} height={264} viewBox="0 0 264 264">
+    <Svg width={size} height={size} viewBox="0 0 264 264">
       <Circle cx={132} cy={132} r={128} fill="none" stroke={c.gold} strokeWidth={1} />
       <Circle cx={132} cy={132} r={R} fill={c.surface} stroke={c.surface2} strokeWidth={8} />
       {Platform.OS === 'web' ? (
@@ -50,7 +51,9 @@ function Ring({ value, target }: { value: number; target: number }) {
 }
 
 export default function Amal() {
-  const { c, fs } = useTheme();
+  const { c, fs, isDark } = useTheme();
+  const { width } = useWindowDimensions();
+  const wide = width >= desktopBreakpoint;
   const { items, doneCount, update, ready } = useAmal();
   const [activeId, setActiveId] = useState<string | null>(null); // null = first in the list
   const signedIn = !!useSession().data?.user?.id;
@@ -63,16 +66,16 @@ export default function Amal() {
   };
 
   return (
-    <Screen header={<GlobalHeader />}>
+    <Screen maxWidth={1030} header={<GlobalHeader />}>
       <PageHero title="আজকের আমল ও যিকির" subtitle={bnDate(new Date())} Icon={CalendarCheck} />
 
       {/* Today's progress: one mark per zikr in the admin-managed list. */}
       <View accessible accessibilityLabel={`আজকের আমল: ${bn(items.length)}টির মধ্যে ${bn(doneCount)}টি সম্পন্ন`}
         style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="hero" />
-        <Pattern size={128} corner="tr" opacity={0.09} />
+
         <Domes color={c.onHero} height={48} />
-        <CheckCircle2 color={c.onHero} size={fs(2.6)} strokeWidth={1.5} />
+        <View><CheckCircle2 color={c.onHero} size={42} strokeWidth={2} /></View>
         <View style={{ flex: 1, gap: 8, paddingLeft: 14, borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.35)' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <T v="appTitle" style={{ color: c.onHero, fontSize: fs(1.3), lineHeight: fs(1.7) }}>আজকের আমল</T>
@@ -80,7 +83,7 @@ export default function Amal() {
               <T v="bodyMedium" tone="primary" style={{ fontVariant: ['tabular-nums'] }}>{bn(doneCount)}/{bn(items.length)}</T>
             </View>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999, padding: 6 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 18, padding: 6, borderWidth: 1, borderColor: c.onHero }}>
             {items.map(i => (
               <View key={i.id} style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: c.onHero, backgroundColor: i.done ? c.onHero : 'transparent' }}>
                 {i.done ? <CheckCircle2 color={c.hero} size={18} strokeWidth={2.2} /> : null}
@@ -90,9 +93,11 @@ export default function Amal() {
         </View>
       </View>
 
-      <View style={[{ alignItems: 'center', paddingTop: 16, paddingBottom: 8, marginTop: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 16 : 0 }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
+      <View style={[{ alignItems: 'center', paddingHorizontal: 12, paddingTop: 16, paddingBottom: 8, marginTop: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="sage" />
-        <Pattern size={148} corner="tr" opacity={0.16} />
+        <Pattern size={126} corner="tr" opacity={0.26} panel />
         <Enter key={a.id} variant="rise" style={{ alignItems: 'center' }}>
           {a.arabic ? <T v="arabicLarge" style={{ textAlign: 'center' }}>{a.arabic}</T> : null}
           <T v="cardTitle">{a.title}</T>
@@ -108,7 +113,7 @@ export default function Amal() {
           onPress={count}
           style={{ marginTop: 14, marginBottom: 6, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ring value={a.count} target={a.target} />
+          <Ring value={a.count} target={a.target} size={wide ? 264 : Math.min(226, width - 66)} />
           <View style={{ position: 'absolute', alignItems: 'center' }}>
             <Pop trigger={`${a.id}:${a.count}`}>
               <T v="display" style={{ fontSize: fs(3.6), lineHeight: fs(3.8), fontVariant: ['tabular-nums'] }}>{bn(a.count)}</T>
@@ -129,7 +134,9 @@ export default function Amal() {
         <T v="meta" tone="muted" style={{ flexShrink: 1 }}>{signedIn ? 'আপনার অ্যাকাউন্টে সেভ হচ্ছে · সব ডিভাইসে মিলবে' : 'এই ফোনে সেভ হচ্ছে · লগইন করলে সব ডিভাইসে মিলবে'}</T>
       </View>
 
-      <SectionTitle>আজকের লিস্ট</SectionTitle>
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+      <SectionTitle first={wide}>আজকের লিস্ট</SectionTitle>
       <View style={{ gap: 10 }}>
       {items.map((i, idx) => {
         const on = i.id === a.id;
@@ -138,18 +145,22 @@ export default function Amal() {
           <Enter key={i.id} index={idx}>
           <Tap scaleTo={0.98} accessibilityRole="button" accessibilityState={{ selected: on, checked: i.done }}
             accessibilityLabel={`${i.title}, ${bn(i.count)} / ${bn(i.target)}${i.done ? ', সম্পন্ন' : ''}`} onPress={() => setActiveId(i.id)}
-            style={[{ flexDirection: 'row', alignItems: 'center', padding: 14, minHeight: 64, gap: 12, borderRadius: radius.lg, backgroundColor: on ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: on ? c.primary : c.line }, cardShadow]}>
+            style={[{ flexDirection: 'row', alignItems: 'center', padding: 14, minHeight: 64, gap: 12, borderRadius: radius.lg, backgroundColor: on ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: on ? c.primary : isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
+            <Atmosphere variant="sage" opacity={on ? 0.36 : 0.9} />
+            <View><PrayerBeads color={c.primaryText} size={29} /></View>
             <Toggle on={on} axis="y" style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, backgroundColor: c.primary }} />
             <View style={{ flex: 1 }}>
               <T v="cardTitle" tone={on || i.done ? 'primary' : 'ink'}>{i.title}</T>
-              {i.meaning ? <T v="meta" tone="ink2" numberOfLines={1}>{i.meaning}</T> : null}
+              {i.meaning ? <T v="meta" tone="ink2">{i.meaning}</T> : null}
             </View>
             <T tone="ink2" style={{ fontVariant: ['tabular-nums'] }}>{bn(i.count)}/{bn(i.target)}</T>
-            <Box color={i.done ? c.primaryText : c.muted} fill={i.done ? c.primarySoft : 'none'} size={fs(1.6)} strokeWidth={1.75} />
+            <View><Box color={i.done ? c.primaryText : c.muted} fill={i.done ? c.primarySoft : 'none'} size={28} strokeWidth={1.75} /></View>
           </Tap>
           </Enter>
         );
       })}
+      </View>
+      </View>
       </View>
     </Screen>
   );

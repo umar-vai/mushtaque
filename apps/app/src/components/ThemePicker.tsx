@@ -17,7 +17,7 @@ export function ThemePicker() {
         const on = schemePref === o.id;
         const p = palettes[o.look];
         return (
-          <Tap key={o.id} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={o.name} onPress={() => setSchemePref(o.id)}
+          <Tap key={o.id} accessibilityRole="radio" aria-checked={on} accessibilityLabel={o.name} onPress={() => setSchemePref(o.id)}
             style={{ flexBasis: '30%', flexGrow: 1, maxWidth: '32%', borderRadius: radius.md, borderWidth: 2, borderColor: on ? c.primary : c.line, overflow: 'hidden', backgroundColor: c.surface }}>
             <View style={{ backgroundColor: p.bg, padding: 12, gap: 6, borderBottomWidth: 1, borderBottomColor: c.line }}>
               <View style={{ height: 5, width: '65%', borderRadius: 3, backgroundColor: p.ink }} />

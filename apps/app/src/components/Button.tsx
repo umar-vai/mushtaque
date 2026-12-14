@@ -32,20 +32,21 @@ export function Button({ label, icon, kind = 'primary', full = true, style, ...r
   );
 }
 
-export function Chip({ label, selected, onPress }: { label: string; selected?: boolean; onPress?: () => void }) {
+export function Chip({ label, selected, onPress, icon }: { label: string; selected?: boolean; onPress?: () => void; icon?: ReactNode }) {
   const { c } = useTheme();
   return (
     <Tap
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      aria-pressed={selected}
       onPress={onPress}
       style={{
-        minHeight: minTapTarget, minWidth: 56, paddingHorizontal: 14, borderRadius: radius.lg, justifyContent: 'center', alignItems: 'center',
+        minHeight: minTapTarget, minWidth: 56, paddingHorizontal: icon ? 8 : 14, borderRadius: radius.full, flexDirection: 'row', gap: 6, justifyContent: 'center', alignItems: 'center',
         borderWidth: 1, borderColor: selected ? c.primary : c.line, backgroundColor: selected ? c.primary : c.sageSoft,
       }}
     >
-      <T v="bodyMedium" style={{ color: selected ? c.onPrimary : c.ink }}>{label}</T>
+      {icon ? <View>{icon}</View> : null}
+      <T v="bodyMedium" style={{ flexShrink: 1, color: selected ? c.onPrimary : c.ink }}>{label}</T>
     </Tap>
   );
 }
