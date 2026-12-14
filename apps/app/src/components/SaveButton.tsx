@@ -12,7 +12,7 @@ export function SaveButton({ kind, refId, title, short }: { kind: BookmarkItem['
   const Icon = saved ? BookmarkCheck : Bookmark;
   return (
     <View style={{ flexDirection: 'row', flex: short ? 1 : undefined }}>
-      <Button kind="secondary" label={short ? (saved ? 'সেভ করা' : 'সেভ') : saved ? 'সেভ করা আছে' : 'সেভ করে রাখুন'} accessibilityLabel={saved ? 'সেভ করা আছে, সরাতে চাপুন' : 'সেভ করে রাখুন'} accessibilityState={{ selected: saved }}
+      <Button kind="secondary" label={short ? (saved ? 'সংরক্ষিত' : 'সংরক্ষণ') : saved ? 'সেভ করা আছে' : 'সেভ করে রাখুন'} accessibilityLabel={saved ? 'সেভ করা আছে, সরাতে চাপুন' : 'সেভ করে রাখুন'} accessibilityState={{ selected: saved }}
         icon={<Icon color={saved ? c.primaryText : c.ink} size={fs(1.2)} strokeWidth={1.75} />} onPress={() => toggle(kind, refId, title)} />
     </View>
   );

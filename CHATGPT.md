@@ -58,3 +58,10 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Revised the home, bayan list/player, schedule, amal, and More layouts. Shared tokens and headers
   carry the style into the existing inner routes. Existing data, URLs, sign-in and admin code,
   preferences, and playback handlers are preserved. Screenshots and QA results accompany the PR.
+
+### 2026-12-14 — Reference layouts and interactive controls
+
+- Reordered the daily amal screen to match the reference: progress, working checklist, zikr controls, and a link to published advice. Completion and manual counts share the existing per-day progress record.
+- Added bayan browsing by editorial topic and picks, a featured selection, editor-written summaries, and per-device notes. Migration `0006_bayan_editorial.sql` adds optional fields without replacing existing records.
+- Added month selection, day filtering, and expanded event details to the schedule. Refined the shared contrast, headline weight, navigation tiles, and SVG icons.
+- Verified populated states with browser-only QA fixtures and a local audio sample. The fixtures are not production content.

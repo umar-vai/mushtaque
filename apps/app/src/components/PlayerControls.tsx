@@ -38,11 +38,10 @@ export function PlayerControls({ playing, position, duration, onToggle, onSeek, 
   const [width, setWidth] = useState(1);
   const pct = duration ? Math.min(100, (position / duration) * 100) : 0;
   const seek = (s: number) => onSeek(Math.max(0, Math.min(duration || s, s)));
-  const round = (label: string, onPress: (() => void) | undefined, icon: React.ReactNode, hint?: string) => (
+  const round = (label: string, onPress: (() => void) | undefined, icon: React.ReactNode, secondary = false) => (
     <Tap accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
-      style={[{ width: 52, height: 52, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, opacity: onPress ? 1 : 0.35 }, cardShadow]}>
+      style={[{ width: 48, height: 48, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: secondary ? 'transparent' : c.sageSoft, borderWidth: secondary ? 0 : 1, borderColor: c.line, opacity: onPress ? 1 : 0.35 }, !secondary && cardShadow]}>
       {icon}
-      {hint ? <T v="label" tone="ink2" style={{ fontSize: 11, lineHeight: 13 }}>{hint}</T> : null}
     </Tap>
   );
   return (
@@ -61,16 +60,16 @@ export function PlayerControls({ playing, position, duration, onToggle, onSeek, 
         <T v="meta" tone="ink2" style={{ fontVariant: ['tabular-nums'] }}>{durationBn(Math.floor(duration))}</T>
       </View>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, marginVertical: 12, flexWrap: 'wrap' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, marginVertical: 6, flexWrap: 'wrap' }}>
+        {round('১০ সেকেন্ড পিছনে', () => seek(position - 10), <RotateCcw color={c.ink2} size={18} strokeWidth={1.75} />, true)}
         {round('আগের বয়ান', onPrev, <SkipBack color={c.primaryText} fill={c.primaryText} size={22} />)}
-        {round('১০ সেকেন্ড পিছনে', () => seek(position - 10), <RotateCcw color={c.ink2} size={20} strokeWidth={1.75} />, '১০')}
         <Tap accessibilityRole="button" accessibilityLabel={playing ? 'পজ' : 'প্লে'} onPress={onToggle}
-          style={[{ width: 76, height: 76, borderRadius: 38, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 2, overflow: 'hidden' }, cardShadow]}>
+          style={[{ width: 57, height: 57, borderRadius: 29, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 2, overflow: 'hidden' }, cardShadow]}>
           <Atmosphere variant="hero" />
           <View>{playing ? <Pause color={c.onHero} fill={c.onHero} size={32} /> : <Play color={c.onHero} fill={c.onHero} size={32} style={{ marginLeft: 4 }} />}</View>
         </Tap>
-        {round('১০ সেকেন্ড সামনে', () => seek(position + 10), <RotateCw color={c.ink2} size={20} strokeWidth={1.75} />, '১০')}
         {round('পরের বয়ান', onNext, <SkipForward color={c.primaryText} fill={c.primaryText} size={22} />)}
+        {round('১০ সেকেন্ড সামনে', () => seek(position + 10), <RotateCw color={c.ink2} size={18} strokeWidth={1.75} />, true)}
       </View>
     </View>
   );

@@ -34,3 +34,12 @@ export function MosqueIcon({ color, size = 24, style }: LucideProps) {
     </Svg>
   );
 }
+
+export function DuaHands({ color, size = 24, style }: LucideProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 28 28" style={style} aria-hidden>
+      <Path d="M13 17v-7c0-2-2-2-2 0V7c0-2-2-2-2 0V5c0-2-2-2-2 0v7-5c0-2-2-2-2 0v8-2c0-2-2-2-2 0v5c0 5 3 8 6 8 2 0 4-2 5-5m1-4v-7c0-2 2-2 2 0V7c0-2 2-2 2 0V5c0-2 2-2 2 0v7-5c0-2 2-2 2 0v8-2c0-2 2-2 2 0v5c0 5-3 8-6 8-2 0-4-2-5-5"
+        fill="none" stroke={color} strokeWidth={1.55} strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}

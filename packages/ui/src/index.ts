@@ -7,12 +7,12 @@ export const palettes = {
   /** "Islamic Bento" (2026-12-14): ivory paper, forest green, soft sage cards, muted gold accents. */
   light: {
     bg: '#F7F6EB', surface: '#FAFAF0', surface2: '#E1EACF', paper: '#FDFDF6',
-    ink: '#102719', ink2: '#2F4434', muted: '#52634F',
+    ink: '#102116', ink2: '#23372A', muted: '#52634F',
     line: 'rgba(16,39,25,0.12)', line2: 'rgba(16,39,25,0.26)',
     primary: '#155C2B', primary2: '#33743E', primaryText: '#15532A', primarySoft: '#D4E6C4', onPrimary: '#FDFDF6', danger: '#9A2B1F',
     gold: '#C5A65A', goldText: '#7A5B24',
     posterBg: '#104324', posterFg: '#D4B66D', coverInk: '#EBD9A8',
-    sage: '#DCE8CE', sageSoft: '#E9EEDC', cream: '#F4E7C7', hero: '#205F32', heroDeep: '#0D4121', onHero: '#F7F8EE', pattern: '#3D693D',
+    sage: '#DCE8CE', sageSoft: '#E9EEDC', cream: '#F4E7C7', hero: '#205F32', heroDeep: '#0D4121', onHero: '#F7F8EE', pattern: '#477645',
   },
   dark: {
     bg: '#111813', surface: '#18211B', surface2: '#26322A', paper: '#1C251F',

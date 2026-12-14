@@ -1,4 +1,4 @@
-import { Text, type TextProps, type TextStyle } from 'react-native';
+import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
 import { fonts, lineHeight, typeScale } from '@drmushtaque/ui';
 import type { Families } from '@/theme/fontChoices';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -26,7 +26,7 @@ export function T({ v = 'body', tone = 'ink', style, ...rest }: TextProps & { v?
   const color = { ink: c.ink, ink2: c.ink2, muted: c.muted, primary: c.primaryText, gold: c.goldText, onPrimary: c.onPrimary }[tone];
   const size = fs(s.em);
   const base: TextStyle = {
-    fontFamily: s.family === 'arabic' ? fonts.arabic : f[s.family], fontSize: size, lineHeight: Math.round(size * s.lh), color,
+    fontFamily: s.family === 'arabic' ? fonts.arabic : f[s.family], fontSize: size, ...(Platform.OS === 'web' && s.family === 'heading' ? { fontWeight: '600' } : null), lineHeight: Math.round(size * s.lh), color,
     ...(v.startsWith('arabic') ? { writingDirection: 'rtl', textAlign: 'right' } : null),
   };
   return <Text {...rest} style={[base, style]} />;

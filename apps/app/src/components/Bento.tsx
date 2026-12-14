@@ -13,7 +13,7 @@ import { T } from './T';
 /**
  * "Islamic Bento" building blocks (design-system.md): a faint eight-point-star lattice for card corners,
  * a mosque silhouette for the deep green cards, the compact global header, page title cards and the
- * bento navigation card. Decoration is aria-hidden, never takes touches and stays under 20% opacity.
+ * bento navigation card. Decoration is aria-hidden, never takes touches and sits behind the content.
  */
 
 type AtmosphereVariant = 'page' | 'surface' | 'sage' | 'cream' | 'hero';
@@ -47,9 +47,9 @@ export function Atmosphere({ variant = 'sage', opacity = 1 }: {
             <Stop offset="100%" stopColor={last} />
           </LinearGradient>
           <RadialGradient id={glowId} cx="0%" cy="0%" r="100%">
-            <Stop offset="0%" stopColor={hero ? c.pattern : c.surface} stopOpacity={hero ? 0.22 : page ? 0.48 : 0.68} />
-            <Stop offset="58%" stopColor={hero ? c.pattern : c.surface} stopOpacity={hero ? 0.06 : 0.16} />
-            <Stop offset="100%" stopColor={hero ? c.pattern : c.surface} stopOpacity="0" />
+            <Stop offset="0%" stopColor={hero ? c.onHero : c.surface} stopOpacity={hero ? 0.15 : page ? 0.48 : 0.68} />
+            <Stop offset="58%" stopColor={hero ? c.onHero : c.surface} stopOpacity={hero ? 0.06 : 0.16} />
+            <Stop offset="100%" stopColor={hero ? c.onHero : c.surface} stopOpacity="0" />
           </RadialGradient>
           <RadialGradient id={washId} cx="100%" cy="100%" r="82%">
             <Stop offset="0%" stopColor={hero ? c.heroDeep : c.primarySoft} stopOpacity={hero ? 0.3 : page ? 0.17 : 0.36} />
@@ -149,14 +149,14 @@ export function GlobalHeader() {
       <Pattern size={88} corner="tl" opacity={0.13} />
       <Pattern size={88} corner="tr" opacity={0.13} />
       <PressLink href="/" accessibilityLabel="প্রচ্ছদ" scaleTo={0.98} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, minHeight: minTapTarget }}>
-        <View><BrandMark size={43} /></View>
+        <View><BrandMark size={46} /></View>
         <T v="appTitle" style={{ flexShrink: 1, color: c.ink, fontSize: fs(1.22), lineHeight: fs(1.6) }}>ড. মুশতাক আহমদ</T>
       </PressLink>
       <PressLink href="/search" accessibilityLabel="সার্চ করুন" style={btn}>
-        <Search color={c.primaryText} size={fs(1.4)} strokeWidth={1.9} />
+        <Search color={c.primaryText} size={fs(1.45)} strokeWidth={2.2} />
       </PressLink>
       <PressLink href="/more" accessibilityLabel="মেনু: সব পাতা" style={btn}>
-        <Menu color={c.primaryText} size={fs(1.5)} strokeWidth={1.9} />
+        <Menu color={c.primaryText} size={fs(1.5)} strokeWidth={2.2} />
       </PressLink>
     </View>
   );
@@ -166,16 +166,18 @@ export function GlobalHeader() {
 export function PageHero({ title, subtitle, Icon, right }: { title: string; subtitle?: string; Icon: LucideIcon; right?: ReactNode }) {
   const { c, fs, isDark } = useTheme();
   return (
-    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18, paddingVertical: 13, minHeight: 80, marginBottom: 10, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
+    <View style={[{ paddingHorizontal: 16, paddingVertical: 10, gap: 3, minHeight: 76, marginBottom: 7, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
       <Atmosphere variant="sage" />
       <Pattern size={130} corner="tr" opacity={0.34} panel />
-      <View><Icon color={c.primaryText} size={fs(2.05)} strokeWidth={2} /></View>
-      <View style={{ flex: 1, gap: 4 }}>
-        <T v="appTitle" accessibilityRole="header" style={{ fontSize: fs(1.45), lineHeight: fs(1.85) }}>{title}</T>
-        <DiamondRule color={c.gold} />
-        {subtitle ? <T v="meta" tone="ink2">{subtitle}</T> : null}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View><Icon color={c.primaryText} size={34} strokeWidth={2} /></View>
+        <View style={{ flex: 1, gap: 3 }}>
+          <T v="appTitle" accessibilityRole="header" style={{ fontSize: fs(1.4), lineHeight: fs(1.65) }}>{title}</T>
+          <DiamondRule color={c.primaryText} />
+        </View>
+        {right}
       </View>
-      {right}
+      {subtitle ? <T v="meta" tone="ink2" style={{ marginLeft: 24, marginRight: 8, fontSize: fs(0.87), lineHeight: fs(1.17) }}>{subtitle}</T> : null}
     </View>
   );
 }
