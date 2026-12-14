@@ -87,20 +87,20 @@ export const fonts = {
 /** Base 18px. Sizes are multiples of the base (em), multiplied at runtime by the user's text scale. */
 export const BASE_FONT = 18;
 export const typeScale = {
-  display: 2, displaySm: 1.55, appTitle: 1.33, section: 1.17, cardTitle: 1.06, body: 1,
-  meta: 0.89, label: 0.83, arabic: 1.45, arabicLarge: 2,
+  display: 2.05, displaySm: 1.58, appTitle: 1.4, section: 1.22, cardTitle: 1.1, body: 1,
+  meta: 0.9, label: 0.84, arabic: 1.48, arabicLarge: 2.05,
 } as const;
-export const lineHeight = { tight: 1.25, normal: 1.6, relaxed: 1.75, arabic: 1.9 } as const;
+export const lineHeight = { tight: 1.34, normal: 1.62, relaxed: 1.78, arabic: 1.95 } as const;
 
 /** User text size: the slider in Settings moves by `step`, the অ− / অ+ buttons by `jump`. */
 export const textScale = { min: 0.85, max: 1.6, step: 0.05, jump: 0.15 } as const;
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 10: 40, 12: 48 } as const;
-export const radius = { sm: 3, md: 14, lg: 18, xl: 22, pill: 16, full: 999 } as const;
+export const radius = { sm: 4, md: 16, lg: 20, xl: 24, pill: 18, full: 999 } as const;
 /** Bento grid spacing (home dashboard and card lists). */
-export const bento = { gap: 10, pad: 16, padWide: 32, maxWidth: 1180 } as const;
-/** A soft, low shadow for cards (no glow). Native elevation + web box-shadow. */
-export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.07, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 } as const;
+export const bento = { gap: 12, pad: 16, padWide: 32, maxWidth: 1180 } as const;
+/** A soft paper lift: broad, low-opacity shadow rather than a hard floating-card edge. */
+export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.055, shadowRadius: 13, shadowOffset: { width: 0, height: 4 }, elevation: 2 } as const;
 export const minTapTarget = 48;
 /** Width at which the web layout switches from bottom tabs to a top navigation bar. */
 export const desktopBreakpoint = 1024;
