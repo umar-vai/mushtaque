@@ -7,7 +7,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { cardShadow, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/components/Screen';
-import { GlobalHeader, PageHero } from '@/components/Bento';
+import { Atmosphere, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
 import { SectionTitle } from '@/components/Ornament';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
@@ -52,7 +52,8 @@ export default function More() {
   return (
     <Screen header={<GlobalHeader />}>
       <PageHero title="আরও" subtitle="সাইটের সব পাতা এক জায়গায়" Icon={Ellipsis} />
-      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line }, cardShadow]}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="sage" opacity={0.76} />
         <T v="bodyMedium" style={{ flex: 1 }}>লেখার আকার</T>
         <TextSizeControl />
       </View>
@@ -62,8 +63,10 @@ export default function More() {
           <Enter index={gi} style={{ gap: 8 }}>
             {g.items.map(it => (
               <PressLink key={it.href} href={it.href as never} scaleTo={0.98}
-                style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, minHeight: 64, paddingVertical: 10, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line }, cardShadow]}>
-                <View style={{ width: fs(2.4), height: fs(2.4), borderRadius: radius.md, backgroundColor: c.sage, alignItems: 'center', justifyContent: 'center' }}>
+                style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, minHeight: 64, paddingVertical: 10, borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+                <Atmosphere variant="sage" opacity={0.74} />
+                <Pattern size={78} corner="br" opacity={0.08} />
+                <View style={{ width: fs(2.4), height: fs(2.4), borderRadius: radius.md, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
                   <it.Icon color={c.primaryText} size={fs(1.35)} strokeWidth={1.75} />
                 </View>
                 <View style={{ flex: 1 }}>
