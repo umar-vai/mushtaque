@@ -3,7 +3,7 @@ import { Animated, Easing, Platform, View } from 'react-native';
 import Svg, { Circle, G, Rect } from 'react-native-svg';
 import { CalendarCheck, CheckCircle2, RotateCcw, Square, SquareCheck, Undo2 } from '@/components/icons';
 import { cardShadow, radius } from '@drmushtaque/ui';
-import { Domes, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
+import { Atmosphere, Domes, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';
 import { useSession } from '@/lib/session';
@@ -69,6 +69,8 @@ export default function Amal() {
       {/* Today's progress: one mark per zikr in the admin-managed list. */}
       <View accessible accessibilityLabel={`আজকের আমল: ${bn(items.length)}টির মধ্যে ${bn(doneCount)}টি সম্পন্ন`}
         style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="hero" />
+        <Pattern size={128} corner="tr" opacity={0.09} />
         <Domes color={c.onHero} height={48} />
         <CheckCircle2 color={c.onHero} size={fs(2.6)} strokeWidth={1.5} />
         <View style={{ flex: 1, gap: 8, paddingLeft: 14, borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.35)' }}>
@@ -88,8 +90,9 @@ export default function Amal() {
         </View>
       </View>
 
-      <View style={[{ alignItems: 'center', paddingTop: 12, paddingBottom: 4, marginTop: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
-        <Pattern size={110} corner="tr" opacity={0.18} />
+      <View style={[{ alignItems: 'center', paddingTop: 16, paddingBottom: 8, marginTop: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+        <Atmosphere variant="sage" />
+        <Pattern size={148} corner="tr" opacity={0.16} />
         <Enter key={a.id} variant="rise" style={{ alignItems: 'center' }}>
           {a.arabic ? <T v="arabicLarge" style={{ textAlign: 'center' }}>{a.arabic}</T> : null}
           <T v="cardTitle">{a.title}</T>
