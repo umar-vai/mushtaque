@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 import { BottomTabs, TopNav } from '@/components/TabBar';
 import { useTheme } from '@/theme/ThemeProvider';
 
-const TAB_ROOTS = new Set(['index', 'bayan/index', 'kitab/index', 'amal', 'more']);
+const TAB_ROOTS = new Set(['index', 'bayan/index', 'kitab/index', 'schedule', 'more']);
 
 /**
  * Main shell: our own labeled tab bar (phone) / top navigation (desktop) around a Stack.

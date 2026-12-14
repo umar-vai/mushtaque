@@ -1,33 +1,43 @@
 import { View } from 'react-native';
-import { Clock, MapPin } from '@/components/icons';
+import { Clock, Landmark, MapPin } from '@/components/icons';
 import type { ScheduleEvent } from '@drmushtaque/shared';
+import { cardShadow, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BN_MONTHS, BN_WEEKDAYS, bn, bnTime } from '@/lib/bn';
-import { Frame } from './Frame';
 import { T } from './T';
 
-export function ScheduleCard({ e }: { e: ScheduleEvent }) {
+/**
+ * One majlis / travel entry: a large date block on the left (deep green for the next one, muted cream for
+ * the rest), then the title, place and time from the admin-managed schedule. Nothing is invented.
+ */
+export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: boolean }) {
   const { c, fs } = useTheme();
   const d = new Date(e.startsAt);
-  const icon = { color: c.muted, size: fs(1.15), strokeWidth: 1.75 };
+  const icon = { color: c.primaryText, size: fs(1.1), strokeWidth: 1.75, style: { marginTop: 4 } };
+  const blockFg = highlight ? c.onHero : c.ink;
   return (
-    <Frame style={{ flexDirection: 'row', gap: 16, padding: 16 }}>
-      <View style={{ minWidth: 76, alignItems: 'center', justifyContent: 'center', borderRightWidth: 1, borderRightColor: c.line, paddingRight: 14 }}>
-        <T v="display" tone="primary" style={{ fontSize: fs(2.2), lineHeight: fs(2.4) }}>{bn(d.getDate())}</T>
-        <T v="label" tone="ink2">{BN_MONTHS[d.getMonth()]}</T>
-        <T v="label" tone="ink2">{BN_WEEKDAYS[d.getDay()]}</T>
+    <View accessible accessibilityLabel={`${BN_WEEKDAYS[d.getDay()]}, ${bn(d.getDate())} ${BN_MONTHS[d.getMonth()]}: ${e.title}, ${e.place}, ${e.note ?? bnTime(d)}`}
+      style={[{ flexDirection: 'row', borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+      <View style={{ width: fs(5.6), alignItems: 'center', justifyContent: 'center', paddingVertical: 14, paddingHorizontal: 6, backgroundColor: highlight ? c.hero : c.cream }}>
+        <T v="label" style={{ color: blockFg }}>{BN_WEEKDAYS[d.getDay()].replace('বার', '')}</T>
+        <T v="display" style={{ color: blockFg, fontSize: fs(2.2), lineHeight: fs(2.6) }}>{bn(d.getDate())}</T>
+        <T v="label" style={{ color: blockFg }}>{BN_MONTHS[d.getMonth()]}</T>
+        <T v="label" style={{ color: blockFg, opacity: 0.85 }}>{bn(d.getFullYear())}</T>
       </View>
-      <View style={{ flex: 1, gap: 4 }}>
-        <T v="cardTitle">{e.title}</T>
+      <View style={{ flex: 1, gap: 4, padding: 14 }}>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-          <Clock {...icon} style={{ marginTop: 4 }} />
-          <T tone="ink2" style={{ flex: 1 }}>{e.note ?? bnTime(d)}</T>
+          <Landmark {...icon} />
+          <T v="cardTitle" style={{ flex: 1, fontSize: fs(1.12) }}>{e.title}</T>
         </View>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-          <MapPin {...icon} style={{ marginTop: 4 }} />
+          <MapPin {...icon} />
           <T tone="ink2" style={{ flex: 1 }}>{e.place}</T>
         </View>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+          <Clock {...icon} />
+          <T tone="ink2" style={{ flex: 1 }}>{e.note ?? bnTime(d)}</T>
+        </View>
       </View>
-    </Frame>
+    </View>
   );
 }

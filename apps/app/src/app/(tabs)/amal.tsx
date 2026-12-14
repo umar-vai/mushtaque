@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import Svg, { Circle, G, Rect } from 'react-native-svg';
-import { CheckCircle2, RotateCcw, Undo2 } from '@/components/icons';
+import { CalendarCheck, CheckCircle2, RotateCcw, Square, SquareCheck, Undo2 } from '@/components/icons';
+import { cardShadow, radius } from '@drmushtaque/ui';
+import { Domes, GlobalHeader, PageHero, Pattern } from '@/components/Bento';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAmal } from '@/lib/amal';
 import { useSession } from '@/lib/session';
 import { bn, bnDate } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
-import { AppBar } from '@/components/AppBar';
 import { Button } from '@/components/Button';
 import { SectionTitle } from '@/components/Ornament';
 import { T } from '@/components/T';
@@ -62,8 +63,33 @@ export default function Amal() {
   };
 
   return (
-    <Screen header={<AppBar title="আজকের আমল" subtitle={`${bnDate(new Date())} · ${bn(doneCount)} / ${bn(items.length)} সম্পন্ন`} />}>
-      <View style={{ alignItems: 'center', paddingTop: 4 }}>
+    <Screen header={<GlobalHeader />}>
+      <PageHero title="আজকের আমল ও যিকির" subtitle={bnDate(new Date())} Icon={CalendarCheck} />
+
+      {/* Today's progress: one mark per zikr in the admin-managed list. */}
+      <View accessible accessibilityLabel={`আজকের আমল: ${bn(items.length)}টির মধ্যে ${bn(doneCount)}টি সম্পন্ন`}
+        style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
+        <Domes color={c.onHero} height={48} />
+        <CheckCircle2 color={c.onHero} size={fs(2.6)} strokeWidth={1.5} />
+        <View style={{ flex: 1, gap: 8, paddingLeft: 14, borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.35)' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <T v="appTitle" style={{ color: c.onHero, fontSize: fs(1.3), lineHeight: fs(1.7) }}>আজকের আমল</T>
+            <View style={{ backgroundColor: c.surface, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 2 }}>
+              <T v="bodyMedium" tone="primary" style={{ fontVariant: ['tabular-nums'] }}>{bn(doneCount)}/{bn(items.length)}</T>
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999, padding: 6 }}>
+            {items.map(i => (
+              <View key={i.id} style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: c.onHero, backgroundColor: i.done ? c.onHero : 'transparent' }}>
+                {i.done ? <CheckCircle2 color={c.hero} size={18} strokeWidth={2.2} /> : null}
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+
+      <View style={[{ alignItems: 'center', paddingTop: 12, paddingBottom: 4, marginTop: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
+        <Pattern size={110} corner="tr" opacity={0.18} />
         <Enter key={a.id} variant="rise" style={{ alignItems: 'center' }}>
           {a.arabic ? <T v="arabicLarge" style={{ textAlign: 'center' }}>{a.arabic}</T> : null}
           <T v="cardTitle">{a.title}</T>
@@ -87,10 +113,10 @@ export default function Amal() {
             <T v="meta" tone="muted">{bn(a.target)} বারের মধ্যে</T>
           </View>
         </Tap>
-        <T v="meta" tone="muted" style={{ marginBottom: 12 }}>{a.done ? 'আলহামদুলিল্লাহ, আজকের লক্ষ্য পূর্ণ হয়েছে' : 'বৃত্তে চাপ দিলে এক বার গণনা হবে'}</T>
+        <T v="meta" tone="ink2" style={{ marginBottom: 12 }}>{a.done ? 'আলহামদুলিল্লাহ, আজকের লক্ষ্য পূর্ণ হয়েছে' : 'বৃত্তে চাপ দিলে এক বার গণনা হবে'}</T>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: 10 }}>
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
         <Button kind="secondary" label="এক কমান" icon={<Undo2 color={c.ink} size={fs(1.2)} strokeWidth={1.75} />} onPress={() => update(a.id, n => n - 1)} />
         <Button kind="secondary" label="আবার শুরু" icon={<RotateCcw color={c.ink} size={fs(1.2)} strokeWidth={1.75} />} onPress={() => update(a.id, () => 0)} />
       </View>
@@ -101,20 +127,27 @@ export default function Amal() {
       </View>
 
       <SectionTitle>আজকের লিস্ট</SectionTitle>
+      <View style={{ gap: 10 }}>
       {items.map((i, idx) => {
         const on = i.id === a.id;
+        const Box = i.done ? SquareCheck : Square;
         return (
           <Enter key={i.id} index={idx}>
-          <Tap scaleTo={0.99} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => setActiveId(i.id)}
-            style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.line, minHeight: 56, gap: 12 }}>
+          <Tap scaleTo={0.98} accessibilityRole="button" accessibilityState={{ selected: on, checked: i.done }}
+            accessibilityLabel={`${i.title}, ${bn(i.count)} / ${bn(i.target)}${i.done ? ', সম্পন্ন' : ''}`} onPress={() => setActiveId(i.id)}
+            style={[{ flexDirection: 'row', alignItems: 'center', padding: 14, minHeight: 64, gap: 12, borderRadius: radius.lg, backgroundColor: on ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: on ? c.primary : c.line }, cardShadow]}>
             <Toggle on={on} axis="y" style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, backgroundColor: c.primary }} />
-            <T v="bodyMedium" tone={on || i.done ? 'primary' : 'ink'} style={{ flex: 1 }}>{i.title}</T>
-            {i.done ? <Enter variant="scale"><CheckCircle2 color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} /></Enter> : null}
+            <View style={{ flex: 1 }}>
+              <T v="cardTitle" tone={on || i.done ? 'primary' : 'ink'}>{i.title}</T>
+              {i.meaning ? <T v="meta" tone="ink2" numberOfLines={1}>{i.meaning}</T> : null}
+            </View>
             <T tone="ink2" style={{ fontVariant: ['tabular-nums'] }}>{bn(i.count)}/{bn(i.target)}</T>
+            <Box color={i.done ? c.primaryText : c.muted} fill={i.done ? c.primarySoft : 'none'} size={fs(1.6)} strokeWidth={1.75} />
           </Tap>
           </Enter>
         );
       })}
+      </View>
     </Screen>
   );
 }

@@ -1,4 +1,9 @@
-# Design system — "Manuscript"
+# Design system — "Islamic Bento" (on the "Manuscript" base)
+
+Since 2026-12-14 the default look is **Islamic Bento** (`docs/redesign-2026-12.md`): ivory page, forest green, soft sage
+cards, muted gold for books and highlights, a faint eight-point-star lattice in card corners, outline domes on deep green cards.
+Home is a navigation dashboard (bento grid); section pages start with a title card (`PageHero`). Building blocks are in
+`components/Bento.tsx`. The Manuscript rules below still apply (tokens only, readable Bangla, no slop).
 
 Chosen direction: **A · Manuscript** (see `design/directions.md`). Tokens live in `packages/ui/src/index.ts`;
 never hard-code colours, fonts or sizes in screens — use `useTheme()` (`c`, `fs(em)`) from `apps/app/src/theme`.
@@ -10,21 +15,25 @@ Calm and respectful; it should feel printed, not "app-like".
 ## Principles
 1. Bangla-first, readable: base 18px (`BASE_FONT`), line-height ≥1.6, text-size control অ−/অ+ in every app bar
    and a slider in Settings (×0.85 to ×1.6, saved per device).
-2. Obvious navigation: labeled bottom tabs (হোম · বয়ান · কিতাব · আমল · আরও) on phones, top nav ≥1024px.
+2. Obvious navigation: labeled bottom tabs (প্রচ্ছদ · বয়ান · সফরসূচি · লাইব্রেরি · আরও) on phones, top nav ≥1024px.
+   Main pages use the compact `GlobalHeader` (mark, name, search, menu → আরও); inner pages keep `AppBar` with back + অ−/অ+.
    Tap targets ≥48px (`minTapTarget`). No hidden gestures; every screen has a visible back button.
-3. Six themes in Settings (`palettes`): পাণ্ডুলিপি, পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone.
+3. Six themes in Settings (`palettes`): সবুজ (default), পুরনো কাগজ, সাদা-কালো, রাত, নীল রাত, কালো-সাদা; অটো follows the phone.
    The two black-and-white themes use no colour at all (`mono`), including book covers.
 4. WCAG AA contrast minimum. Gold is decoration only — gold text uses `goldText`.
 
 ## Colour (light)
 | token | value | use |
 |---|---|---|
-| bg | #F4EEDF | page |
-| surface / paper | #FBF7EE / #FCF9F1 | cards, reading surface |
-| ink / ink2 / muted | #1D2621 / #414C45 / #5A6159 | text |
-| primary / primarySoft | #154632 / #DDE6D9 | buttons, active tab, selected chips |
-| gold / goldText | #A8864A / #7A5B24 | rules, star / small gold text |
-| posterBg / posterFg | #183B2C / #C9A962 | bayan poster (mihrab) |
+| bg | #F7F7ED | page |
+| surface / paper | #FDFDF6 | inputs, reading surface |
+| sage / sageSoft | #E6ECD7 / #EDF1E2 | title cards / normal cards and rows |
+| cream | #F5EACD | books card, secondary date blocks |
+| hero / heroDeep / onHero | #1B5E20 / #123D22 / #FDFDF6 | deep green cards (বয়ান, যিকির, next majlis) |
+| ink / ink2 / muted | #102719 / #2F4434 / #52634F | text |
+| primary / primarySoft | #1B5E20 / #DCE7CC | buttons, active tab, selected chips |
+| gold / goldText | #D4B66D / #7A5B24 | rules / small gold text |
+| posterBg / posterFg | #123D22 / #D4B66D | bayan poster (mihrab) |
 Book covers use generated cloth colours (`clothColors`), not stock images.
 
 ## Type
