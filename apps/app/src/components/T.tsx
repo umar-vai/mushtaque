@@ -11,7 +11,7 @@ const spec: Record<Variant, { em: number; family: keyof Families | 'arabic'; lh:
   display: { em: typeScale.display, family: 'heading', lh: lineHeight.tight },
   appTitle: { em: typeScale.appTitle, family: 'heading', lh: lineHeight.tight },
   section: { em: typeScale.section, family: 'heading', lh: 1.3 },
-  cardTitle: { em: typeScale.cardTitle, family: 'bodyMedium', lh: 1.4 },
+  cardTitle: { em: typeScale.cardTitle, family: 'heading', lh: 1.48 },
   body: { em: typeScale.body, family: 'body', lh: lineHeight.normal },
   bodyMedium: { em: typeScale.body, family: 'bodyMedium', lh: lineHeight.normal },
   meta: { em: typeScale.meta, family: 'body', lh: 1.45 },
