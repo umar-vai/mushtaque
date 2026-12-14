@@ -10,7 +10,7 @@ import { useAmal } from '@/lib/amal';
 import { banglaDate, bn, bnDate, bnTime, hijriDate } from '@/lib/bn';
 import { usePlace } from '@/lib/places';
 import { Screen } from '@/components/Screen';
-import { BentoCard, BentoRow, BentoStack, GlobalHeader, Pattern } from '@/components/Bento';
+import { Atmosphere, BentoCard, BentoRow, BentoStack, GlobalHeader, Pattern } from '@/components/Bento';
 import { PrayerStrip } from '@/components/PrayerStrip';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
@@ -35,7 +35,8 @@ function NextMajlis() {
     <PressLink href="/schedule" scaleTo={0.98}
       accessibilityLabel={next && d ? `পরবর্তী মজলিস: ${next.title}, ${bnDate(d)}, ${next.place}` : 'পরবর্তী মজলিস: নতুন সফরসূচি শীঘ্রই'}
       style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
-      <Pattern size={120} corner="tr" opacity={0.22} />
+      <Atmosphere variant="sage" />
+      <Pattern size={148} corner="tr" opacity={0.16} />
       <CalendarDays color={c.primaryText} size={fs(2.1)} strokeWidth={1.75} />
       <View style={{ flex: 1, gap: 4 }}>
         <T v="appTitle" style={{ fontSize: fs(1.3), lineHeight: fs(1.7) }}>পরবর্তী মজলিস</T>
