@@ -70,7 +70,7 @@ export default function More() {
                   <it.Icon color={c.primaryText} size={fs(1.35)} strokeWidth={1.75} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <T v="bodyMedium">{it.label}</T>
+                  <T v="cardTitle">{it.label}</T>
                   {it.hint ? <T v="meta" tone="muted">{it.hint}</T> : null}
                 </View>
                 <ChevronRight color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
