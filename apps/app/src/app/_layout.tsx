@@ -8,7 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import { Amiri_400Regular } from '@expo-google-fonts/amiri/400Regular';
 import { Amiri_700Bold } from '@expo-google-fonts/amiri/700Bold';
-import { FONT_CHOICES } from '@/theme/fontChoices';
+import { DEFAULT_FONT } from '@/theme/fontChoices';
 import { loadPrefs, ThemeProvider, useTheme, type Prefs } from '@/theme/ThemeProvider';
 import { Effects } from '@/components/Effects';
 import { hydrateApiCache, prefetch } from '@/lib/api';
@@ -46,7 +46,7 @@ function Shell() {
 
 export default function RootLayout() {
   // The default Bangla font and Arabic; a different chosen font is loaded with the preferences.
-  const [loaded, error] = useFonts({ ...FONT_CHOICES[0].files, Amiri_400Regular, Amiri_700Bold });
+  const [loaded, error] = useFonts({ ...DEFAULT_FONT.files, Amiri_400Regular, Amiri_700Bold });
   const [prefs, setPrefs] = useState<Prefs | null>(null);
   useEffect(() => { Promise.all([loadPrefs(), hydrateApiCache()]).then(([p]) => setPrefs(p)); }, []);
   const ready = (loaded || !!error) && !!prefs;

@@ -65,3 +65,8 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Added bayan browsing by editorial topic and picks, a featured selection, editor-written summaries, and per-device notes. Migration `0006_bayan_editorial.sql` adds optional fields without replacing existing records.
 - Added month selection, day filtering, and expanded event details to the schedule. Refined the shared contrast, headline weight, navigation tiles, and SVG icons.
 - Verified populated states with browser-only QA fixtures and a local audio sample. The fixtures are not production content.
+
+### 2026-12-14 — Bengali readability defaults
+
+- Set Noto Sans Bengali as the initial font and change the default light palette to white and green, including the web boot screen and app background.
+- Keep saved font and theme selections and apply the selected font to book-cover lettering.

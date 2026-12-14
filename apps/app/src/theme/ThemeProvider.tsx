@@ -3,7 +3,7 @@ import { useColorScheme } from 'react-native';
 import { BASE_FONT, darkSchemes, palettes, textScale, type ColorScheme, type Palette } from '@drmushtaque/ui';
 import type { EffectId } from '@/lib/effects';
 import { load, save } from '@/lib/storage';
-import { fontChoice, loadFontChoice, type Families } from './fontChoices';
+import { DEFAULT_FONT, fontChoice, loadFontChoice, type Families } from './fontChoices';
 
 type SchemePref = 'system' | ColorScheme;
 export type Prefs = { schemePref: SchemePref; scale: number; font: string; effect: EffectId };
@@ -40,7 +40,7 @@ const clampScale = (v: number) => Math.round(Math.min(textScale.max, Math.max(te
 export async function loadPrefs(): Promise<Prefs> {
   const p = await load<Partial<Prefs> & { step?: number }>('prefs', {});
   const font = fontChoice(p.font).id;
-  if (font !== 'hind') await loadFontChoice(font).catch(() => {});
+  if (font !== DEFAULT_FONT.id) await loadFontChoice(font).catch(() => {});
   // `step` is the old five-step setting.
   const scale = typeof p.scale === 'number' ? p.scale : [0.85, 1, 1.15, 1.3, 1.4][p.step ?? 1] ?? 1;
   const schemePref = p.schemePref === 'system' || (p.schemePref && Object.hasOwn(palettes, p.schemePref)) ? p.schemePref : 'light';
