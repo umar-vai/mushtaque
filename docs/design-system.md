@@ -1,9 +1,10 @@
 # Design system — "Islamic Bento" (on the "Manuscript" base)
 
-Since 2026-12-14 the default look is **Islamic Bento** (`docs/redesign-2026-12.md`): ivory page, forest green, soft sage
-cards, muted gold for books and highlights, a faint eight-point-star lattice in card corners, outline domes on deep green cards.
-Home is a navigation dashboard (bento grid); section pages start with a title card (`PageHero`). Building blocks are in
-`components/Bento.tsx`. The Manuscript rules below still apply (tokens only, readable Bangla, no slop).
+Since 2026-12-14 the default look is **Islamic Bento** (`docs/redesign-2026-12.md`): warm ivory paper, forest green,
+soft sage cards, muted gold accents, a refined eight-point-star girih lattice, and delicate mosque/mihrab line art.
+The visual finish uses restrained paper-to-sage and forest-green gradients to create depth without looking glossy.
+Home is a navigation dashboard (bento grid); section pages start with a title card (`PageHero`). Shared surfaces and ornaments
+live in `components/Bento.tsx`. Keep the Manuscript principles: readable Bangla, token-driven styling and no visual clutter.
 
 Chosen direction: **A · Manuscript** (see `design/directions.md`). Tokens live in `packages/ui/src/index.ts`;
 never hard-code colours, fonts or sizes in screens — use `useTheme()` (`c`, `fs(em)`) from `apps/app/src/theme`.
@@ -37,12 +38,14 @@ Calm and respectful; it should feel printed, not "app-like".
 Book covers use generated cloth colours (`clothColors`), not stock images.
 
 ## Type
-Default: Tiro Bangla headings, Hind Siliguri body. The reader may pick Noto Sans, Noto Serif, Anek or Baloo
-(`theme/fontChoices.ts`); use `useTheme().f`, never a hard-coded Bangla family. Arabic is always Amiri (RTL).
+Default: Tiro Bangla for display, page, section and card titles; Hind Siliguri for body, metadata and controls.
+The reader may pick Noto Sans, Noto Serif, Anek or Baloo (`theme/fontChoices.ts`); use `useTheme().f`, never a hard-coded
+Bangla family. Arabic is always Amiri (RTL). Preserve generous Bengali line-height and avoid clipping vowel marks.
 Numbers, dates and times are shown in Bangla numerals (`lib/bn.ts`); dates show Gregorian + Bangla + Hijri.
 
 ## Components (`apps/app/src/components`)
-`T` (text variants/tones), `SectionTitle` (star + hairlines), `Frame` (double gold rule), `Button`/`Chip`,
+`T` (text variants/tones), `Atmosphere` (theme-aware layered SVG gradients), `Pattern` (fading girih lattice),
+`Domes` (mosque/mihrab line art), `SectionTitle` (star + gold hairline), `Frame` (double gold rule), `Button`/`Chip`,
 `AppBar`, `Screen`, `PrayerStrip`, `ScheduleCard`, `Poster`, `BayanCard`, `BookCover`, `AmalSummary`, `Empty`,
 `Html` (sanitized subset renderer), `YouTubePlayer` (branded frame, YouTube attribution kept), `PdfView`.
 
@@ -62,9 +65,12 @@ The app should feel alive, never busy, and never slower. Like turning a page: sh
 - **Reduced motion:** every primitive is a no-op when the OS asks for reduced motion (`useReducedMotion`).
 - Use the primitives — never hand-roll `Animated` in screens. No parallax, no bouncing icons, no infinite pulses.
 
-## Banned ("AI slop")
-Gradients, glassmorphism, glows, emoji as icons, purple/blue SaaS palettes, uppercase tracked labels,
-identical card grids, meaningless stats, stock illustrations, filler copy, English UI strings.
+## Visual restraint (avoid "AI slop")
+Avoid loud multi-colour gradients, glassmorphism, neon/glow effects, emoji as icons, purple/blue SaaS palettes,
+uppercase tracked labels, identical card grids, meaningless stats, stock illustrations, filler copy and English UI strings.
+Subtle SVG gradients are allowed only as a surface finish: ivory-to-sage on light cards, cream-to-paper on book surfaces,
+and forest-green depth on featured cards. Keep the transition broad and quiet; no glossy shine or saturated colour bands.
+Use the girih lattice and mosque/mihrab line art sparingly, faded into corners and never behind dense text.
 Icons: lucide, stroke 1.75, always with a Bangla label. Import from `components/icons.ts` (one file per icon).
 
 ## Wording
