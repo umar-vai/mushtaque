@@ -30,3 +30,14 @@ Append a dated entry for each delivered task. Include the request, what changed 
 - Existing architecture and release automation remain unchanged. No article content, database, UI, credentials, or production configuration changed in this task.
 - Validation: documentation-only change; release checks and merge/deployment outcome are recorded in the associated PR and GitHub Actions, not presumed here.
 - Next: receive the editor's requested blog/article content and format; use existing admin content flow for publication, or a tested PR for feature changes.
+
+### 2026-12-14 (Claude): "Islamic Bento" redesign (presentation only)
+
+- Request: redesign the app/site from five approved reference screens without touching content, data, routes or admin.
+- Changed: design tokens (`packages/ui`), new `components/Bento.tsx`, bottom bar and top nav, home dashboard, বয়ান list
+  and player, সফরসূচি, আমল, আরও, কিতাব header, shared heading/chip/button/card/empty styles. Details, the page map for
+  cards without their own section (owner-approved) and the features not built are in `docs/redesign-2026-12.md`.
+- No API, schema, migration, admin, auth or content change. No new dependency.
+- Validation: typecheck, tests and web build pass locally; screens checked at phone, tablet and desktop sizes against a
+  local Worker with the seeded content plus local-only sample rows (never sent to production).
+- Not merged: merging to `main` deploys to production, so the PR waits for the owner's review.

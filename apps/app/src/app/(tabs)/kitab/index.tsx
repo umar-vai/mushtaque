@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { BookOpen, Search } from '@/components/icons';
+import { BookOpen, Layers, Search } from '@/components/icons';
 import { desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BooksResponse } from '@/lib/api';
 import { useLastRead } from '@/lib/reading';
 import { bn } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
-import { AppBar } from '@/components/AppBar';
+import { GlobalHeader, PageHero } from '@/components/Bento';
 import { BookCover } from '@/components/BookCover';
 import { Button, Chip } from '@/components/Button';
 import { SectionTitle } from '@/components/Ornament';
@@ -25,7 +25,7 @@ const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ?
 function ChipRow({ wrap, children }: { wrap: boolean; children: ReactNode }) {
   if (wrap) return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>{children}</View>;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -16 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
       {children}
     </ScrollView>
   );
@@ -57,8 +57,9 @@ export default function Library() {
   for (let i = 0; i < shown.length; i += cols) rows.push(shown.slice(i, i + cols));
 
   return (
-    <Screen maxWidth={1100} header={<AppBar title="কিতাব" subtitle={books.length ? `${bn(books.length)}টি কিতাব · পিডিএফ` : 'পিডিএফ কিতাব'} />}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.md, paddingHorizontal: 14, backgroundColor: c.surface }}>
+    <Screen maxWidth={1100} header={<GlobalHeader />}>
+      <PageHero title="গ্রন্থাবলি" subtitle={books.length ? `লাইব্রেরি · ${bn(books.length)}টি পিডিএফ কিতাব` : 'লাইব্রেরি · পিডিএফ কিতাব'} Icon={Layers} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.xl, paddingHorizontal: 16, backgroundColor: c.surface }}>
         <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
         <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম দিয়ে সার্চ করুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম দিয়ে সার্চ করুন"
           style={{ flex: 1, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
@@ -70,7 +71,7 @@ export default function Library() {
       </ChipRow> : null}
 
       {last ? (
-        <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginTop: 18, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: radius.md }}>
+        <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginTop: 18, padding: 14, backgroundColor: c.cream, borderWidth: 1, borderColor: c.line, borderRadius: radius.lg }}>
           <BookCover title={last.title} width={64} />
           <View style={{ flex: 1, gap: 4 }}>
             <T v="bodyMedium">{last.title}</T>

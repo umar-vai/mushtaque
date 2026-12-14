@@ -9,20 +9,20 @@ import { TextSizeControl } from './TextSizeControl';
 export function AppBar({ title, subtitle, back, leading }: { title: string; subtitle?: string; back?: boolean; leading?: React.ReactNode }) {
   const { c } = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: back ? 8 : 20, paddingRight: 16, paddingTop: 8, paddingBottom: 10, marginBottom: 6, minHeight: 68, borderBottomWidth: 1, borderBottomColor: c.line }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: back ? 10 : 16, paddingRight: 12, paddingTop: 8, paddingBottom: 10, marginBottom: 6, minHeight: 68, borderBottomWidth: 1, borderBottomColor: c.line }}>
       {back ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="ফিরে যান"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-          style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: pressed ? c.surface2 : 'transparent' })}
+          style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 24, backgroundColor: pressed ? c.surface2 : c.sage })}
         >
-          <ChevronLeft color={c.ink} size={26} strokeWidth={1.75} />
+          <ChevronLeft color={c.primaryText} size={26} strokeWidth={2} />
         </Pressable>
       ) : null}
       {leading}
       <View style={{ flex: 1 }}>
-        <T v="appTitle" accessibilityRole="header" numberOfLines={2}>{title}</T>
+        <T v="appTitle" tone="primary" accessibilityRole="header" numberOfLines={2}>{title}</T>
         {subtitle ? <T v="meta" tone="muted" numberOfLines={1}>{subtitle}</T> : null}
       </View>
       <TextSizeControl />

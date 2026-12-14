@@ -46,6 +46,10 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 - [ ] Office: add the real Demra departments and Q&A/fatwa entries (placeholder English sections were removed)
 - [ ] Native check on an Android phone (Expo Go)
 - [x] Bayan audio player (expo-audio; background playback and lock-screen controls on phones; not yet tried on a device)
+- [x] Redesign "Islamic Bento" (2026-12-14, `docs/redesign-2026-12.md`): bento home dashboard, new bottom bar
+      প্রচ্ছদ · বয়ান · সফরসূচি · লাইব্রেরি · আরও, বয়ান library + player, সফরসূচি week strip, আমল progress card
+- [ ] Redesign follow-ups needing data/backend: bayan summary/notes field, popular/topic filters, event detail page,
+      persistent mini player (see the redesign doc)
 - [ ] Accessibility + design critique pass on every screen
 - [x] Motion system (`components/Motion.tsx`): entrance stagger, press feedback, tab pill, section hairlines,
       prayer progress thread, zikr ring glide + haptics, loading placeholders; reduced-motion aware, CSS on web

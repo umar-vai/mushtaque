@@ -16,9 +16,9 @@ export function Button({ label, icon, kind = 'primary', full = true, style, ...r
       {...rest}
       style={state => [
         {
-          minHeight: 52, minWidth: minTapTarget, borderRadius: radius.md, paddingHorizontal: 16,
+          minHeight: 52, minWidth: minTapTarget, borderRadius: radius.lg, paddingHorizontal: 14,
           flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-          backgroundColor: primary ? c.primary : 'transparent',
+          backgroundColor: primary ? c.primary : c.sageSoft,
           borderWidth: primary ? 0 : 1, borderColor: c.line2,
           opacity: state.pressed ? 0.88 : 1,
           alignSelf: full ? 'stretch' : 'auto', flex: full && !primary ? 1 : undefined,
@@ -42,10 +42,10 @@ export function Chip({ label, selected, onPress }: { label: string; selected?: b
       onPress={onPress}
       style={{
         minHeight: minTapTarget, minWidth: 56, paddingHorizontal: 14, borderRadius: radius.lg, justifyContent: 'center', alignItems: 'center',
-        borderWidth: 1, borderColor: selected ? c.ink : c.line2, backgroundColor: selected ? c.ink : 'transparent',
+        borderWidth: 1, borderColor: selected ? c.primary : c.line, backgroundColor: selected ? c.primary : c.sageSoft,
       }}
     >
-      <T v="body" style={{ color: selected ? c.bg : c.ink }}>{label}</T>
+      <T v="bodyMedium" style={{ color: selected ? c.onPrimary : c.ink }}>{label}</T>
     </Tap>
   );
 }

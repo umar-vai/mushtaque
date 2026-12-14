@@ -16,11 +16,11 @@ export function Screen({ header, children, maxWidth = 760, scroll = true, conten
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: wide ? 0 : insets.top }}>
       {header ? <View style={inner}>{header}</View> : null}
       {scroll ? (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: 20, paddingBottom: 40 }, inner, contentStyle]}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: 16, paddingBottom: 32 }, inner, contentStyle]}>
           {children}
         </ScrollView>
       ) : (
-        <View style={[{ flex: 1, paddingHorizontal: 20 }, inner]}>{children}</View>
+        <View style={[{ flex: 1, paddingHorizontal: 16 }, inner]}>{children}</View>
       )}
       {footer}
     </View>

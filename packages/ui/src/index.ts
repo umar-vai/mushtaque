@@ -4,13 +4,15 @@
  * See docs/design-system.md for usage rules.
  */
 export const palettes = {
+  /** "Islamic Bento" (2026-12-14): ivory paper, forest green, soft sage cards, muted gold accents. */
   light: {
-    bg: '#F4EEDF', surface: '#FBF7EE', surface2: '#E9E0CB', paper: '#FCF9F1',
-    ink: '#1D2621', ink2: '#414C45', muted: '#5A6159',
-    line: 'rgba(29,38,33,0.13)', line2: 'rgba(29,38,33,0.28)',
-    primary: '#154632', primary2: '#1E5A40', primaryText: '#154632', primarySoft: '#DDE6D9', onPrimary: '#F7F1E2', danger: '#9A2B1F',
-    gold: '#A8864A', goldText: '#7A5B24',
-    posterBg: '#183B2C', posterFg: '#C9A962', coverInk: '#EBD9A8',
+    bg: '#F7F7ED', surface: '#FDFDF6', surface2: '#E6ECD7', paper: '#FDFDF6',
+    ink: '#102719', ink2: '#2F4434', muted: '#52634F',
+    line: 'rgba(16,39,25,0.12)', line2: 'rgba(16,39,25,0.26)',
+    primary: '#1B5E20', primary2: '#2E6B33', primaryText: '#1B5E20', primarySoft: '#DCE7CC', onPrimary: '#FDFDF6', danger: '#9A2B1F',
+    gold: '#D4B66D', goldText: '#7A5B24',
+    posterBg: '#123D22', posterFg: '#D4B66D', coverInk: '#EBD9A8',
+    sage: '#E6ECD7', sageSoft: '#EDF1E2', cream: '#F5EACD', hero: '#1B5E20', heroDeep: '#123D22', onHero: '#FDFDF6', pattern: '#4F7942',
   },
   dark: {
     bg: '#111813', surface: '#18211B', surface2: '#26322A', paper: '#1C251F',
@@ -19,6 +21,7 @@ export const palettes = {
     primary: '#9CCBAE', primary2: '#8CC3A2', primaryText: '#9CCBAE', primarySoft: '#22382B', onPrimary: '#0F1A14', danger: '#E8907F',
     gold: '#C9A962', goldText: '#D8BC7A',
     posterBg: '#0D1F17', posterFg: '#C9A962', coverInk: '#EBD9A8',
+    sage: '#1F2B23', sageSoft: '#1A241E', cream: '#2C2A1F', hero: '#1F4A32', heroDeep: '#163826', onHero: '#EEE7D4', pattern: '#9CCBAE',
   },
   /** Strict black on white: no tints, no colour. */
   white: {
@@ -28,6 +31,7 @@ export const palettes = {
     primary: '#000000', primary2: '#1F1F1F', primaryText: '#000000', primarySoft: '#E8E8E8', onPrimary: '#FFFFFF', danger: '#000000',
     gold: '#000000', goldText: '#1F1F1F',
     posterBg: '#000000', posterFg: '#FFFFFF', coverInk: '#FFFFFF',
+    sage: '#F2F2F2', sageSoft: '#F8F8F8', cream: '#EDEDED', hero: '#000000', heroDeep: '#000000', onHero: '#FFFFFF', pattern: '#000000',
   },
   /** Strict white on pure black (saves battery on OLED phones). */
   black: {
@@ -37,6 +41,7 @@ export const palettes = {
     primary: '#FFFFFF', primary2: '#E4E4E4', primaryText: '#FFFFFF', primarySoft: '#262626', onPrimary: '#000000', danger: '#FFFFFF',
     gold: '#FFFFFF', goldText: '#E4E4E4',
     posterBg: '#141414', posterFg: '#FFFFFF', coverInk: '#FFFFFF',
+    sage: '#121212', sageSoft: '#0A0A0A', cream: '#1C1C1C', hero: '#262626', heroDeep: '#1C1C1C', onHero: '#FFFFFF', pattern: '#FFFFFF',
   },
   sepia: {
     bg: '#EADBC0', surface: '#F3E8D2', surface2: '#DCC8A4', paper: '#F6EDDA',
@@ -45,6 +50,7 @@ export const palettes = {
     primary: '#6B3A1E', primary2: '#7C4626', primaryText: '#6B3A1E', primarySoft: '#E0CBA6', onPrimary: '#FBF3E2', danger: '#8C2316',
     gold: '#9A7436', goldText: '#6E4F1B',
     posterBg: '#4A2E1C', posterFg: '#E0C183', coverInk: '#EBD9A8',
+    sage: '#E3D3B3', sageSoft: '#EFE2C9', cream: '#F0DDB3', hero: '#6B3A1E', heroDeep: '#4A2E1C', onHero: '#FBF3E2', pattern: '#6B3A1E',
   },
   navy: {
     bg: '#0C1424', surface: '#131E33', surface2: '#223150', paper: '#16223A',
@@ -53,6 +59,7 @@ export const palettes = {
     primary: '#A9C4F5', primary2: '#97B6F0', primaryText: '#A9C4F5', primarySoft: '#1F3258', onPrimary: '#0A1222', danger: '#F0998B',
     gold: '#D2B36E', goldText: '#DFC585',
     posterBg: '#08101F', posterFg: '#D2B36E', coverInk: '#EBD9A8',
+    sage: '#1A2740', sageSoft: '#16223A', cream: '#2A2C30', hero: '#223B6B', heroDeep: '#182B50', onHero: '#E9EEF8', pattern: '#A9C4F5',
   },
 } as const;
 export type ColorScheme = keyof typeof palettes;
@@ -60,7 +67,7 @@ export type Palette = { [K in keyof (typeof palettes)['light']]: string };
 export const darkSchemes: readonly ColorScheme[] = ['dark', 'black', 'navy'];
 /** Names shown in Settings. */
 export const schemeNames: Record<ColorScheme, string> = {
-  light: 'পাণ্ডুলিপি', sepia: 'পুরনো কাগজ', white: 'সাদা-কালো', dark: 'রাত', navy: 'নীল রাত', black: 'কালো-সাদা',
+  light: 'সবুজ', sepia: 'পুরনো কাগজ', white: 'সাদা-কালো', dark: 'রাত', navy: 'নীল রাত', black: 'কালো-সাদা',
 };
 
 /** Cloth colours for generated book covers (picked by hash of the title). */
@@ -89,7 +96,11 @@ export const lineHeight = { tight: 1.25, normal: 1.6, relaxed: 1.75, arabic: 1.9
 export const textScale = { min: 0.85, max: 1.6, step: 0.05, jump: 0.15 } as const;
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 10: 40, 12: 48 } as const;
-export const radius = { sm: 3, md: 10, lg: 12, pill: 16, full: 999 } as const;
+export const radius = { sm: 3, md: 14, lg: 18, xl: 22, pill: 16, full: 999 } as const;
+/** Bento grid spacing (home dashboard and card lists). */
+export const bento = { gap: 10, pad: 16, padWide: 32, maxWidth: 1180 } as const;
+/** A soft, low shadow for cards (no glow). Native elevation + web box-shadow. */
+export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.07, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 } as const;
 export const minTapTarget = 48;
 /** Width at which the web layout switches from bottom tabs to a top navigation bar. */
 export const desktopBreakpoint = 1024;
