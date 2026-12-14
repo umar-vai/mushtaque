@@ -32,9 +32,10 @@ function ChipRow({ wrap, children }: { wrap: boolean; children: ReactNode }) {
 }
 
 export default function Library() {
-  const { c, fs, f } = useTheme();
+  const { c, fs, f, scale } = useTheme();
   const { width } = useWindowDimensions();
-  const cols = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
+  const standardColumns = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
+  const cols = scale >= 1.4 ? standardColumns - 1 : standardColumns;
   const { data, loading, offline: noNet } = useApi<BooksResponse>('/books');
   const catList = useApi<{ items: { slug: string; name: string }[] }>('/categories');
   const catName = (slug: string) => catList.data?.items.find(x => x.slug === slug)?.name ?? slug;

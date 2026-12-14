@@ -21,7 +21,7 @@ export const TABS: { href: string; label: string; Icon: LucideIcon; match: (p: s
 
 /** Bottom tab bar (phone). Labeled icons; the active tab sits on a soft sage tile (grows in when selected). */
 export function BottomTabs() {
-  const { c } = useTheme();
+  const { c, scale } = useTheme();
   const insets = useSafeAreaInsets();
   const path = usePathname();
   const { width } = useWindowDimensions();
@@ -34,11 +34,11 @@ export function BottomTabs() {
         return (
           <Tap key={href} scaleTo={0.92} accessibilityRole="tab" aria-selected={on} accessibilityLabel={label}
             onPress={() => router.navigate(href as never)}
-            style={{ flex: 1, minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: radius.md }}>
+            style={{ flex: scale >= 1.4 && (href === '/schedule' || href === '/kitab') ? 1.18 : 1, minWidth: 0, minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: radius.md }}>
             <Toggle on={on} style={{ position: 'absolute', top: 0, left: 2, right: 2, bottom: 0, borderRadius: 16, backgroundColor: c.primarySoft, borderWidth: 1, borderColor: c.line }} />
             {/* position: relative keeps the icon and label painted above the (positioned) tile */}
             <View style={{ position: 'relative' }}><Icon color={c.primaryText} size={27} strokeWidth={2} /></View>
-            <T v="label" numberOfLines={1} style={{ position: 'relative', color: on ? c.primaryText : c.ink }}>{label}</T>
+            <T v="label" style={{ position: 'relative', textAlign: 'center', color: on ? c.primaryText : c.ink }}>{label}</T>
           </Tap>
         );
       })}
