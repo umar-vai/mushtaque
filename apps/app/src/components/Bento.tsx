@@ -170,7 +170,7 @@ export function PageHero({ title, subtitle, Icon, right }: { title: string; subt
         <View aria-hidden style={{ flexDirection: 'row', alignItems: 'center', width: '70%', maxWidth: 260 }}>
           <View style={{ flex: 1, height: 1, backgroundColor: c.gold, opacity: 0.78 }} />
           <View style={{ width: 6, height: 6, transform: [{ rotate: '45deg' }], backgroundColor: c.gold, marginHorizontal: 4 }} />
-          <View style={{ flex: 1, height: 1, backgroundColor: c.primaryText, opacity: 0.45 }} />
+          <View style={{ flex: 1, height: 1, backgroundColor: c.gold, opacity: 0.78 }} />
         </View>
         {subtitle ? <T v="meta" tone="ink2">{subtitle}</T> : null}
       </View>
