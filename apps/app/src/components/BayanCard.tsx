@@ -1,4 +1,4 @@
-import { Image, Pressable, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { Headphones, Play, Video } from '@/components/icons';
 import type { Bayan } from '@drmushtaque/shared';
 import { cardShadow, radius } from '@drmushtaque/ui';
@@ -41,28 +41,27 @@ export function BayanCard({ b }: { b: Bayan }) {
  * The whole row opens the player. Only real data is shown: no view counts or invented durations.
  */
 export function LectureRow({ b, active }: { b: Bayan; active?: boolean }) {
-  const { c, fs, isDark } = useTheme();
+  const { c, fs } = useTheme();
   const date = b.recordedAt || b.publishedAt ? bnDate(new Date(b.recordedAt ?? b.publishedAt), { weekday: false }) : '';
   const KindIcon = b.kind === 'audio' ? Headphones : Video;
   return (
     <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`${b.kind === 'audio' ? 'অডিও' : 'ভিডিও'} বয়ান প্লে করুন: ${b.title}`} scaleTo={0.98}
-      style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, paddingRight: 12, borderRadius: radius.lg, backgroundColor: active ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: active ? c.primary : isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
-      <Atmosphere variant="sage" opacity={0.74} />
-      <View style={{ width: 88, borderRadius: radius.md, overflow: 'hidden' }}>
+      style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, paddingRight: 12, minHeight: 72, borderRadius: radius.lg, backgroundColor: active ? c.primarySoft : c.sageSoft, borderWidth: 1, borderColor: active ? c.primary : c.line }, cardShadow]}>
+      <View style={{ width: 92, borderRadius: radius.inner, overflow: 'hidden' }}>
         <Poster>
           {b.youtubeId ? <Image source={{ uri: ytThumb(b.youtubeId) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
         </Poster>
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
+      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <T v="cardTitle">{b.title}</T>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <KindIcon color={c.primaryText} size={fs(0.95)} strokeWidth={1.75} />
           <T v="meta" tone="ink2">{b.kind === 'audio' ? 'অডিও বয়ান' : 'ভিডিও বয়ান'}</T>
           {b.durationSec ? <T v="meta" tone="ink2">· {durationBn(b.durationSec)}</T> : null}
         </View>
-        {date || b.place ? <T v="meta" tone="muted" numberOfLines={1}>{[date, b.place].filter(Boolean).join(' · ')}</T> : null}
+        {date || b.place ? <T v="meta" tone="muted" numberOfLines={2}>{[date, b.place].filter(Boolean).join(' · ')}</T> : null}
       </View>
-      <View aria-hidden style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
+      <View aria-hidden style={{ width: 40, height: 40, borderRadius: radius.full, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
         <Play color={c.primaryText} fill={c.primaryText} size={18} style={{ marginLeft: 2 }} />
       </View>
     </PressLink>
@@ -71,12 +70,11 @@ export function LectureRow({ b, active }: { b: Bayan; active?: boolean }) {
 
 /** Deep green "featured" card at the top of the বয়ান library: the newest bayan. */
 export function FeaturedBayan({ b, label }: { b: Bayan; label: string }) {
-  const { c, fs, isDark } = useTheme();
+  const { c, fs } = useTheme();
   return (
     <PressLink href={{ pathname: '/bayan/[id]', params: { id: String(b.id) } }} accessibilityLabel={`${label}: ${b.title}`} scaleTo={0.98}
-      style={[{ flexDirection: 'row', alignItems: 'center', gap: 16, padding: 18, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: isDark ? c.heroDeep : c.surface, minHeight: 100, overflow: 'hidden' }, cardShadow]}>
+      style={[{ flexDirection: 'row', alignItems: 'center', gap: 16, padding: 18, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, minHeight: 100, overflow: 'hidden' }, cardShadow]}>
       <Atmosphere variant="hero" />
-      <Domes color={c.onHero} height={48} style={{ left: 0, right: undefined }} />
       <Domes color={c.onHero} height={48} />
       <View aria-hidden style={{ paddingRight: 16, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.35)' }}>
         <Play color={c.onHero} fill={c.onHero} size={fs(2.4)} />

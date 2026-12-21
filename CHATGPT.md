@@ -70,3 +70,15 @@ Append a dated entry for each delivered task. Include the request, what changed 
 
 - Set Noto Sans Bengali as the initial font and change the default light palette to white and green, including the web boot screen and app background.
 - Keep saved font and theme selections and apply the selected font to book-cover lettering.
+
+### 2026-12-22 (Claude): design audit and retouch against Emil Kowalski's skills
+
+- Request: audit the whole web and mobile design against https://github.com/emilkowalski/skills and retouch it; keep the structure.
+- Fixed: bayan rows clipped at the right edge on phones, "ডাউনলোড" overflowing its button, a truncated weekday,
+  a "সব দেখুন" control that did nothing, duplicate text-size buttons on desktop, and tab labels overlapping at the largest text size.
+- Changed: faster motion with one ease-out and no bounce, no tab animation, hover/focus feedback, quieter card borders and
+  shadows, one shared `SearchField`, inputs of at least 16px, a mobile-web baseline in `public/index.html`. Rules are in `docs/design-system.md`.
+- Unchanged: routes, API, database, content, sign-in, admin features. No new dependency.
+- Checked in a browser at 375px and 1280px, light and dark, and at the largest text size, with local fixtures (never sent to
+  production). Not checked: a real phone, a screen reader. Check results are in the PR.
+- Not merged: merging deploys to production, so the PR waits for the owner's review.

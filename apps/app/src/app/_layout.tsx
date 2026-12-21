@@ -31,8 +31,10 @@ function Shell() {
     if (Platform.OS !== 'web') { SystemUI.setBackgroundColorAsync(c.bg).catch(() => {}); return; }
     document.documentElement.style.backgroundColor = c.bg;
     document.body.style.backgroundColor = c.bg;
+    document.documentElement.style.setProperty('--focus', c.primaryText);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c.bg);
-  }, [c]);
+  }, [c, isDark]);
   return (
     <NavigationTheme value={navigation}>
       <StatusBar style={isDark ? 'light' : 'dark'} />

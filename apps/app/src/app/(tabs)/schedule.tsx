@@ -11,7 +11,7 @@ import { ScheduleCard } from '@/components/ScheduleCard';
 import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
 import { T } from '@/components/T';
-import { Enter, Tap } from '@/components/Motion';
+import { Enter, Tap, Turn } from '@/components/Motion';
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 const startOfWeek = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
@@ -44,7 +44,7 @@ function WeekStrip({ days, dates, selected, onSelect }: { days: Set<string>; dat
         <Tap accessibilityRole="button" aria-expanded={monthsOpen} accessibilityLabel="মাস বাছুন" onPress={() => setMonthsOpen(!monthsOpen)} style={{ flex: 1, minWidth: 0, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <CalendarDays color={c.primaryText} size={23} strokeWidth={2} />
           <T v="cardTitle" style={{ flexShrink: 1 }}>{monthLabel(week[3])}</T>
-          <ChevronDown color={c.primaryText} size={15} />
+          <Turn open={monthsOpen}><ChevronDown color={c.primaryText} size={18} /></Turn>
         </Tap>
         {arrow('আগের সপ্তাহ', -1, ChevronLeft)}
         {arrow('পরের সপ্তাহ', 1, ChevronRight)}
@@ -53,7 +53,7 @@ function WeekStrip({ days, dates, selected, onSelect }: { days: Set<string>; dat
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {[...months].map(([label, date]) => (
             <Tap key={label} accessibilityRole="button" onPress={() => { setStart(startOfWeek(date)); setMonthsOpen(false); onSelect(null); }}
-              style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 10, borderRadius: radius.md, backgroundColor: c.surface }}>
+              style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, borderRadius: radius.inner, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }}>
               <T v="label">{label}</T>
             </Tap>
           ))}
@@ -70,9 +70,9 @@ function WeekStrip({ days, dates, selected, onSelect }: { days: Set<string>; dat
             <Tap key={k} accessibilityRole="button" aria-pressed={on}
               accessibilityLabel={`${BN_WEEKDAYS[d.getDay()]} ${bn(d.getDate())} ${BN_MONTHS[d.getMonth()]}${has ? ', মজলিস আছে' : ''}`}
               onPress={() => onSelect(on ? null : k)}
-              style={{ flex: 1, minWidth: 0, minHeight: 58, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingVertical: 6,
+              style={{ flex: 1, minWidth: 0, minHeight: 58, borderRadius: radius.inner, alignItems: 'center', justifyContent: 'center', paddingVertical: 6,
                 backgroundColor: highlighted ? c.hero : c.surface, borderWidth: 1, borderColor: c.line }}>
-              <T v="label" numberOfLines={1} style={{ color: fg, fontSize: Math.min(fs(0.72), 15) }}>{['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহস্পতি', 'শুক্র', 'শনি'][d.getDay()]}</T>
+              <T v="label" numberOfLines={1} style={{ color: fg, fontSize: Math.min(fs(0.72), 15) }}>{['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'][d.getDay()]}</T>
               <T v="cardTitle" style={{ color: fg }}>{bn(d.getDate())}</T>
               <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: has ? (highlighted ? c.onHero : c.primary) : 'transparent' }} />
             </Tap>
@@ -96,12 +96,12 @@ export default function Schedule() {
 
   return (
     <Screen maxWidth={920} header={<GlobalHeader />} contentStyle={{ gap: 10 }}>
-      <PageHero title="সফরসূচি ও মজলিস" subtitle="দেশ-বিদেশের সফর, ওয়াজ ও মজলিসের সময়সূচি" Icon={CalendarDays} />
+      <PageHero title="সফরসূচি ও মজলিস" subtitle="দেশ-বিদেশের সফর, ওয়াজ ও মজলিসের সময়সূচি" Icon={CalendarDays} flush />
       {/* Next majlis, deep green. */}
       <View style={[{ padding: 18, gap: 8, borderRadius: radius.xl, backgroundColor: c.hero, borderWidth: 1, borderColor: c.heroDeep, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="hero" />
         <Domes color={c.onHero} height={76} />
-        <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.cream, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 4 }}>
+        <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.cream, borderRadius: radius.full, paddingHorizontal: 14, paddingVertical: 4 }}>
           <CalendarDays color={c.primaryText} size={fs(1.1)} strokeWidth={1.75} />
           <T v="bodyMedium" style={{ color: c.ink }}>পরবর্তী মজলিস</T>
         </View>
@@ -121,12 +121,12 @@ export default function Schedule() {
 
       <WeekStrip days={days} dates={dates} selected={day} onSelect={setDay} />
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 }}>
         <View style={{ flex: 1 }}><SectionTitle first>আসন্ন সফরসূচি ও মজলিস</SectionTitle></View>
-        <Tap accessibilityRole="button" onPress={() => setDay(null)}
-          style={{ minHeight: minTapTarget, paddingHorizontal: 10, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 4, borderRadius: radius.full, backgroundColor: c.primarySoft }}>
+        {day ? <Tap accessibilityRole="button" onPress={() => setDay(null)}
+          style={{ minHeight: minTapTarget, paddingHorizontal: 14, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 4, borderRadius: radius.full, backgroundColor: c.primarySoft }}>
           <T v="label" tone="primary">সব দেখুন</T><ChevronRight color={c.primaryText} size={16} />
-        </Tap>
+        </Tap> : null}
       </View>
       {!loading && !shown.length ? (day ? <Empty title="এই দিনে কোনো মজলিস নেই" /> : <Empty title="নতুন সফরসূচি শীঘ্রই" body="তারিখ নির্ধারিত হলে এখানে জানানো হবে।" />) : null}
       <View style={{ gap: 12 }}>{shown.map((e, i) => <Enter key={e.id} index={i}><ScheduleCard e={e} highlight={e.id === next?.id} /></Enter>)}</View>

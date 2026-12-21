@@ -5,7 +5,7 @@ import type { ScheduleEvent } from '@drmushtaque/shared';
 import { cardShadow, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BN_MONTHS, BN_WEEKDAYS, bn, bnDate, bnTime } from '@/lib/bn';
-import { Tap } from './Motion';
+import { Tap, Turn } from './Motion';
 import { T } from './T';
 import { Atmosphere, Domes } from './Bento';
 
@@ -15,7 +15,7 @@ import { Atmosphere, Domes } from './Bento';
  */
 export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: boolean }) {
   const { c, fs, scale } = useTheme();
-  const stacked = useWindowDimensions().width < 365 || scale >= 1.3;
+  const stacked = useWindowDimensions().width < 480 || scale >= 1.3;
   const [expanded, setExpanded] = useState(false);
   const d = new Date(e.startsAt);
   const time = e.endsAt ? `${bnTime(d)} – ${bnTime(new Date(e.endsAt))}` : bnTime(d);
@@ -24,8 +24,7 @@ export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: b
   return (
     <View>
       <View
-        style={[{ flexDirection: 'row', borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.surface, overflow: 'hidden' }, cardShadow]}>
-        <Atmosphere variant="sage" />
+        style={[{ flexDirection: 'row', borderRadius: radius.lg, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
         <View style={{ width: 76, alignItems: 'center', justifyContent: 'center', paddingVertical: 9, paddingHorizontal: 6, overflow: 'hidden', backgroundColor: highlight ? c.hero : c.cream }}>
           <Atmosphere variant={highlight ? 'hero' : 'cream'} />
           {highlight ? <Domes color={c.onHero} height={36} /> : null}
@@ -34,7 +33,7 @@ export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: b
           <T v="label" style={{ color: blockFg, textAlign: 'center' }}>{BN_MONTHS[d.getMonth()]}</T>
           <T v="label" style={{ color: blockFg, opacity: 0.85 }}>{bn(d.getFullYear())}</T>
         </View>
-        <View style={{ flex: 1, flexDirection: stacked ? 'column' : 'row', alignItems: stacked ? 'stretch' : 'center', gap: 4, padding: 8 }}>
+        <View style={{ flex: 1, flexDirection: stacked ? 'column' : 'row', alignItems: stacked ? 'stretch' : 'center', gap: 8, padding: 12 }}>
           <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
               <Landmark {...icon} />
@@ -50,16 +49,16 @@ export function ScheduleCard({ e, highlight }: { e: ScheduleEvent; highlight?: b
             </View>
           </View>
           <Tap accessibilityRole="button" aria-expanded={expanded} accessibilityLabel={`বিস্তারিত: ${e.title}`} onPress={() => setExpanded(!expanded)}
-            style={{ minHeight: 48, alignSelf: stacked ? 'flex-end' : 'center', justifyContent: 'center' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 7, paddingVertical: 3, borderRadius: radius.full, backgroundColor: c.primary }}>
-              <T v="label" tone="onPrimary">{expanded ? 'সংক্ষিপ্ত করুন' : 'বিস্তারিত'}</T>
-              <ChevronDown size={14} color={c.onPrimary} />
+            style={{ minHeight: 48, marginVertical: stacked ? -6 : 0, alignSelf: stacked ? 'flex-end' : 'center', justifyContent: 'center' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 12, paddingRight: 9, paddingVertical: 6, borderRadius: radius.full, backgroundColor: c.primarySoft }}>
+              <T v="label" tone="primary">{expanded ? 'সংক্ষিপ্ত করুন' : 'বিস্তারিত'}</T>
+              <Turn open={expanded}><ChevronDown size={16} color={c.primaryText} /></Turn>
             </View>
           </Tap>
         </View>
       </View>
       {expanded ? (
-        <View style={{ padding: 12, gap: 3, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: radius.md, marginTop: 4 }}>
+        <View style={{ padding: 16, gap: 4, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: radius.md, marginTop: 6 }}>
           <T v="cardTitle">{e.title}</T>
           <T v="meta">{bnDate(d)} · {time}</T>
           <T v="meta">{e.place}</T>

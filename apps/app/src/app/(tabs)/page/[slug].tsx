@@ -20,7 +20,7 @@ export default function PageScreen() {
   const { data, error } = useApi<PageResponse>(`/pages/${encodeURIComponent(slug)}`);
   const category = useApi<{ items: Category[] }>('/categories').data?.items.find(x => x.slug === slug);
   return (
-    <Screen header={<AppBar title={data?.title ?? ''} back />}>
+    <Screen maxWidth={700} header={<AppBar title={data?.title ?? ''} back />}>
       {data ? <Html html={data.body} /> : error ? <Empty title="পেজটি পাওয়া যায়নি" body="হয়তো সরিয়ে নেওয়া হয়েছে।" /> : <Loading />}
       {data && category ? <TopicArticles categoryId={category.id} /> : null}
     </Screen>

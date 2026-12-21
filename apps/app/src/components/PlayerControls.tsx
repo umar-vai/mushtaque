@@ -16,12 +16,9 @@ export function SpeedButton({ rate, onRate }: { rate: number; onRate: (rate: num
   const next = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length] ?? 1;
   return (
     <Tap accessibilityRole="button" accessibilityLabel={`গতি ${bn(rate)} গুণ, বদলাতে চাপুন`} onPress={() => onRate(next)}
-      style={[{ flex: 1, minHeight: 52, borderRadius: radius.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 7, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line2 }, cardShadow]}>
-      <Gauge color={c.ink} size={fs(1.3)} strokeWidth={1.75} />
-      <View>
-        <T v="label" style={{ fontVariant: ['tabular-nums'] }}>{bn(Number.isInteger(rate) ? rate.toFixed(1) : String(rate))}×</T>
-        <T v="label" tone="ink2">গতি</T>
-      </View>
+      style={{ flex: 1, minHeight: 52, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 8, backgroundColor: c.sageSoft, borderWidth: 1, borderColor: c.line2 }}>
+      <Gauge color={c.ink} size={fs(1.2)} strokeWidth={1.75} />
+      <T v="label" style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>গতি {bn(Number.isInteger(rate) ? rate.toFixed(1) : String(rate))}×</T>
     </Tap>
   );
 }
@@ -40,7 +37,7 @@ export function PlayerControls({ playing, position, duration, onToggle, onSeek, 
   const seek = (s: number) => onSeek(Math.max(0, Math.min(duration || s, s)));
   const round = (label: string, onPress: (() => void) | undefined, icon: React.ReactNode, secondary = false) => (
     <Tap accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
-      style={[{ width: 48, height: 48, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: secondary ? 'transparent' : c.sageSoft, borderWidth: secondary ? 0 : 1, borderColor: c.line, opacity: onPress ? 1 : 0.35 }, !secondary && cardShadow]}>
+      style={[{ width: 48, height: 48, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center', backgroundColor: secondary ? 'transparent' : c.sageSoft, borderWidth: secondary ? 0 : 1, borderColor: c.line, opacity: onPress ? 1 : 0.35 }, !secondary && cardShadow]}>
       {icon}
     </Tap>
   );
@@ -60,16 +57,16 @@ export function PlayerControls({ playing, position, duration, onToggle, onSeek, 
         <T v="meta" tone="ink2" style={{ fontVariant: ['tabular-nums'] }}>{durationBn(Math.floor(duration))}</T>
       </View>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, marginVertical: 6, flexWrap: 'wrap' }}>
-        {round('১০ সেকেন্ড পিছনে', () => seek(position - 10), <RotateCcw color={c.ink2} size={18} strokeWidth={1.75} />, true)}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, marginVertical: 10, flexWrap: 'wrap' }}>
+        {round('১০ সেকেন্ড পিছনে', () => seek(position - 10), <RotateCcw color={c.ink2} size={24} strokeWidth={1.75} />, true)}
         {round('আগের বয়ান', onPrev, <SkipBack color={c.primaryText} fill={c.primaryText} size={22} />)}
         <Tap accessibilityRole="button" accessibilityLabel={playing ? 'পজ' : 'প্লে'} onPress={onToggle}
-          style={[{ width: 57, height: 57, borderRadius: 29, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 2, overflow: 'hidden' }, cardShadow]}>
+          style={[{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginHorizontal: 4, overflow: 'hidden' }, cardShadow]}>
           <Atmosphere variant="hero" />
           <View>{playing ? <Pause color={c.onHero} fill={c.onHero} size={32} /> : <Play color={c.onHero} fill={c.onHero} size={32} style={{ marginLeft: 4 }} />}</View>
         </Tap>
         {round('পরের বয়ান', onNext, <SkipForward color={c.primaryText} fill={c.primaryText} size={22} />)}
-        {round('১০ সেকেন্ড সামনে', () => seek(position + 10), <RotateCw color={c.ink2} size={18} strokeWidth={1.75} />, true)}
+        {round('১০ সেকেন্ড সামনে', () => seek(position + 10), <RotateCw color={c.ink2} size={24} strokeWidth={1.75} />, true)}
       </View>
     </View>
   );

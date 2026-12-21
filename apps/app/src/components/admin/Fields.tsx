@@ -4,6 +4,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { T } from '@/components/T';
 import { Chip } from '@/components/Button';
 import type { Field } from '@/lib/adminConfig';
+import { inputSize } from '@/components/SearchField';
 import { FileField } from './FileField';
 import { YouTubeField } from './YouTubeField';
 
@@ -18,7 +19,7 @@ export function Input({ multiline, arabic, style, ...rest }: TextInputProps & { 
       style={[{
         minHeight: multiline ? 140 : minTapTarget + 4, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.md,
         borderWidth: 1, borderColor: c.line2, backgroundColor: c.paper, color: c.ink,
-        fontFamily: arabic ? fonts.arabic : f.body, fontSize: fs(arabic ? 1.4 : 1), lineHeight: fs(arabic ? 2.2 : 1.6),
+        fontFamily: arabic ? fonts.arabic : f.body, fontSize: inputSize(fs(arabic ? 1.4 : 1)), lineHeight: fs(arabic ? 2.2 : 1.6),
         writingDirection: arabic ? 'rtl' : 'ltr', textAlign: arabic ? 'right' : 'left',
       }, style]}
     />

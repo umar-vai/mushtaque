@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { BookOpen, Layers, Search } from '@/components/icons';
-import { desktopBreakpoint, radius } from '@drmushtaque/ui';
+import { BookOpen, Layers } from '@/components/icons';
+import { bento, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApi, type BooksResponse } from '@/lib/api';
 import { useLastRead } from '@/lib/reading';
@@ -13,6 +13,7 @@ import { BookCover } from '@/components/BookCover';
 import { Button, Chip } from '@/components/Button';
 import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
+import { SearchField } from '@/components/SearchField';
 import { T } from '@/components/T';
 import { PressLink } from '@/components/PressLink';
 import { Enter, Placeholder } from '@/components/Motion';
@@ -25,14 +26,14 @@ const mb = (bytes: number) => (bytes ? `${bn((bytes / 1e6).toFixed(bytes > 1e7 ?
 function ChipRow({ wrap, children }: { wrap: boolean; children: ReactNode }) {
   if (wrap) return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>{children}</View>;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -16 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -bento.pad }} contentContainerStyle={{ gap: 8, paddingHorizontal: bento.pad }}>
       {children}
     </ScrollView>
   );
 }
 
 export default function Library() {
-  const { c, fs, f, scale } = useTheme();
+  const { c, fs, scale } = useTheme();
   const { width } = useWindowDimensions();
   const standardColumns = width >= desktopBreakpoint ? 6 : width >= 600 ? 4 : 3;
   const cols = scale >= 1.4 ? standardColumns - 1 : standardColumns;
@@ -60,11 +61,7 @@ export default function Library() {
   return (
     <Screen maxWidth={1100} header={<GlobalHeader />}>
       <PageHero title="গ্রন্থাবলি" subtitle={books.length ? `লাইব্রেরি · ${bn(books.length)}টি পিডিএফ কিতাব` : 'লাইব্রেরি · পিডিএফ কিতাব'} Icon={Layers} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderColor: c.line2, borderRadius: radius.xl, paddingHorizontal: 16, backgroundColor: c.surface }}>
-        <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
-        <TextInput value={q} onChangeText={setQ} placeholder="কিতাবের নাম দিয়ে সার্চ করুন" placeholderTextColor={c.muted} accessibilityLabel="কিতাবের নাম দিয়ে সার্চ করুন"
-          style={{ flex: 1, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 48, outlineStyle: 'none' } as never} />
-      </View>
+      <SearchField label="কিতাবের নাম দিয়ে সার্চ করুন" value={q} onChangeText={setQ} placeholder="কিতাবের নাম দিয়ে সার্চ করুন" />
       {cats.length || savedCount ? <ChipRow wrap={width >= desktopBreakpoint}>
         <Chip label="সব" selected={!cat && !onPhone} onPress={() => { setCat(null); setOnPhone(false); }} />
         {savedCount ? <Chip label={`ফোনে রাখা (${bn(savedCount)})`} selected={onPhone} onPress={() => { setOnPhone(!onPhone); setCat(null); }} /> : null}

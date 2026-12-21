@@ -46,24 +46,35 @@ Numbers, dates and times are shown in Bangla numerals (`lib/bn.ts`); dates show 
 ## Components (`apps/app/src/components`)
 `T` (text variants/tones), `Atmosphere` (theme-aware layered SVG gradients), `Pattern` (fading girih lattice),
 `Domes` (mosque/mihrab line art), `SectionTitle` (star + gold hairline), `Frame` (double gold rule), `Button`/`Chip`,
-`AppBar`, `Screen`, `PrayerStrip`, `ScheduleCard`, `Poster`, `BayanCard`, `BookCover`, `AmalSummary`, `Empty`,
+`SearchField`, `AppBar`, `Screen`, `PrayerStrip`, `ScheduleCard`, `Poster`, `BayanCard`, `BookCover`, `AmalSummary`, `Empty`,
 `Html` (sanitized subset renderer), `YouTubePlayer` (branded frame, YouTube attribution kept), `PdfView`.
 
 ## Motion (`components/Motion.tsx`, tokens `motion` in `packages/ui`)
-The app should feel alive, never busy, and never slower. Like turning a page: short, soft landing, then still.
+Audited 2026-12-22 against Emil Kowalski's design-engineering skills (https://github.com/emilkowalski/skills).
+Motion explains a change or answers a touch; otherwise there is none.
+- **Values:** `fast` 140ms (press), `base` 200ms (entering), `slow` 280ms (longest allowed), one strong ease-out
+  `cubic-bezier(0.23, 1, 0.32, 1)`. Never ease-in, never a bounce.
+- **Seen many times a day = no animation:** tab switches, selected chips, day selection and the zikr number change at once.
 - **Cheap only:** animate opacity and transform. Web uses CSS keyframes/transitions (no JS per frame);
   phones use `Animated` with the native driver. No animation library (no extra bundle).
-- **Only while the app opens:** `Enter` (rise/fade/scale/drawX) animates the first screen; after that, pages change
-  instantly (no re-entrance, no blank frame). Nothing loops except `Placeholder` and the optional background effect.
+- **Only while the app opens:** `Enter` animates the first screen; after that, pages change instantly
+  (no re-entrance, no blank frame). Nothing loops except `Placeholder` and the optional background effect.
+- **Feedback:** `Tap` (drop-in Pressable) sinks to 0.97 on press, and shades slightly on hover only where there is a real
+  pointer. `Turn` rotates an expand chevron. Light haptic per zikr count on phones, success haptic at the target.
 - **Background effects** (`components/Effects`): জোনাকি, পাখি, পাতা, তারা. Off by default, chosen by the reader in
   Settings, never take touches, stop for reduced motion.
-- **Feedback:** `Tap` (drop-in Pressable) sinks to 0.97 on press and springs back; `Toggle` grows selection marks
-  (tab pill, active row); `Pop` bounces the zikr count; the zikr ring glides; light haptic per count on phones,
-  success haptic when the target is reached.
-- **Signature:** section hairlines draw outward from the gold stars; the prayer strip has a gold thread filling
-  from the previous prayer to the next.
-- **Reduced motion:** every primitive is a no-op when the OS asks for reduced motion (`useReducedMotion`).
+- **Reduced motion:** movement is dropped, a short fade stays (`useReducedMotion`).
 - Use the primitives — never hand-roll `Animated` in screens. No parallax, no bouncing icons, no infinite pulses.
+
+## Surfaces, spacing and controls
+- Cards: 1px `line` border + the soft two-layer `cardShadow`. No white inner border, no accent strip on one side.
+- `bento.gap`/`gapWide` between cards, `bento.pad` inside; an element nested in a card uses `radius.inner` so corners stay concentric.
+- Flat fills for rows and chips; the `Atmosphere` gradient is for title and featured cards only.
+- `SearchField` is the one search box (visible focus border). Every text input uses `inputSize()` (never below 16px, or iOS zooms in).
+- Numbers that change (time, counter) use tabular figures. Long-form pages are at most 700px wide.
+- Text must survive ×1.6 at 375px: stack a row into a column rather than squeezing it; tab labels are capped to their tab.
+- Mobile web baseline is in `apps/app/public/index.html`: touch-action, overscroll, no text selection on controls,
+  keyboard resizing, and one `:focus-visible` ring (`--focus`, set from the theme).
 
 ## Visual restraint (avoid "AI slop")
 Avoid loud multi-colour gradients, glassmorphism, neon/glow effects, emoji as icons, purple/blue SaaS palettes,

@@ -53,7 +53,7 @@ export default function BayanPlayer() {
 }
 
 function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
-  const { c, fs, isDark } = useTheme();
+  const { c, fs, scale } = useTheme();
   const yt = useRef<YTHandle>(null);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
@@ -90,13 +90,13 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
   const save = <SaveButton kind="bayan" refId={String(b.id)} title={b.title} short />;
   const download = audioUrl ? (
     <View style={{ flex: 1 }}>
-      <Button kind="secondary" label="ডাউনলোড" icon={<Download {...icon} />}
+      <Button kind="secondary" compact label="ডাউনলোড" icon={<Download {...icon} />}
         onPress={() => (Platform.OS === 'web' ? window.open(audioUrl, '_blank') : Linking.openURL(audioUrl))} />
     </View>
   ) : null;
   const title = (
     <View style={{ flex: 1, gap: 6 }}>
-      <T v="appTitle" accessibilityRole="header" style={{ fontSize: fs(1.6), lineHeight: fs(2) }}>{b.title}</T>
+      <T v="appTitle" accessibilityRole="header" style={{ fontSize: fs(1.45), lineHeight: fs(1.95) }}>{b.title}</T>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         {b.kind === 'audio' ? <Headphones color={c.primaryText} size={fs(1)} strokeWidth={1.75} /> : <Video color={c.primaryText} size={fs(1)} strokeWidth={1.75} />}
         <Pill label={b.kind === 'audio' ? 'অডিও বয়ান' : 'ভিডিও বয়ান'} bg={c.primarySoft} fg={c.primaryText} />
@@ -106,20 +106,20 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
 
   return (
     <Screen header={<GlobalHeader />}>
-      <View style={[{ padding: 12, gap: 8, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
+      <View style={[{ padding: 14, gap: 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
         <Atmosphere variant="sage" />
         <Pattern size={134} corner="tr" opacity={0.32} panel />
         {b.kind === 'audio' ? (
           <>
-            <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><AudioCover />{title}</View>
+            <View style={{ flexDirection: scale >= 1.3 ? 'column' : 'row', gap: 14, alignItems: scale >= 1.3 ? 'stretch' : 'center' }}><AudioCover />{title}</View>
             <AudioBayan key={b.id} b={b} onPrev={onPrev} onNext={onNext} actions={<>{download}{save}</>} />
           </>
         ) : (
           <>
-            <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
+            <View style={{ borderRadius: radius.inner, overflow: 'hidden' }}>
               <Poster>{b.youtubeId ? <YouTubePlayer ref={yt} videoId={b.youtubeId} rate={rate} onPlayingChange={setPlaying} /> : null}</Poster>
             </View>
-            <T v="label" tone="muted" style={{ marginTop: -6 }}>ইউটিউব থেকে প্লে হচ্ছে</T>
+            <T v="label" tone="muted" style={{ marginTop: -4 }}>ইউটিউব থেকে প্লে হচ্ছে</T>
             {title}
             <View>
               <PlayerControls playing={playing} position={pos} duration={dur || b.durationSec || 0}
@@ -130,7 +130,7 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
           </>
         )}
       </View>
-      <View style={{ flexDirection: 'row', gap: 6, marginVertical: 8 }}>
+      <View style={{ flexDirection: 'row', gap: 6, marginVertical: 12 }}>
         {([
           ['summary', 'সারাংশ', BookText], ['notes', 'নোট', Pencil], ['related', 'সম্পর্কিত', Layers],
         ] as const).map(([id, label, Icon]) => (
@@ -141,7 +141,7 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
         ))}
       </View>
       {tab !== 'related' ? (
-        <View style={[{ padding: 13, gap: 5, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }, cardShadow]}>
+        <View style={[{ padding: 16, gap: 8, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }, cardShadow]}>
           {tab === 'notes' ? <BayanNotes key={b.id} id={b.id} /> : (
             <>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -150,7 +150,7 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
               {summary.length ? summary.map((line, index) => (
                 <View key={index} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
                   <View style={{ width: 7, height: 7, marginTop: 9, borderRadius: 4, backgroundColor: c.primary }} />
-                  <T v="meta" style={{ flex: 1 }}>{line}</T>
+                  <T style={{ flex: 1 }}>{line}</T>
                 </View>
               )) : <T v="meta" tone="muted">এই বয়ানের সারাংশ এখনও যোগ করা হয়নি।</T>}
             </>
@@ -166,7 +166,7 @@ function BayanPlayback({ b, list }: { b: Bayan; list: Bayan[] }) {
               <ChevronRight color={c.primaryText} size={fs(1.1)} strokeWidth={1.75} />
             </PressLink>
           </View>
-          <View style={{ gap: 6 }}>{related.map(x => <LectureRow key={x.id} b={x} />)}</View>
+          <View style={{ gap: 10 }}>{related.map(x => <LectureRow key={x.id} b={x} />)}</View>
           {!related.length ? <T v="meta" tone="muted">সম্পর্কিত বয়ান এখনও নেই।</T> : null}
         </>
       ) : null}

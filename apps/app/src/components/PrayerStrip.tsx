@@ -25,7 +25,7 @@ export function PrayerStrip() {
           return (
             <View key={p.key} accessibilityLabel={`${p.name} ${bnTime(p.time)}`}
               style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderLeftWidth: i ? 1 : 0, borderLeftColor: c.line }}>
-              {on ? <Enter variant="fade" duration={500} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.primary }} /> : null}
+              {on ? <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.primary }} /> : null}
               <T v="meta" style={{ color: on ? c.onPrimary : c.ink2 }}>{p.name}</T>
               <T v="bodyMedium" style={{ fontSize: fs(1.11), color: on ? c.onPrimary : c.ink, fontVariant: ['tabular-nums'] }}>{bnTime(p.time)}</T>
             </View>

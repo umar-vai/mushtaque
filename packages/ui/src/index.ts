@@ -96,11 +96,12 @@ export const lineHeight = { tight: 1.34, normal: 1.62, relaxed: 1.78, arabic: 1.
 export const textScale = { min: 0.85, max: 1.6, step: 0.05, jump: 0.15 } as const;
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 10: 40, 12: 48 } as const;
-export const radius = { sm: 4, md: 16, lg: 20, xl: 24, pill: 18, full: 999 } as const;
+/** `inner` is for things inside a padded card (outer radius minus the padding), so the corners stay concentric. */
+export const radius = { sm: 4, inner: 12, md: 16, lg: 20, xl: 24, pill: 18, full: 999 } as const;
 /** Bento grid spacing (home dashboard and card lists). */
-export const bento = { gap: 12, pad: 16, padWide: 32, maxWidth: 1180 } as const;
-/** A soft paper lift: broad, low-opacity shadow rather than a hard floating-card edge. */
-export const cardShadow = { shadowColor: '#102719', shadowOpacity: 0.14, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, elevation: 2 } as const;
+export const bento = { gap: 10, gapWide: 12, pad: 14, padWide: 32, maxWidth: 1180 } as const;
+/** A soft paper lift: a tight contact shadow plus a broad faint one. The card's edge is its `line` border. */
+export const cardShadow = { boxShadow: '0 1px 2px rgba(16,39,25,0.07), 0 4px 12px rgba(16,39,25,0.05)' } as const;
 export const minTapTarget = 48;
 /** Width at which the web layout switches from bottom tabs to a top navigation bar. */
 export const desktopBreakpoint = 1024;
@@ -110,14 +111,14 @@ export const desktopBreakpoint = 1024;
  * CSS on web, native driver on phones). Everything is skipped when the user asks for reduced motion.
  */
 export const motion = {
-  fast: 160,      // press feedback, toggles
-  base: 220,      // things entering the screen
-  slow: 420,      // ornament lines drawing, progress
-  stagger: 30,    // delay between list items
+  fast: 140,      // press feedback, toggles
+  base: 200,      // things entering the screen
+  slow: 280,      // the prayer thread; nothing in the interface runs longer than 300ms
+  stagger: 40,    // delay between list items
   maxStagger: 5,  // items after this enter together (long lists never wait)
   rise: 8,        // px an entering item travels upward
   pressScale: 0.97,
-  /** CSS easing (web) matching Easing.bezier(0.2, 0.7, 0.2, 1) on native: fast start, soft landing. */
-  easeCss: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
-  ease: [0.2, 0.7, 0.2, 1] as const,
+  /** Strong ease-out (web and native): answers at once, lands softly. Never ease-in. */
+  easeCss: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  ease: [0.23, 1, 0.32, 1] as const,
 } as const;
