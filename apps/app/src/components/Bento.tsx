@@ -3,7 +3,7 @@ import { View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react
 import Svg, { Defs, LinearGradient, Mask, Path, Pattern as SvgPattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Href } from 'expo-router';
 import type { LucideIcon, LucideProps } from 'lucide-react-native';
-import { cardShadow, desktopBreakpoint, minTapTarget, radius } from '@drmushtaque/ui';
+import { bento, cardShadow, desktopBreakpoint, minTapTarget, radius } from '@drmushtaque/ui';
 import { Menu, Search } from '@/components/icons';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BrandMark } from './BrandMark';
@@ -36,7 +36,7 @@ export function Atmosphere({ variant = 'sage', opacity = 1 }: {
   const surface = variant === 'surface';
   const first = hero ? c.hero : cream ? c.surface : page ? c.bg : c.surface;
   const middle = hero ? c.hero : cream ? c.cream : page || surface ? c.surface : c.sageSoft;
-  const last = hero ? c.heroDeep : cream ? c.cream : page ? c.sageSoft : surface ? c.surface2 : c.sage;
+  const last = hero ? c.heroDeep : cream ? c.cream : page ? c.sageSoft : c.sageSoft;
   return (
     <View pointerEvents="none" aria-hidden style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity }}>
       <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -52,7 +52,7 @@ export function Atmosphere({ variant = 'sage', opacity = 1 }: {
             <Stop offset="100%" stopColor={hero ? c.onHero : c.surface} stopOpacity="0" />
           </RadialGradient>
           <RadialGradient id={washId} cx="100%" cy="100%" r="82%">
-            <Stop offset="0%" stopColor={hero ? c.heroDeep : c.primarySoft} stopOpacity={hero ? 0.3 : page ? 0.17 : 0.36} />
+            <Stop offset="0%" stopColor={hero ? c.heroDeep : c.primarySoft} stopOpacity={hero ? 0.3 : cream ? 0 : page ? 0.17 : 0.3} />
             <Stop offset="100%" stopColor={hero ? c.heroDeep : c.primarySoft} stopOpacity="0" />
           </RadialGradient>
         </Defs>
@@ -162,22 +162,22 @@ export function GlobalHeader() {
   );
 }
 
-/** Title card at the top of a section page: icon, title, a short gold rule and one line of description. */
-export function PageHero({ title, subtitle, Icon, right }: { title: string; subtitle?: string; Icon: LucideIcon; right?: ReactNode }) {
-  const { c, fs, isDark } = useTheme();
+/** Title card at the top of a section page: icon, then title, rule and description on one left edge. */
+export function PageHero({ title, subtitle, Icon, right, flush }: { title: string; subtitle?: string; Icon: LucideIcon; right?: ReactNode; /** The screen already spaces its children. */ flush?: boolean }) {
+  const { c, fs } = useTheme();
   return (
-    <View style={[{ paddingHorizontal: 16, paddingVertical: 10, gap: 3, minHeight: 76, marginBottom: 7, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: isDark ? c.line : c.surface, overflow: 'hidden' }, cardShadow]}>
+    <View style={[{ paddingHorizontal: 16, paddingVertical: 14, marginBottom: flush ? 0 : 12, borderRadius: radius.xl, backgroundColor: c.sage, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }, cardShadow]}>
       <Atmosphere variant="sage" />
       <Pattern size={130} corner="tr" opacity={0.34} panel />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View><Icon color={c.primaryText} size={34} strokeWidth={2} /></View>
-        <View style={{ flex: 1, gap: 3 }}>
+        <View style={{ flex: 1, gap: 4 }}>
           <T v="appTitle" accessibilityRole="header" style={{ fontSize: fs(1.4), lineHeight: fs(1.65) }}>{title}</T>
           <DiamondRule color={c.primaryText} />
+          {subtitle ? <T v="meta" tone="ink2">{subtitle}</T> : null}
         </View>
         {right}
       </View>
-      {subtitle ? <T v="meta" tone="ink2" style={{ marginLeft: 24, marginRight: 8, fontSize: fs(0.87), lineHeight: fs(1.17) }}>{subtitle}</T> : null}
     </View>
   );
 }
@@ -196,17 +196,12 @@ export function useTone(tone: BentoTone) {
   }
 }
 
-/** Small rounded label under a card title, between two tiny diamonds (as in the reference). */
-export function Pill({ label, bg, fg, plain }: { label: string; bg: string; fg: string; plain?: boolean }) {
+/** Small rounded label under a card title. */
+export function Pill({ label, bg, fg }: { label: string; bg: string; fg: string }) {
   const { fs } = useTheme();
-  const dot = <View aria-hidden style={{ width: 5, height: 5, transform: [{ rotate: '45deg' }], backgroundColor: fg, opacity: 0.6 }} />;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 }}>
-      {plain ? null : dot}
-      <View style={{ backgroundColor: bg, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 1, flexShrink: 1 }}>
-        <T v="label" style={{ color: fg, fontSize: fs(0.8) }}>{label}</T>
-      </View>
-      {plain ? null : dot}
+    <View style={{ backgroundColor: bg, borderRadius: radius.full, paddingHorizontal: 9, paddingVertical: 1, flexShrink: 1 }}>
+      <T v="label" style={{ color: fg, fontSize: fs(0.8) }}>{label}</T>
     </View>
   );
 }
@@ -214,13 +209,13 @@ export function Pill({ label, bg, fg, plain }: { label: string; bg: string; fg: 
 /**
  * One navigation card of the home dashboard. The whole card is the link.
  * layout `stack`: big icon above the label (the tall বয়ান card, the three small cards);
- * `row`: icon left of the label (everything else).
+ * `row`: icon left of the label, on one left edge so a column of cards scans straight down.
  */
 export function BentoCard({ href, label, sub, Icon, tone = 'ivory', layout = 'row', style, minHeight = 84, a11y }: {
   href: Href; label: string; sub?: string; Icon: React.ComponentType<LucideProps>; tone?: BentoTone; layout?: 'row' | 'stack';
   style?: StyleProp<ViewStyle>; minHeight?: number; a11y?: string;
 }) {
-  const { c, fs, isDark } = useTheme();
+  const { c, fs } = useTheme();
   const t = useTone(tone);
   const { width } = useWindowDimensions();
   const compact = width < 450;
@@ -229,9 +224,9 @@ export function BentoCard({ href, label, sub, Icon, tone = 'ivory', layout = 'ro
   return (
     <PressLink href={href} accessibilityLabel={a11y ?? (sub ? `${label}, ${sub}` : label)} scaleTo={0.97}
       style={[{
-        flex: 1, minHeight, borderRadius: radius.lg, backgroundColor: t.bg, borderWidth: 1, borderColor: isDark ? t.border : c.surface, overflow: 'hidden', minWidth: 0,
-        padding: layout === 'stack' ? 8 : 10, gap: layout === 'stack' ? 3 : compact ? 7 : 10,
-        flexDirection: layout === 'stack' ? 'column' : 'row', alignItems: 'center', justifyContent: 'center',
+        flex: 1, minHeight, borderRadius: radius.lg, backgroundColor: t.bg, borderWidth: 1, borderColor: t.border, overflow: 'hidden', minWidth: 0,
+        paddingVertical: 8, paddingRight: 8, paddingLeft: layout === 'stack' ? 8 : compact ? 12 : 20, gap: layout === 'stack' ? 4 : compact ? 8 : 12,
+        flexDirection: layout === 'stack' ? 'column' : 'row', alignItems: 'center', justifyContent: layout === 'stack' ? 'center' : 'flex-start',
       }, cardShadow, style]}>
       <Atmosphere variant={dark ? 'hero' : tone === 'cream' ? 'cream' : 'sage'} />
       {dark ? <Domes color={c.onHero} height={big ? 64 : 44} /> : null}
@@ -241,7 +236,7 @@ export function BentoCard({ href, label, sub, Icon, tone = 'ivory', layout = 'ro
         <T v={big ? 'display' : 'cardTitle'} style={{ color: t.fg, textAlign: layout === 'stack' ? 'center' : 'left', fontSize: fs(big ? 1.72 : layout === 'stack' ? 1 : compact ? 1.06 : 1.16), lineHeight: fs(big ? 2.08 : 1.44) }}>
           {label}
         </T>
-        {sub ? <Pill label={sub} bg={t.chipBg} fg={dark ? c.onHero : c.primaryText} plain={compact && layout === 'row'} /> : null}
+        {sub ? <Pill label={sub} bg={t.chipBg} fg={dark ? c.onHero : c.primaryText} /> : null}
       </View>
     </PressLink>
   );
@@ -249,10 +244,12 @@ export function BentoCard({ href, label, sub, Icon, tone = 'ivory', layout = 'ro
 
 /** Horizontal row of bento cards with the standard gap. */
 export function BentoRow({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[{ flexDirection: 'row', gap: 8 }, style]}>{children}</View>;
+  const gap = useWindowDimensions().width >= desktopBreakpoint ? bento.gapWide : bento.gap;
+  return <View style={[{ flexDirection: 'row', gap }, style]}>{children}</View>;
 }
 
 /** Vertical stack inside a row (e.g. ভিডিও over অডিও beside the tall বয়ান card). */
 export function BentoStack({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[{ flex: 1, gap: 8 }, style]}>{children}</View>;
+  const gap = useWindowDimensions().width >= desktopBreakpoint ? bento.gapWide : bento.gap;
+  return <View style={[{ flex: 1, gap }, style]}>{children}</View>;
 }

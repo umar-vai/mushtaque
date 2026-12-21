@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
 import { radius } from '@drmushtaque/ui';
 import type { Dua } from '@drmushtaque/shared';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -10,7 +10,8 @@ import { AppBar } from '@/components/AppBar';
 import { SectionTitle } from '@/components/Ornament';
 import { Empty } from '@/components/Empty';
 import { PressLink } from '@/components/PressLink';
-import { ChevronRight, Search } from '@/components/icons';
+import { ChevronRight } from '@/components/icons';
+import { SearchField } from '@/components/SearchField';
 import { T } from '@/components/T';
 
 type Hit = { key: string; title: string; meta?: string | null; href: unknown };
@@ -19,7 +20,7 @@ const LIMIT = 15;
 
 /** One box that searches books, bayans, articles and duas (works offline with the saved lists). */
 export default function SearchScreen() {
-  const { c, fs, f } = useTheme();
+  const { c, fs } = useTheme();
   const [q, setQ] = useState('');
   const books = useApi<BooksResponse>('/books').data?.items ?? [];
   const bayans = useApi<BayansResponse>('/bayans').data?.items ?? [];
@@ -37,17 +38,13 @@ export default function SearchScreen() {
 
   return (
     <Screen header={<AppBar title="সার্চ" back />}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, borderWidth: 1, borderColor: c.line2, borderRadius: radius.md, paddingHorizontal: 14, backgroundColor: c.surface }}>
-        <Search color={c.muted} size={fs(1.2)} strokeWidth={1.75} />
-        <TextInput value={q} onChangeText={setQ} autoFocus placeholder="কিতাব, বয়ান, প্রবন্ধ, দোয়া" placeholderTextColor={c.muted} accessibilityLabel="সার্চ করুন" returnKeyType="search"
-          style={{ flex: 1, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 52, outlineStyle: 'none' } as never} />
-      </View>
+      <SearchField label="সার্চ করুন" value={q} onChangeText={setQ} autoFocus placeholder="কিতাব, বয়ান, প্রবন্ধ, দোয়া" />
       {!words.length ? <T tone="muted" style={{ marginTop: 12 }}>নাম বা বিষয়ের একটি-দুটি শব্দ লিখুন।</T> : null}
       {words.length && !groups.length ? <View style={{ marginTop: 20 }}><Empty title="কিছু পাওয়া যায়নি" body="অন্য শব্দ লিখে দেখুন।" /></View> : null}
       {groups.map(g => (
         <View key={g.title}>
           <SectionTitle>{`${g.title} (${bn(g.hits.length)})`}</SectionTitle>
-          <View style={{ backgroundColor: c.surface, borderRadius: radius.md, borderWidth: 1, borderColor: c.line }}>
+          <View style={{ backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }}>
             {g.hits.slice(0, LIMIT).map((h, i) => (
               <PressLink key={h.key} href={h.href as never} scaleTo={0.99} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: c.line, backgroundColor: pressed ? c.surface2 : 'transparent' })}>
                 <View style={{ flex: 1 }}>

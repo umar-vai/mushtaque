@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>%WEB_TITLE%</title>
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -16,10 +16,16 @@
     </style>
     <style>
       html, body { background: #FFFFFF; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+      /* Feels like an app on a phone: no page bounce, no double-tap delay, no text selection on controls. */
+      html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      a, button, [role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"] { touch-action: manipulation; }
+      button, [role="button"], [role="tab"], [role="radio"], [role="checkbox"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      /* Keyboard users always see where they are; --focus follows the reader's theme. */
+      :focus-visible { outline: 3px solid var(--focus, #155C2B); outline-offset: 2px; }
       /* Shown while the app is downloading, so nobody sees a white page. */
       #boot { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 600 20px/1.5 system-ui, sans-serif; color: #1D2621; }
       #boot .bar { width: 120px; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(128,128,128,0.25); }
-      #boot .bar i { display: block; width: 40%; height: 100%; background: #A8864A; animation: boot 1.1s ease-in-out infinite; }
+      #boot .bar i { display: block; width: 40%; height: 100%; background: #A8864A; animation: boot 0.9s linear infinite; }
       @keyframes boot { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
       @media (prefers-reduced-motion: reduce) { #boot .bar i { animation: none; } }
     </style>

@@ -51,8 +51,9 @@ Latest audit and prioritised remaining work (Bangla): `docs/audit-2026-12-09.md`
 - [x] Visual finishing pass on the approved Islamic Bento screens: layered theme-aware SVG surfaces, girih and mosque line art, refined Bengali title typography, and softer card elevation; no content/API changes
 - [ ] Redesign follow-ups needing data/backend: bayan summary/notes field, popular/topic filters, event detail page,
       persistent mini player (see the redesign doc)
-- [ ] Accessibility + design critique pass on every screen
-- [x] Motion system (`components/Motion.tsx`): entrance stagger, press feedback, tab pill, section hairlines,
+- [~] Design critique pass (2026-12-22, against Emil Kowalski's skills): public screens audited and retouched, structure kept.
+      Left: a screen-reader (TalkBack/VoiceOver) pass, a real phone check, and the admin screens
+- [x] Motion system (`components/Motion.tsx`): entrance stagger, press and hover feedback,
       prayer progress thread, zikr ring glide + haptics, loading placeholders; reduced-motion aware, CSS on web
 
 ## Phase 3 — Auth & admin (see docs/auth-and-admin.md)

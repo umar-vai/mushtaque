@@ -13,7 +13,7 @@ export default function ArticleScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { data, error } = useApi<ArticleResponse>(`/articles/${encodeURIComponent(slug)}`);
   return (
-    <Screen header={<AppBar title={data?.title ?? ''} subtitle={data ? bnDate(new Date(data.publishedAt), { weekday: false, year: true }) : undefined} back />}>
+    <Screen maxWidth={700} header={<AppBar title={data?.title ?? ''} subtitle={data ? bnDate(new Date(data.publishedAt), { weekday: false, year: true }) : undefined} back />}>
       {data ? <><SaveButton kind="article" refId={data.slug} title={data.title} /><View style={{ height: 16 }} /><Html html={data.body} /></> : error ? <Empty title="প্রবন্ধটি পাওয়া যায়নি" /> : <Loading />}
     </Screen>
   );

@@ -3,6 +3,7 @@ import { TextInput, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { load, save } from '@/lib/storage';
 import { Button } from './Button';
+import { inputSize } from './SearchField';
 import { T } from './T';
 
 /** Personal notes are stored per recording on the current device. */
@@ -24,7 +25,7 @@ export function BayanNotes({ id }: { id: number }) {
       <TextInput accessibilityLabel="বয়ানের নোট" multiline maxLength={6000} editable={note !== null}
         value={note ?? ''} onChangeText={value => { setNote(value); setStatus('idle'); }}
         placeholder="এই বয়ান থেকে যা মনে রাখতে চান" placeholderTextColor={c.muted}
-        style={{ minHeight: 100, textAlignVertical: 'top', padding: 10, borderRadius: 12, borderWidth: 1, borderColor: c.line2, backgroundColor: c.surface, color: c.ink, fontFamily: f.body, fontSize: fs(1) }} />
+        style={{ minHeight: 100, textAlignVertical: 'top', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: c.line2, backgroundColor: c.surface, color: c.ink, fontFamily: f.body, fontSize: inputSize(fs(1)) }} />
       <Button label="নোট সেভ করুন" disabled={note === null} onPress={async () => {
         if (note === null) return;
         setStatus(await save(key, note) ? 'saved' : 'error');

@@ -22,7 +22,7 @@ export default function Duas() {
       {items.map((d, i) => (
         <View key={d.id}>
           <SectionTitle first={i === 0}>{d.title}</SectionTitle>
-          <Enter index={i} style={{ backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, borderRadius: 6, padding: 20, gap: 10 }}>
+          <Enter index={i} style={{ backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, borderRadius: 20, padding: 20, gap: 10 }}>
             <T v="arabic">{d.arabic}</T>
             {d.transliteration ? <T tone="ink2">{d.transliteration}</T> : null}
             <T>{d.meaning}</T>

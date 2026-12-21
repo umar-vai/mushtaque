@@ -54,7 +54,7 @@ function NextMajlis() {
             </View>
           </View>
         ) : (
-          <T v="cardTitle" style={{ fontSize: fs(1.37), lineHeight: fs(1.72) }}>নতুন সফরসূচি শীঘ্রই</T>
+          <T v="cardTitle">নতুন সফরসূচি শীঘ্রই</T>
         )}
       </View>
       <View><ChevronRight color={c.primaryText} size={20} strokeWidth={1.75} /></View>
@@ -70,7 +70,7 @@ export default function Home() {
   const place = usePlace();
   const books = useApi<BooksResponse>('/books');
   const bookCount = books.data?.items.length;
-  const H = wide ? 91 : tablet ? 82 : 63; // height of a normal card; the tall বয়ান card spans two
+  const H = wide ? 91 : tablet ? 82 : 66; // height of a normal card; the tall বয়ান card spans two
 
   // ── The cards (shared by phone and desktop arrangements) ──
   const bayan = <BentoCard href="/bayan" label="বয়ান" Icon={Play} tone="hero" layout="stack" minHeight={H * 2 + bento.gap} />;
@@ -97,14 +97,15 @@ export default function Home() {
 
   const prayer = (
     <View style={{ marginTop: wide ? 0 : 14 }}>
-      <T v="meta" tone="muted" style={{ marginBottom: 2 }}>{bnDate(today)} · {banglaDate(today)} · {hijriDate(today)} · {place.name}</T>
+      <T v="bodyMedium" tone="ink2">{bnDate(today)} · {place.name}</T>
+      <T v="meta" tone="muted" style={{ marginBottom: 4 }}>{banglaDate(today)} · {hijriDate(today)}</T>
       <PrayerStrip />
     </View>
   );
 
   if (wide) {
     return (
-      <Screen maxWidth={bento.maxWidth} contentStyle={{ paddingHorizontal: bento.padWide, paddingTop: 24, gap: bento.gap }}>
+      <Screen maxWidth={bento.maxWidth} contentStyle={{ paddingHorizontal: bento.padWide, paddingTop: 24, gap: bento.gapWide }}>
         <NoticeBanner />
         <Enter><View style={{ flexDirection: 'row', gap: 24, alignItems: 'center' }}>
           <View style={{ flex: 1.3 }}><NextMajlis /></View>
@@ -124,7 +125,7 @@ export default function Home() {
   }
 
   return (
-    <Screen header={<GlobalHeader />} contentStyle={{ gap: 8, paddingTop: 4 }}>
+    <Screen header={<GlobalHeader />} contentStyle={{ gap: bento.gap }}>
       <OfflineNote show={books.offline && !!books.data} />
       <NoticeBanner />
       <Enter><NextMajlis /></Enter>

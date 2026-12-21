@@ -1,17 +1,18 @@
 import { useState } from 'react';
-import { Image, TextInput, View, useWindowDimensions } from 'react-native';
+import { Image, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
-import { CalendarDays, Flame, Headphones, Layers, Play, Search, SlidersHorizontal, SquarePlay, Video } from '@/components/icons';
+import { CalendarDays, ChevronRight, Flame, Headphones, Layers, SlidersHorizontal, SquarePlay, Video } from '@/components/icons';
 import { cardShadow, desktopBreakpoint, radius } from '@drmushtaque/ui';
 import { useApi, type BayansResponse } from '@/lib/api';
 import { bn, durationBn } from '@/lib/bn';
 import { Screen } from '@/components/Screen';
-import { Atmosphere, GlobalHeader, PageHero } from '@/components/Bento';
+import { GlobalHeader, PageHero } from '@/components/Bento';
 import { FeaturedBayan, LectureRow, ytThumb } from '@/components/BayanCard';
 import { Poster } from '@/components/Poster';
 import { Chip } from '@/components/Button';
 import { Empty } from '@/components/Empty';
 import { Enter, Placeholder, Tap } from '@/components/Motion';
+import { SearchField } from '@/components/SearchField';
 import { T } from '@/components/T';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -22,12 +23,14 @@ const SECTIONS = [
   { id: 'popular', name: 'জনপ্রিয়', Icon: Flame },
   { id: 'topics', name: 'বিষয়ভিত্তিক', Icon: Layers },
 ] as const;
+/** Half a row on desktop: two of these and the gap fill the width exactly, so the right edges line up. */
+const HALF = { flexBasis: '48%', flexGrow: 1, maxWidth: '49.5%' } as const;
 
 export default function BayanList() {
   const params = useLocalSearchParams<{ kind?: string }>();
   const kind: Kind = params.kind === 'video' || params.kind === 'audio' ? params.kind : 'all';
   const { data, loading } = useApi<BayansResponse>(kind === 'all' ? '/bayans' : `/bayans?kind=${kind}`);
-  const { c, fs, f } = useTheme();
+  const { c } = useTheme();
   const { width } = useWindowDimensions();
   const twoCols = width >= desktopBreakpoint;
   const [q, setQ] = useState('');
@@ -50,17 +53,14 @@ export default function BayanList() {
   return (
     <Screen maxWidth={1100} header={<GlobalHeader />}>
       <PageHero title={kind === 'all' ? 'বয়ান' : `${KIND_NAME[kind]} বয়ান`} Icon={SquarePlay} subtitle="ড. মুশতাক আহমদের সকল বয়ান" />
-      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, borderWidth: 1, borderColor: c.line2, borderRadius: radius.full, paddingLeft: 14, paddingRight: 3, backgroundColor: c.surface, overflow: 'hidden' }, cardShadow]}>
-        <View><Search color={c.primaryText} size={22} strokeWidth={2} /></View>
-        <TextInput value={q} onChangeText={setQ} placeholder="বয়ান খুঁজুন (বিষয়, শিরোনাম)" placeholderTextColor={c.muted} accessibilityLabel="বয়ান খুঁজুন"
-          style={{ position: 'relative', flex: 1, minWidth: 0, fontFamily: f.body, fontSize: fs(1), color: c.ink, minHeight: 48 }} />
+      <SearchField label="বয়ান খুঁজুন" value={q} onChangeText={setQ} placeholder="বয়ান খুঁজুন (বিষয়, শিরোনাম)" right={
         <Tap accessibilityRole="button" accessibilityLabel="ভিডিও ও অডিও ফিল্টার" aria-expanded={showKinds}
           onPress={() => setShowKinds(!showKinds)}
-          style={{ width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
-          <SlidersHorizontal color={c.primaryText} size={19} />
+          style={{ width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full, backgroundColor: showKinds ? c.primarySoft : c.surface }}>
+          <SlidersHorizontal color={c.primaryText} size={22} />
         </Tap>
-      </View>
-      <View style={{ flexDirection: 'row', gap: 6, marginVertical: 8 }}>
+      } />
+      <View style={{ flexDirection: 'row', gap: 6, marginVertical: 12 }}>
         {SECTIONS.map(({ id, name, Icon }) => (
           <View key={id} style={{ flex: id === 'topics' ? 1.2 : 1, minWidth: 0 }}>
             <Chip label={name} selected={section === id} onPress={() => { setSection(id); setTopic(null); }}
@@ -80,31 +80,30 @@ export default function BayanList() {
         {topic ? <Chip label={`${topic} · সব বিষয়`} selected onPress={() => setTopic(null)} /> : null}
       </View> : null}
       {section === 'popular' ? <T v="meta" tone="muted" style={{ marginBottom: 8 }}>সম্পাদকের বাছাই করা বয়ান</T> : null}
-      {featured ? <Enter style={{ marginBottom: 9 }}><FeaturedBayan b={featured} label={featured.featured ? 'নির্বাচিত বয়ান' : 'সর্বশেষ বয়ান'} /></Enter> : null}
+      {featured ? <Enter style={{ marginBottom: 10 }}><FeaturedBayan b={featured} label={featured.featured ? 'নির্বাচিত বয়ান' : 'সর্বশেষ বয়ান'} /></Enter> : null}
       {!loading && !items.length ? (
         query ? <Empty title="কোনো বয়ান মেলেনি" body="অন্য শব্দ লিখে খুঁজুন।" />
           : section === 'recent' ? <Empty title="বয়ান যুক্ত হচ্ছে" body="হযরতের বাছাই করা বয়ান শিগগিরই এখানে দেখা যাবে।" />
           : <Empty title={section === 'topics' ? 'বিষয়ভিত্তিক বয়ান যুক্ত হচ্ছে' : 'জনপ্রিয় বয়ান যুক্ত হচ্ছে'} />
       ) : null}
-      {loading && !items.length ? <View style={{ gap: 8 }}>{[0, 1, 2].map(i => <Placeholder key={i} style={{ height: 63, borderRadius: radius.lg, backgroundColor: c.surface2 }} />)}</View> : null}
-      <View style={{ flexDirection: twoCols ? 'row' : 'column', flexWrap: 'wrap', gap: 7 }}>
+      {loading && !items.length ? <View style={{ gap: 8 }}>{[0, 1, 2].map(i => <Placeholder key={i} style={{ height: 84, borderRadius: radius.lg, backgroundColor: c.surface2 }} />)}</View> : null}
+      <View style={{ flexDirection: twoCols ? 'row' : 'column', flexWrap: twoCols ? 'wrap' : 'nowrap', gap: 10 }}>
         {groups ? [...topics].map(([name, entries]) => {
           const video = entries.find(b => b.youtubeId)?.youtubeId;
           const duration = entries.every(b => b.durationSec != null) ? durationBn(entries.reduce((sum, b) => sum + (b.durationSec ?? 0), 0)) : null;
           return (
             <Tap key={name} accessibilityRole="button" onPress={() => setTopic(name)}
-              style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 5, paddingRight: 9, minHeight: 60, borderRadius: radius.md, borderWidth: 1, borderColor: c.surface, overflow: 'hidden', backgroundColor: c.sageSoft, width: twoCols ? '49%' : '100%' }, cardShadow]}>
-              <Atmosphere variant="sage" />
-              <View style={{ width: 89, borderRadius: radius.sm, overflow: 'hidden' }}><Poster>{video ? <Image source={{ uri: ytThumb(video) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" /> : null}</Poster></View>
+              style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8, paddingRight: 12, minHeight: 72, borderRadius: radius.lg, borderWidth: 1, borderColor: c.line, backgroundColor: c.sageSoft }, twoCols ? HALF : null, cardShadow]}>
+              <View style={{ width: 92, borderRadius: radius.inner, overflow: 'hidden' }}><Poster>{video ? <Image source={{ uri: ytThumb(video) }} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" /> : null}</Poster></View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <T v="cardTitle">{name}</T>
                 <T v="meta" tone="ink2">{duration ? `${duration} · ` : ''}{bn(entries.length)}টি বয়ান</T>
               </View>
-              <View style={{ backgroundColor: c.primarySoft, padding: 8, borderRadius: radius.md }}><Play color={c.primaryText} fill={c.primaryText} size={17} /></View>
+              <View><ChevronRight color={c.muted} size={22} strokeWidth={1.75} /></View>
             </Tap>
           );
         }) : items.filter(b => b.id !== featured?.id).map((b, i) => (
-          <Enter key={b.id} index={i} style={twoCols ? { width: '49%' } : undefined}><LectureRow b={b} /></Enter>
+          <Enter key={b.id} index={i} style={twoCols ? HALF : undefined}><LectureRow b={b} /></Enter>
         ))}
       </View>
     </Screen>

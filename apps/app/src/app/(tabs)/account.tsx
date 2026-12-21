@@ -38,7 +38,7 @@ export default function Account() {
         </View>
       ) : (
         <View style={{ gap: 16 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: 10, padding: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: 20, padding: 16 }}>
             {me.image ? <Image source={{ uri: me.image }} style={{ width: 56, height: 56, borderRadius: 28 }} accessibilityIgnoresInvertColors /> : null}
             <View style={{ flex: 1 }}>
               <T v="cardTitle">{me.name}</T>

@@ -99,7 +99,7 @@ export function Html({ html }: { html: string }) {
     const label = textOf(a.children).replace(/\s+/g, ' ').trim();
     return (
       <Tap key={key} accessibilityRole="link" accessibilityLabel={label} onPress={() => openLink(href)}
-        style={({ pressed }: { pressed: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 10, borderRadius: 10, borderWidth: 1, borderColor: c.line2, backgroundColor: pressed ? c.surface2 : c.surface })}>
+        style={({ pressed }: { pressed: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 10, borderRadius: 16, borderWidth: 1, borderColor: c.line, backgroundColor: pressed ? c.sage : c.sageSoft })}>
         <View style={{ flex: 1 }}><T v="bodyMedium" tone="primary">{label}</T></View>
         <Icon color={c.primaryText} size={fs(1.2)} strokeWidth={1.75} />
       </Tap>

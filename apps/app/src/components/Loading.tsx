@@ -6,7 +6,7 @@ import { Placeholder } from './Motion';
 export function Loading() {
   const { c, fs } = useTheme();
   return (
-    <View accessibilityLabel="লোড হচ্ছে" style={{ gap: fs(0.8), paddingTop: 16 }}>
+    <View accessibilityLabel="লোড হচ্ছে" style={{ gap: fs(0.8), paddingTop: 6 }}>
       {[60, 100, 94, 100, 82, 97, 45].map((w, i) => (
         <Placeholder key={i} style={{ width: `${w}%`, height: i ? fs(0.9) : fs(1.4), borderRadius: 4, backgroundColor: c.surface2 }} />
       ))}

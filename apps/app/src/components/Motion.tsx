@@ -4,12 +4,14 @@ import {
   type PressableProps, type PressableStateCallbackType, type StyleProp, type ViewStyle,
 } from 'react-native';
 import { motion } from '@drmushtaque/ui';
+import { useTheme } from '@/theme/ThemeProvider';
 
 /**
  * Motion primitives. Rules (docs/design-system.md → Motion):
  * - Only opacity and transform move. Web uses CSS animations/transitions (no JS per frame);
  *   phones use Animated with the native driver (runs on the UI thread).
- * - Every animation runs once, short, and is skipped when the user asked for reduced motion.
+ * - Every animation runs once and stays under 300ms. Reduced motion keeps the fade and drops all movement.
+ * - Things used all day (tab switches, counting zikr) do not animate; they only answer the press.
  * - Long lists: only the first `motion.maxStagger` items are staggered, the rest arrive with them.
  */
 
@@ -34,16 +36,14 @@ export function useReducedMotion() {
 }
 
 // ---- Enter: rise + fade in once on mount ----
-type Variant = 'rise' | 'fade' | 'drawX' | 'scale';
+type Variant = 'rise' | 'fade' | 'drawX';
 
 const keyframes: Record<Variant, object> = {
   rise: { '0%': { opacity: 0, transform: [{ translateY: motion.rise }] }, '100%': { opacity: 1, transform: [{ translateY: 0 }] } },
   fade: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
   drawX: { '0%': { transform: [{ scaleX: 0 }] }, '100%': { transform: [{ scaleX: 1 }] } },
-  scale: { '0%': { opacity: 0, transform: [{ scale: 0.92 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } },
 };
 
-const popFrames = { '0%': { transform: [{ scale: 1 }] }, '35%': { transform: [{ scale: 1.1 }] }, '100%': { transform: [{ scale: 1 }] } };
 const breathe = { '0%': { opacity: 0.55 }, '50%': { opacity: 1 }, '100%': { opacity: 0.55 } };
 
 /** react-native-web only compiles keyframes declared through StyleSheet.create (inline ones are dropped). */
@@ -51,17 +51,14 @@ const kf = StyleSheet.create({
   rise: { animationKeyframes: [keyframes.rise] },
   fade: { animationKeyframes: [keyframes.fade] },
   drawX: { animationKeyframes: [keyframes.drawX] },
-  scale: { animationKeyframes: [keyframes.scale] },
-  pop: { animationKeyframes: [popFrames] },
   breathe: { animationKeyframes: [breathe] },
-} as unknown as Record<Variant | 'pop' | 'breathe', ViewStyle>);
+} as unknown as Record<Variant | 'breathe', ViewStyle>);
 
 function nativeStyle(v: Variant, p: Animated.Value) {
   switch (v) {
     case 'rise': return { opacity: p, transform: [{ translateY: p.interpolate({ inputRange: [0, 1], outputRange: [motion.rise, 0] }) }] };
     case 'fade': return { opacity: p };
     case 'drawX': return { transform: [{ scaleX: p }] };
-    case 'scale': return { opacity: p, transform: [{ scale: p.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] };
   }
 }
 
@@ -72,6 +69,7 @@ type EnterProps = {
 };
 
 // After the first screen has arrived, moving between pages must be instant: no re-entrance, no blank frame.
+const calm = (v: Variant): Variant | null => (!reduced ? v : v === 'drawX' ? null : 'fade');
 let settled = false;
 let settling: ReturnType<typeof setTimeout> | undefined;
 
@@ -87,22 +85,24 @@ export function Enter({ children, style, index = 0, delay = 0, variant = 'rise',
 }
 
 function EnterWeb({ children, style, ms, dur, variant }: { children?: ReactNode; style?: StyleProp<ViewStyle>; ms: number; dur: number; variant: Variant }) {
-  // Captured once: re-renders never restart the animation; a reduced-motion user gets none.
-  const [anim] = useState(() => (reduced ? null : [kf[variant], {
+  // Captured once: re-renders never restart the animation; a reduced-motion user gets the fade only.
+  const [kind] = useState(() => calm(variant));
+  const [anim] = useState(() => (!kind ? null : [kf[kind], {
     animationDuration: `${dur}ms`, animationDelay: `${ms}ms`, animationTimingFunction: motion.easeCss, animationFillMode: 'both',
   } as ViewStyle]));
   return <View style={[style, anim]}>{children}</View>;
 }
 
 function EnterNative({ children, style, ms, dur, variant }: { children?: ReactNode; style?: StyleProp<ViewStyle>; ms: number; dur: number; variant: Variant }) {
-  const [p] = useState(() => new Animated.Value(reduced ? 1 : 0));
+  const [kind] = useState(() => calm(variant));
+  const [p] = useState(() => new Animated.Value(kind ? 0 : 1));
   useEffect(() => {
-    if (reduced) return;
+    if (!kind) return;
     const a = Animated.timing(p, { toValue: 1, duration: dur, delay: ms, easing: ease, useNativeDriver: true });
     a.start();
     return () => a.stop();
-  }, [p, dur, ms]);
-  return <Animated.View style={[style, nativeStyle(variant, p)]}>{children}</Animated.View>;
+  }, [p, dur, ms, kind]);
+  return <Animated.View style={[style, nativeStyle(kind ?? 'fade', p)]}>{children}</Animated.View>;
 }
 
 // ---- Tap: Pressable that gently sinks when pressed ----
@@ -112,16 +112,20 @@ const resolve = (style: PressableProps['style'], state: PressableStateCallbackTy
 /** Drop-in replacement for Pressable with press feedback (scale). Function styles still work. */
 export const Tap = web ? TapWeb : TapNative;
 
+/** Hover shade is for a real mouse only: react-native-web never reports `hovered` for touch, so nothing sticks after a tap. */
 function TapWeb({ style, scaleTo = motion.pressScale, ...rest }: TapProps) {
+  const { isDark } = useTheme();
+  const shade = isDark ? 'brightness(1.16)' : 'brightness(0.965)';
   return (
     <Pressable
       {...rest}
       style={state => [
         resolve(style, state),
         {
-          transitionProperty: 'transform, background-color, opacity', transitionDuration: `${motion.fast}ms`, transitionTimingFunction: motion.easeCss,
+          transitionProperty: 'transform, filter', transitionDuration: `${motion.fast}ms`, transitionTimingFunction: motion.easeCss,
+          filter: !rest.disabled && (state.pressed || (state as { hovered?: boolean }).hovered) ? shade : 'none',
           transform: [{ scale: state.pressed && !reduced ? scaleTo : 1 }],
-        } as ViewStyle,
+        } as unknown as ViewStyle,
       ]}
     />
   );
@@ -134,7 +138,7 @@ function TapNative({ style, scaleTo = motion.pressScale, onPressIn, onPressOut, 
   const [pressed, setPressed] = useState(false);
   const to = (v: number) => {
     if (reduced) return;
-    Animated.spring(scale, { toValue: v, useNativeDriver: true, speed: 40, bounciness: v === 1 ? 8 : 0 }).start();
+    Animated.timing(scale, { toValue: v, duration: motion.fast, easing: ease, useNativeDriver: true }).start();
   };
   return (
     <AnimatedPressable
@@ -146,60 +150,27 @@ function TapNative({ style, scaleTo = motion.pressScale, onPressIn, onPressOut, 
   );
 }
 
-// ---- Pop: a small bounce whenever `trigger` changes (counters) ----
-export function Pop({ trigger, children, style }: { trigger: unknown; children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return web ? <PopWeb trigger={trigger} style={style}>{children}</PopWeb> : <PopNative trigger={trigger} style={style}>{children}</PopNative>;
+// ---- Turn: a chevron that points the other way while its section is open ----
+export function Turn({ open, children }: { open: boolean; children: ReactNode }) {
+  return web ? <TurnWeb open={open}>{children}</TurnWeb> : <TurnNative open={open}>{children}</TurnNative>;
 }
 
-function PopWeb({ trigger, children, style }: { trigger: unknown; children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const first = useRef(true);
-  const [n, setN] = useState(0);
-  useEffect(() => { if (first.current) { first.current = false; return; } if (!reduced) setN(x => x + 1); }, [trigger]);
-  // Changing the key restarts the CSS animation; the first render has no animation.
-  const anim = n ? [kf.pop, { animationDuration: '260ms', animationTimingFunction: motion.easeCss } as ViewStyle] : null;
-  return <View key={n} style={[style, anim]}>{children}</View>;
-}
-
-function PopNative({ trigger, children, style }: { trigger: unknown; children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const s = useRef(new Animated.Value(1)).current;
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (reduced) return;
-    s.setValue(1.1);
-    Animated.spring(s, { toValue: 1, useNativeDriver: true, speed: 18, bounciness: 10 }).start();
-  }, [trigger, s]);
-  return <Animated.View style={[style, { transform: [{ scale: s }] }]}>{children}</Animated.View>;
-}
-
-// ---- Toggle: smooth on/off for selection marks (tab pill, active row bar) ----
-type ToggleProps = { on: boolean; children?: ReactNode; style?: StyleProp<ViewStyle>; axis?: 'x' | 'y' };
-
-export function Toggle(props: ToggleProps) {
-  return web ? <ToggleWeb {...props} /> : <ToggleNative {...props} />;
-}
-
-function ToggleWeb({ on, children, style, axis = 'x' }: ToggleProps) {
-  const k = axis === 'x' ? 'scaleX' : 'scaleY';
+function TurnWeb({ open, children }: { open: boolean; children: ReactNode }) {
   return (
-    <View style={[style, {
-      opacity: on ? 1 : 0, transform: [{ [k]: on ? 1 : 0.6 }],
-      transitionProperty: 'opacity, transform', transitionDuration: reduced ? '0ms' : `${motion.base}ms`, transitionTimingFunction: motion.easeCss,
-    } as ViewStyle]}>{children}</View>
+    <View style={{
+      transform: [{ rotate: open ? '180deg' : '0deg' }],
+      transitionProperty: 'transform', transitionDuration: reduced ? '0ms' : `${motion.base}ms`, transitionTimingFunction: motion.easeCss,
+    } as ViewStyle}>{children}</View>
   );
 }
 
-function ToggleNative({ on, children, style, axis = 'x' }: ToggleProps) {
-  const [p] = useState(() => new Animated.Value(on ? 1 : 0));
+function TurnNative({ open, children }: { open: boolean; children: ReactNode }) {
+  const [p] = useState(() => new Animated.Value(open ? 1 : 0));
   useEffect(() => {
-    if (reduced) { p.setValue(on ? 1 : 0); return; }
-    Animated.spring(p, { toValue: on ? 1 : 0, useNativeDriver: true, speed: 16, bounciness: 6 }).start();
-  }, [on, p]);
-  return (
-    <Animated.View style={[style, { opacity: p, transform: [{ [axis === 'x' ? 'scaleX' : 'scaleY']: p.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) } as never] }]}>
-      {children}
-    </Animated.View>
-  );
+    if (reduced) { p.setValue(open ? 1 : 0); return; }
+    Animated.timing(p, { toValue: open ? 1 : 0, duration: motion.base, easing: ease, useNativeDriver: true }).start();
+  }, [open, p]);
+  return <Animated.View style={{ transform: [{ rotate: p.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>{children}</Animated.View>;
 }
 
 // ---- Placeholder: calm paper-coloured block while content loads ----

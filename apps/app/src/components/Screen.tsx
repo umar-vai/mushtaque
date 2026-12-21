@@ -1,6 +1,6 @@
 import { ScrollView, View, useWindowDimensions, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { desktopBreakpoint } from '@drmushtaque/ui';
+import { bento, desktopBreakpoint } from '@drmushtaque/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Atmosphere } from './Bento';
 
@@ -18,11 +18,11 @@ export function Screen({ header, children, maxWidth = 760, scroll = true, conten
       <Atmosphere variant="page" opacity={0.48} />
       {header ? <View style={inner}>{header}</View> : null}
       {scroll ? (
-        <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: wide ? 24 : 10, paddingBottom: 30 }, inner, contentStyle]}>
+        <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[{ paddingHorizontal: wide ? 24 : bento.pad, paddingTop: wide ? 20 : 10, paddingBottom: 32 }, inner, contentStyle]}>
           {children}
         </ScrollView>
       ) : (
-        <View style={[{ flex: 1, paddingHorizontal: 16 }, inner]}>{children}</View>
+        <View style={[{ flex: 1, paddingHorizontal: wide ? 24 : bento.pad, paddingTop: 10 }, inner]}>{children}</View>
       )}
       {footer}
     </View>
